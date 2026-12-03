@@ -847,3 +847,5 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 
 .nav-actions .mode-tabs { display:flex; gap:.35rem; margin:0; }
 .nav-actions .mode-tabs a { padding:.45rem .7rem; font-size:.85rem; }
+
+.brand-logo { width:48px; height:48px; border-radius:12px; object-fit:cover; }
