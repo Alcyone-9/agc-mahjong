@@ -157,6 +157,7 @@ function renderTableControls() {
   document.body.classList.toggle("is-ready", isSeated && isReady);
   document.body.classList.toggle("seat-full", !hasEmptySeat);
   const sitButton = document.getElementById("sitButton");
+  if (sitButton) sitButton.hidden = true;
   const standButton = document.getElementById("standButton");
   if (sitButton) {
     sitButton.disabled = !eligible || !hasEmptySeat;
@@ -504,6 +505,7 @@ if (pageType === "table") {
   });
   function applyGuest() { if (!guestName) guestName = "Guest"; return true; }
   const sitButton = document.getElementById("sitButton");
+  if (sitButton) sitButton.hidden = true;
   const standButton = document.getElementById("standButton");
   if (sitButton) sitButton.addEventListener("click", () => {
     const info = document.getElementById("tableInfo");
