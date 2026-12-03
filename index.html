@@ -482,14 +482,16 @@
     .banner-stat strong { display: block; font-size: 1.35rem; color: #f3d27a; }
     .banner-stat span { color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
     @media (max-width: 640px) { .banner-stats { grid-template-columns: repeat(2, 1fr); } }
+    .brand-logo { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; }
   </style>
+  <link rel="icon" type="image/webp" href="assets/mahjong-logo.webp">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">跳到主要内容</a>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="胡了麻将">
-        <span class="brand-tile" aria-hidden="true">胡</span>
+        <img class="brand-logo" src="assets/mahjong-logo.webp" alt="Hu Mahjong logo" width="48" height="48">
         <span><span data-i18n="brand">胡了麻将</span><small>REAL PLAYER MAHJONG</small></span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -524,10 +526,6 @@
         <div class="kicker" data-i18n="kicker">四人麻将</div>
         <h1><span data-i18n="heroTitleA">选择你的</span><span class="red" data-i18n="heroTitleB">麻将。</span></h1>
         <p class="lead" id="modeLead">真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。</p>
-        <div class="total-players" aria-label="Total players">
-          <span><span data-i18n="totalPlayers">总玩家人数</span><small data-i18n="totalPlayersText">三种玩法与全部最低下注合计</small></span>
-          <strong id="totalPlayers">69</strong>
-        </div>
         <div class="auth-panel" id="authPanel">
           <div class="auth-row" id="guestAuth">
             <input id="agentIdInput" type="text" placeholder="Type your Agent ID (name.ai / 0x...)" aria-label="Type your Agent ID">
@@ -854,7 +852,6 @@
     }
     function renderPlayerCounts() {
       const total = Object.keys(playerCounts).reduce((sum, mode) => sum + modePlayerTotal(mode), 0);
-      document.getElementById("totalPlayers").textContent = total;
       document.querySelectorAll("[data-mode-players]").forEach((node) => {
         node.textContent = modePlayerTotal(node.dataset.modePlayers) + " " + copy[language].players;
       });
