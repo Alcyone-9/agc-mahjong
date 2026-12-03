@@ -580,7 +580,13 @@ if (pageType === "table") {
     simControls.prepend(simButton);
     simControls.before(simPanel);
   }
+  const winnerPopup = document.createElement("div");
+  winnerPopup.className = "winner-popup";
+  winnerPopup.hidden = true;
+  const bigTable = document.querySelector(".big-table");
+  if (bigTable) bigTable.appendChild(winnerPopup);
   let simRunning = false;
+  const simBalances = { "Bot Mei": 500000, "Bot Ken": 300000, "Bot Lin": 750000, "Bot Tao": 1000000 };
   let simTimers = [];
   function simText() { return simulatorCopy[language] || simulatorCopy.en; }
   function simLater(fn, delay) { const id = window.setTimeout(fn, delay); simTimers.push(id); return id; }
@@ -601,7 +607,7 @@ if (pageType === "table") {
     seat.classList.toggle("bot-empty", state === "empty");
     const labelsInSeat = seat.querySelectorAll("span span, small");
     if (labelsInSeat[0]) labelsInSeat[0].textContent = name;
-    if (labelsInSeat[1]) labelsInSeat[1].textContent = statusText;
+    if (labelsInSeat[1]) labelsInSeat[1].textContent = statusText + (simBalances[name] !== undefined ? " · " + formatAgc(simBalances[name]) : "");
   }
   function randomTile() {
     const ranks = ["一","二","三","四","五","六","七","八","九"];
@@ -626,6 +632,7 @@ if (pageType === "table") {
       { selector: ".seat-bottom", name: "Bot Tao" }
     ];
     if (discards) discards.innerHTML = "";
+    winnerPopup.hidden = true;
     setBotSeat(".seat-right", copy.empty, "", "empty");
     setBotSeat(".seat-top", copy.empty, "", "empty");
     setBotSeat(".seat-left", copy.empty, "", "empty");
@@ -699,8 +706,13 @@ if (pageType === "table") {
         const winner = players[Math.floor(Math.random() * players.length)];
         const loser = players.find((p) => p !== winner);
         const fan = 2 + Math.floor(Math.random() * 4);
-        setBotSeat(winner.selector, winner.name, copy.hu + " · " + fan + " fan", "ready");
-        simLog(winner.name + " " + copy.hu + " · " + fan + " fan · " + loser.name + " " + copy.pays + " " + formatAgc(stake * fan));
+        const amount = stake * fan;
+        simBalances[winner.name] += amount;
+        simBalances[loser.name] -= amount;
+        players.forEach((p) => setBotSeat(p.selector, p.name, p === winner ? copy.hu + " · " + fan + " fan" : copy.ready, p === winner ? "ready" : "seated"));
+        winnerPopup.innerHTML = "<strong>胡 " + winner.name + "</strong><span>" + fan + " fan · +" + formatAgc(amount) + "</span><small>" + loser.name + " " + copy.pays + " " + formatAgc(amount) + "</small><small>" + winner.name + ": " + formatAgc(simBalances[winner.name]) + " · " + loser.name + ": " + formatAgc(simBalances[loser.name]) + "</small>";
+        winnerPopup.hidden = false;
+        simLog(winner.name + " " + copy.hu + " · " + fan + " fan · " + loser.name + " " + copy.pays + " " + formatAgc(amount));
         simLater(() => {
           simLog(copy.next);
           runSimulatorRound(round + 1);

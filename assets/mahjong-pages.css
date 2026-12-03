@@ -814,3 +814,8 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 .simulator-log li:first-child { color: #f2cf83; font-weight: 800; }
 .discard-pop { animation: discard-pop .35s ease both; }
 @keyframes discard-pop { from { transform: translateY(-14px) scale(.82); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.winner-popup { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:20; min-width:min(360px,82%); padding:1.2rem 1.4rem; border:2px solid var(--accent,#d6a84b); border-radius:24px; background:rgba(20,10,4,.94); color:#fff3c4; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 44px var(--table-glow,rgba(214,168,75,.35)); animation:discard-pop .35s ease both; }
+.winner-popup strong { display:block; font-size:2rem; line-height:1.15; }
+.winner-popup span { display:block; margin:.45rem 0; font-size:1.15rem; font-weight:900; color:#7ee2a8; }
+.winner-popup small { display:block; color:#e8dcc0; line-height:1.45; }
