@@ -849,3 +849,6 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 .nav-actions .mode-tabs a { padding:.45rem .7rem; font-size:.85rem; }
 
 .brand-logo { width:48px; height:48px; border-radius:12px; object-fit:cover; }
+
+.lobby-rules { margin-top:1.5rem; padding:1.25rem; border:1px solid rgba(214,168,75,.3); border-radius:18px; background:rgba(0,0,0,.18); }
+.lobby-rules ul { margin:.75rem 0 0; padding-left:1.2rem; }

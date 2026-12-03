@@ -366,6 +366,10 @@ function applyLanguage(next) {
     text("summaryTablesText", copy.lobbyTablesText);
     text("summaryPlayers", playerTotal + " " + copy.players);
     text("summaryPlayersText", copy.lobbyPlayersText);
+    text("rulesTitle", language === "en" ? "Rules" : language === "ja" ? "ルール" : "规则");
+    text("rulesText", local.rule);
+    const rulesList = document.getElementById("rulesList");
+    if (rulesList) rulesList.innerHTML = [mode.tileCount + " " + local.tileText, local.feature + ": " + local.featureText, local.handDetail].map((item) => "<li>" + item + "</li>").join("");
     cards.forEach((card, index) => {
       card.dataset.tableTheme = pageMode + "-" + (index + 1);
       const title = card.querySelector(".table-name");
