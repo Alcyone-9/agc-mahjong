@@ -75,7 +75,7 @@ def stake_panel():
         <p><strong data-i18n="depositRule">最低存款 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">存款余额就是玩家用于对局下注的余额。</span></p>
         <div class="balance-row">
           <label for="playerBalance"><span data-i18n="balanceLabel">玩家存款余额</span><small data-i18n="balanceHelp">余额必须达到牌桌最低下注，才能入座。</small></label>
-          <div class="balance-input"><input id="playerBalance" type="number" min="100000" step="10000" value="100000" inputmode="numeric" aria-label="Player deposit balance"><span>AGC</span></div>
+          <div class="balance-input"><input id="playerBalance" type="number" min="100000" step="10000" value="100000" inputmode="numeric" aria-label="Player balance"><span>AGC</span></div>
         </div>
         <div class="stake-options" role="group" aria-label="Minimum bet">{buttons}</div>
         <p class="stake-selected" id="stakeSelected">请先选择最低下注，再选择玩法和牌桌。</p>
@@ -172,7 +172,7 @@ def lobby_page(mode, data):
       <span>{data["native"]} · 四位真人玩家</span>
     </div>
   </footer>
-  <script src="assets/mahjong-pages.js?v=room10"></script>
+  <script src="assets/mahjong-pages.js?v=room11"></script>
   <script src="assets/mahjong-audio.js?v=audio2"></script>
 </body>
 </html>
@@ -269,7 +269,7 @@ def table_page(mode, data, index, table):
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room10"></script>
+  <script src="assets/mahjong-pages.js?v=room11"></script>
   <script src="assets/mahjong-audio.js?v=audio2"></script>
 </body>
 </html>
