@@ -127,6 +127,7 @@ let playerBalance = Number(initialParams.get("balance")) || (() => {
 if (initialParams.get("balance")) { try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); } catch (error) {} }
 playerBalance = Math.max(0, Math.floor(playerBalance));
 let isSeated = false;
+let guestName = initialParams.get("guest") || "";
 let isReady = false;
 let lockedBet = 0;
 let countdownSeconds = 0;
@@ -500,11 +501,38 @@ if (pageType === "table") {
   document.querySelectorAll("[data-action]").forEach((button, index) => {
     button.addEventListener("click", () => showStatus(modes[pageMode][language].actionStatus[index]));
   });
+  const guestPanel = document.createElement("section");
+  guestPanel.className = "table-panel guest-panel";
+  guestPanel.innerHTML = '<h2>Play as Guest</h2><label class="cashier-label" for="guestName">Name</label><div class="balance-input"><input id="guestName" type="text" maxlength="24" placeholder="Your name" autocomplete="nickname"></div><label class="cashier-label" for="guestAgc">AGC amount</label><div class="balance-input"><input id="guestAgc" type="number" min="100000" step="10000" value="500000000" inputmode="numeric"><span>AGC</span></div><div class="cashier-actions"><button class="table-control primary" id="guestEnter" type="button">Enter Table</button></div><p class="cashier-note" id="guestNote" role="status" aria-live="polite"></p>';
+  const controlsNode = document.querySelector(".table-controls");
+  if (controlsNode) controlsNode.before(guestPanel);
+  const guestNameInput = document.getElementById("guestName");
+  const guestAgcInput = document.getElementById("guestAgc");
+  if (guestNameInput && guestName) guestNameInput.value = guestName;
+  if (guestAgcInput) guestAgcInput.value = String(playerBalance);
+  function applyGuest() {
+    const name = guestNameInput ? guestNameInput.value.trim() : "";
+    const amount = Math.floor(Number(guestAgcInput && guestAgcInput.value) || 0);
+    const note = document.getElementById("guestNote");
+    if (!name) { if (note) note.textContent = "Enter your name first."; return false; }
+    if (amount < 100000) { if (note) note.textContent = "Minimum AGC amount is 100,000."; return false; }
+    guestName = name;
+    playerBalance = amount;
+    try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); localStorage.setItem("mahjongGuestName", guestName); } catch (error) {}
+    const seatName = document.querySelector(".seat-bottom span span");
+    if (seatName) seatName.textContent = guestName;
+    if (note) note.textContent = guestName + " entered with " + formatAgc(playerBalance) + ".";
+    renderStake();
+    return true;
+  }
+  const guestEnter = document.getElementById("guestEnter");
+  if (guestEnter) guestEnter.addEventListener("click", applyGuest);
   const sitButton = document.getElementById("sitButton");
   const standButton = document.getElementById("standButton");
   if (sitButton) sitButton.addEventListener("click", () => {
     const info = document.getElementById("tableInfo");
     const seatedPlayers = info ? Number(info.dataset.players || 0) : 0;
+    if (!guestName && !applyGuest()) return;
     if (!isEligible() || seatedPlayers >= 4) return;
     if (isSeated) {
       isReady = !isReady;
