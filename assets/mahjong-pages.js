@@ -609,6 +609,16 @@ if (pageType === "table") {
     if (labelsInSeat[0]) labelsInSeat[0].textContent = name;
     if (labelsInSeat[1]) labelsInSeat[1].textContent = statusText + (simBalances[name] !== undefined ? " · " + formatAgc(simBalances[name]) : "");
   }
+  function showDelta(selector, delta) {
+    const seat = document.querySelector(selector);
+    if (!seat) return;
+    seat.querySelectorAll(".delta-badge").forEach((node) => node.remove());
+    const badge = document.createElement("span");
+    badge.className = "delta-badge " + (delta > 0 ? "positive" : delta < 0 ? "negative" : "zero");
+    badge.textContent = (delta > 0 ? "+" : delta < 0 ? "-" : "") + formatAgc(Math.abs(delta));
+    seat.appendChild(badge);
+  }
+  function clearDeltas() { document.querySelectorAll(".delta-badge").forEach((node) => node.remove()); }
   function randomTile() {
     const ranks = ["一","二","三","四","五","六","七","八","九"];
     const suits = [["万","red"],["条","green"],["筒","blue"]];
@@ -633,6 +643,7 @@ if (pageType === "table") {
     ];
     if (discards) discards.innerHTML = "";
     winnerPopup.hidden = true;
+    clearDeltas();
     setBotSeat(".seat-right", copy.empty, "", "empty");
     setBotSeat(".seat-top", copy.empty, "", "empty");
     setBotSeat(".seat-left", copy.empty, "", "empty");
@@ -703,16 +714,34 @@ if (pageType === "table") {
       if (turn < totalTurns) {
         simLater(step, 850);
       } else {
-        const winner = players[Math.floor(Math.random() * players.length)];
-        const loser = players.find((p) => p !== winner);
-        const fan = 2 + Math.floor(Math.random() * 4);
-        const amount = stake * fan;
-        simBalances[winner.name] += amount;
-        simBalances[loser.name] -= amount;
-        players.forEach((p) => setBotSeat(p.selector, p.name, p === winner ? copy.hu + " · " + fan + " fan" : copy.ready, p === winner ? "ready" : "seated"));
-        winnerPopup.innerHTML = "<strong>胡 " + winner.name + "</strong><span>" + fan + " fan · +" + formatAgc(amount) + "</span><small>" + loser.name + " " + copy.pays + " " + formatAgc(amount) + "</small><small>" + winner.name + ": " + formatAgc(simBalances[winner.name]) + " · " + loser.name + ": " + formatAgc(simBalances[loser.name]) + "</small>";
+        const shuffled = players.slice().sort(() => Math.random() - 0.5);
+        const winners = shuffled.slice(0, 2);
+        const loser = shuffled[2];
+        const deltas = { "Bot Mei": 0, "Bot Ken": 0, "Bot Lin": 0, "Bot Tao": 0 };
+        const winnerLines = winners.map((winner) => {
+          const fan = 1 + Math.floor(Math.random() * 3);
+          const amount = stake * fan;
+          deltas[winner.name] += amount;
+          deltas[loser.name] -= amount;
+          return { winner, fan, amount };
+        });
+        Object.keys(deltas).forEach((name) => { simBalances[name] += deltas[name]; });
+        const allBots = [
+          { selector: ".seat-right", name: "Bot Mei" },
+          { selector: ".seat-top", name: "Bot Ken" },
+          { selector: ".seat-left", name: "Bot Lin" },
+          { selector: ".seat-bottom", name: "Bot Tao" }
+        ];
+        allBots.forEach((bot) => {
+          const line = winnerLines.find((item) => item.winner.name === bot.name);
+          setBotSeat(bot.selector, bot.name, line ? copy.hu + " · " + line.fan + " fan" : bot.name === loser.name ? copy.pays : copy.autoStand, line ? "ready" : "seated");
+          showDelta(bot.selector, deltas[bot.name]);
+        });
+        winnerPopup.innerHTML = "<strong>胡 " + winnerLines.map((item) => item.winner.name).join(" · ") + "</strong>" +
+          winnerLines.map((item) => "<span>" + item.winner.name + " +" + formatAgc(item.amount) + " · " + item.fan + " fan</span>").join("") +
+          allBots.map((bot) => "<small>" + bot.name + ": " + (deltas[bot.name] > 0 ? "+" : deltas[bot.name] < 0 ? "-" : "") + formatAgc(Math.abs(deltas[bot.name])) + " · " + formatAgc(simBalances[bot.name]) + "</small>").join("");
         winnerPopup.hidden = false;
-        simLog(winner.name + " " + copy.hu + " · " + fan + " fan · " + loser.name + " " + copy.pays + " " + formatAgc(amount));
+        simLog(winnerLines.map((item) => item.winner.name + " +" + formatAgc(item.amount)).join(" · ") + " · " + loser.name + " -" + formatAgc(Math.abs(deltas[loser.name])));
         simLater(() => {
           simLog(copy.next);
           runSimulatorRound(round + 1);

@@ -819,3 +819,8 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 .winner-popup strong { display:block; font-size:2rem; line-height:1.15; }
 .winner-popup span { display:block; margin:.45rem 0; font-size:1.15rem; font-weight:900; color:#7ee2a8; }
 .winner-popup small { display:block; color:#e8dcc0; line-height:1.45; }
+
+.delta-badge { position:absolute; right:-.35rem; top:-1.15rem; z-index:8; padding:.18rem .55rem; border-radius:999px; font-size:.82rem; font-weight:950; white-space:nowrap; box-shadow:0 8px 22px rgba(0,0,0,.45); animation:discard-pop .35s ease both; }
+.delta-badge.positive { background:#1f9d55; color:#fff; }
+.delta-badge.negative { background:#c0392b; color:#fff; }
+.delta-badge.zero { background:#5b5245; color:#fff3c4; }
