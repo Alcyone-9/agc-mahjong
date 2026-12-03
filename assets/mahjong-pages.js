@@ -822,9 +822,6 @@ const allBots = players.slice();
     runSimulatorRound(1);
   });
   refreshSimulatorLabels();
-  window.setTimeout(() => {
-    if (!simRunning) simButton.click();
-  }, 500);
   renderHand();
   renderTableControls();
 }
