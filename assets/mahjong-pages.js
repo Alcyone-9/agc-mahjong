@@ -180,6 +180,8 @@ function renderPrestige() {
   const copy = prestige[language] || prestige.zh;
   document.body.dataset.prestige = prestige.level;
   document.body.dataset.prestigeTitle = copy[0];
+  const stage = document.querySelector(".table-stage");
+  if (stage) stage.dataset.prestigeTitle = copy[0];
 }
 function stakeQuery() {
   return selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "?balance=" + playerBalance;

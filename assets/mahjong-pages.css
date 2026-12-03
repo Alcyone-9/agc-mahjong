@@ -476,58 +476,97 @@ body.is-standing .actions,
 body.is-standing .hand,
 body.waiting-next-round .actions,
 body.waiting-next-round .hand { pointer-events: none; opacity: .45; }
-/* Table themes by minimum bet */
+/* Royal table themes by minimum bet */
 body[data-prestige="guest"] {
-  --stage-bg: linear-gradient(145deg, #3b2418, #170d09 58%, #2b190f);
-  --felt-a: #17745a; --felt-b: #0a4635; --table-trim: rgba(214,168,75,.35);
-  --wall-a: #2e9a72; --wall-b: #146149; --table-glow: rgba(255,255,255,.09);
-  --table-pattern: rgba(255,255,255,.018); --table-mark: "贵";
+  --stage-bg: linear-gradient(145deg, #4a2b16, #170d09 58%, #2b190f);
+  --felt-a: #17745a; --felt-b: #073f30; --accent: #d6a84b; --accent-2: #fff0bd;
+  --table-trim: rgba(214,168,75,.62); --wall-a: #2e9a72; --wall-b: #0d4f3a;
+  --table-glow: rgba(255,240,189,.16); --table-pattern: rgba(255,240,189,.035); --table-mark: "贵";
 }
 body[data-prestige="gold"] {
-  --stage-bg: linear-gradient(145deg, #5a3b12, #211305 58%, #3d2708);
-  --felt-a: #14664e; --felt-b: #062e25; --table-trim: rgba(242,207,131,.78);
-  --wall-a: #d6a84b; --wall-b: #8a5a16; --table-glow: rgba(255,215,120,.2);
-  --table-pattern: rgba(255,215,120,.045); --table-mark: "金";
+  --stage-bg: radial-gradient(circle at 50% -10%, rgba(255,205,92,.5), transparent 42%), linear-gradient(145deg, #6b4510, #211305 58%, #3d2708);
+  --felt-a: #0f5f49; --felt-b: #042e25; --accent: #f2cf83; --accent-2: #fff3c4;
+  --table-trim: rgba(242,207,131,.9); --wall-a: #e3b85c; --wall-b: #8a5a16;
+  --table-glow: rgba(255,215,120,.28); --table-pattern: rgba(255,215,120,.06); --table-mark: "金";
 }
 body[data-prestige="royal"] {
-  --stage-bg: linear-gradient(145deg, #4b1020, #17060d 58%, #2d0a16);
-  --felt-a: #105c46; --felt-b: #07382c; --table-trim: rgba(230,184,92,.86);
-  --wall-a: #7e1d2d; --wall-b: #3d0a16; --table-glow: rgba(255,205,110,.18);
-  --table-pattern: rgba(255,205,110,.04); --table-mark: "皇";
+  --stage-bg: radial-gradient(circle at 12% 0%, rgba(255,190,92,.42), transparent 36%), linear-gradient(145deg, #5c1226, #17060d 58%, #2d0a16);
+  --felt-a: #4b1730; --felt-b: #160711; --accent: #e6b85c; --accent-2: #ffe7aa;
+  --table-trim: rgba(230,184,92,.94); --wall-a: #8e2438; --wall-b: #3d0a16;
+  --table-glow: rgba(255,205,110,.3); --table-pattern: rgba(255,205,110,.065); --table-mark: "皇";
 }
 body[data-prestige="imperial"] {
-  --stage-bg: linear-gradient(145deg, #641016, #1c0306 58%, #3a070c);
-  --felt-a: #0d4f3d; --felt-b: #04291f; --table-trim: rgba(255,214,120,.92);
-  --wall-a: #a51f28; --wall-b: #56080f; --table-glow: rgba(255,190,80,.22);
-  --table-pattern: rgba(255,190,80,.05); --table-mark: "帝";
+  --stage-bg: radial-gradient(circle at 50% -8%, rgba(255,196,84,.55), transparent 42%), linear-gradient(145deg, #7a1018, #1c0306 58%, #3a070c);
+  --felt-a: #57101c; --felt-b: #170308; --accent: #ffd678; --accent-2: #fff0bd;
+  --table-trim: rgba(255,214,120,.98); --wall-a: #b4232e; --wall-b: #56080f;
+  --table-glow: rgba(255,190,80,.36); --table-pattern: rgba(255,190,80,.075); --table-mark: "帝";
 }
 body[data-prestige="phoenix"] {
-  --stage-bg: radial-gradient(circle at 50% 0%, rgba(255,122,45,.42), transparent 42%), linear-gradient(145deg, #71131d, #21050a 58%, #47101c);
-  --felt-a: #174f42; --felt-b: #062b24; --table-trim: rgba(255,171,82,.95);
-  --wall-a: #d94b2b; --wall-b: #7c1d18; --table-glow: rgba(255,145,65,.28);
-  --table-pattern: rgba(255,145,65,.055); --table-mark: "凤";
+  --stage-bg: radial-gradient(circle at 50% -10%, rgba(255,122,45,.68), transparent 44%), radial-gradient(circle at 92% 88%, rgba(255,72,72,.42), transparent 34%), linear-gradient(145deg, #7c1624, #21050a 58%, #47101c);
+  --felt-a: #5b1730; --felt-b: #19040d; --accent: #ffab52; --accent-2: #ffe0a3;
+  --table-trim: rgba(255,171,82,1); --wall-a: #e4572e; --wall-b: #7c1d18;
+  --table-glow: rgba(255,145,65,.42); --table-pattern: rgba(255,145,65,.085); --table-mark: "凤";
 }
 body[data-prestige="dragon"] {
-  --stage-bg: radial-gradient(circle at 82% 8%, rgba(214,168,75,.34), transparent 36%), linear-gradient(145deg, #10251e, #030d0a 58%, #071a14);
-  --felt-a: #0c5a43; --felt-b: #03251d; --table-trim: rgba(255,222,138,.96);
-  --wall-a: #1d7a5c; --wall-b: #073d2d; --table-glow: rgba(255,222,138,.24);
-  --table-pattern: rgba(255,222,138,.05); --table-mark: "龙";
+  --stage-bg: radial-gradient(circle at 82% 4%, rgba(255,222,138,.52), transparent 38%), radial-gradient(circle at 8% 92%, rgba(20,122,92,.55), transparent 36%), linear-gradient(145deg, #12342a, #030d0a 58%, #071a14);
+  --felt-a: #0a4a38; --felt-b: #021f18; --accent: #ffde8a; --accent-2: #fff3c4;
+  --table-trim: rgba(255,222,138,1); --wall-a: #1d7a5c; --wall-b: #052f24;
+  --table-glow: rgba(255,222,138,.38); --table-pattern: rgba(255,222,138,.08); --table-mark: "龙";
 }
 body[data-prestige="sultan"] {
-  --stage-bg: radial-gradient(circle at 50% 0%, rgba(255,205,92,.38), transparent 38%), radial-gradient(circle at 8% 90%, rgba(201,59,46,.5), transparent 34%), linear-gradient(145deg, #7a0d16, #160207 58%, #43060d);
-  --felt-a: #0a4a38; --felt-b: #021f18; --table-trim: rgba(255,231,170,1);
-  --wall-a: #c93b2e; --wall-b: #650a12; --table-glow: rgba(255,224,150,.34);
-  --table-pattern: rgba(255,224,150,.07); --table-mark: "尊";
+  --stage-bg: radial-gradient(circle at 50% -12%, rgba(255,224,150,.72), transparent 42%), radial-gradient(circle at 4% 92%, rgba(201,59,46,.72), transparent 38%), radial-gradient(circle at 96% 88%, rgba(255,171,82,.42), transparent 34%), linear-gradient(145deg, #8a0f1a, #160207 58%, #43060d);
+  --felt-a: #4d0d1d; --felt-b: #120207; --accent: #ffe7aa; --accent-2: #fff8dc;
+  --table-trim: rgba(255,231,170,1); --wall-a: #d63a2e; --wall-b: #650a12;
+  --table-glow: rgba(255,224,150,.5); --table-pattern: rgba(255,224,150,.1); --table-mark: "尊";
+}
+body[data-prestige] .table-stage {
+  position: relative;
+  padding: clamp(.8rem, 1.6vw, 1.2rem);
+  border: 2px solid var(--accent);
+  outline: 1px solid var(--table-trim);
+  outline-offset: -9px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.72), 0 30px 90px rgba(0,0,0,.62), 0 0 64px var(--table-glow), inset 0 0 0 2px rgba(255,248,232,.12), inset 0 0 90px rgba(0,0,0,.52);
+}
+body[data-prestige] .table-stage::before {
+  content: attr(data-prestige-title);
+  position: absolute;
+  left: 50%;
+  top: .35rem;
+  z-index: 8;
+  transform: translateX(-50%);
+  padding: .34rem 1.15rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(35,8,10,.94), rgba(8,3,5,.94));
+  color: var(--accent-2);
+  box-shadow: 0 10px 28px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22);
+  font: 900 .92rem "Noto Serif SC", serif;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+body[data-prestige] .big-table {
+  border: 2px solid var(--accent);
+  background:
+    radial-gradient(circle at 50% 42%, var(--table-glow), transparent 34%),
+    radial-gradient(circle at 8% 8%, var(--table-glow), transparent 24%),
+    radial-gradient(circle at 92% 8%, var(--table-glow), transparent 24%),
+    repeating-radial-gradient(circle at 50% 42%, transparent 0 54px, var(--table-pattern) 55px 56px, transparent 57px 112px),
+    repeating-linear-gradient(45deg, var(--table-pattern) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, var(--table-pattern) 0 1px, transparent 1px 18px),
+    radial-gradient(ellipse at center, var(--felt-a), var(--felt-b) 72%);
+  box-shadow: inset 0 0 0 2px rgba(255,248,232,.16), inset 0 0 0 14px rgba(0,0,0,.18), inset 0 0 120px rgba(0,0,0,.58), 0 0 44px var(--table-glow);
 }
 .big-table::before {
   content: var(--table-mark, "胡");
   position: absolute;
-  right: 4%;
-  top: 4%;
+  right: 3%;
+  top: 3%;
   z-index: 0;
-  color: var(--table-trim, rgba(255,248,232,.16));
-  opacity: .13;
-  font: 900 clamp(7rem, 18vw, 15rem)/1 "Noto Serif SC", serif;
+  color: var(--accent, rgba(255,248,232,.16));
+  opacity: .2;
+  text-shadow: 0 0 34px var(--table-glow);
+  font: 900 clamp(8rem, 19vw, 16rem)/1 "Noto Serif SC", serif;
   pointer-events: none;
 }
 .big-table::after {
@@ -537,15 +576,64 @@ body[data-prestige="sultan"] {
   z-index: 0;
   border: 1px solid var(--table-trim, rgba(255,248,232,.12));
   border-radius: 20px;
-  opacity: .42;
+  box-shadow: inset 0 0 0 7px rgba(0,0,0,.12), inset 0 0 0 8px var(--table-pattern);
+  opacity: .78;
   pointer-events: none;
 }
-body[data-prestige] .seat { border-color: var(--table-trim); }
-body[data-prestige] .center-mark { border-color: var(--table-trim); color: var(--table-trim); }
-body[data-prestige="phoenix"] .table-stage,
-body[data-prestige="dragon"] .table-stage,
-body[data-prestige="sultan"] .table-stage {
-  box-shadow: 0 0 0 1px var(--table-trim), 0 28px 80px rgba(0,0,0,.5), 0 0 54px var(--table-glow);
+body[data-prestige] .center-mark {
+  border: 2px solid var(--accent);
+  background: radial-gradient(circle, var(--table-glow), transparent 68%);
+  color: var(--accent);
+  opacity: .34;
+  box-shadow: 0 0 0 10px rgba(0,0,0,.12), 0 0 0 11px var(--table-trim), 0 0 54px var(--table-glow), inset 0 0 44px rgba(0,0,0,.42);
+}
+body[data-prestige] .seat {
+  border: 1px solid var(--accent);
+  background: linear-gradient(145deg, rgba(35,8,10,.92), rgba(4,18,14,.9));
+  box-shadow: 0 14px 34px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.18), 0 0 24px var(--table-glow);
+}
+body[data-prestige] .avatar {
+  border: 1px solid var(--accent-2);
+  background: radial-gradient(circle at 35% 28%, var(--accent-2), var(--accent) 58%, #7a4d12);
+  color: #4a0d12;
+  box-shadow: 0 8px 20px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.55);
+}
+body[data-prestige] .wall i {
+  border: 1px solid var(--table-trim);
+  box-shadow: inset 0 -5px 0 rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.28), 0 5px 10px rgba(0,0,0,.36), 0 0 12px var(--table-glow);
+}
+body[data-prestige] .tile {
+  box-shadow: inset 0 -6px 0 #b98f3e, inset 0 1px 0 #fff, 0 8px 18px rgba(0,0,0,.38), 0 0 18px var(--table-glow);
+}
+body[data-prestige] .action {
+  border: 2px solid var(--accent);
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.24), transparent 42%), linear-gradient(145deg, rgba(54,10,14,.96), rgba(5,18,14,.96));
+  color: var(--accent-2);
+  box-shadow: 0 14px 34px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.24), 0 0 28px var(--table-glow);
+}
+body[data-prestige] .action.hu {
+  background: radial-gradient(circle at 35% 28%, #ffb199, transparent 42%), linear-gradient(145deg, #d63a2e, #650a12);
+  color: #fff8dc;
+}
+body[data-prestige] .table-info {
+  border: 1px solid var(--accent);
+  background: var(--stage-bg);
+  box-shadow: 0 28px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16), 0 0 44px var(--table-glow);
+}
+body[data-prestige] .table-info h1 {
+  color: var(--accent-2);
+  text-shadow: 0 3px 22px rgba(0,0,0,.55), 0 0 28px var(--table-glow);
+}
+body[data-prestige] .info-row { border-bottom-color: var(--table-trim); }
+body[data-prestige] .table-control {
+  border-color: var(--table-trim);
+  background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(0,0,0,.24));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 10px 24px rgba(0,0,0,.32);
+}
+body[data-prestige] .table-control.primary {
+  background: linear-gradient(145deg, #d63a2e, #650a12);
+  color: #fff8dc;
+  box-shadow: 0 14px 34px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.28), 0 0 28px var(--table-glow);
 }
 .table-controls {
   display: grid;
