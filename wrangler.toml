@@ -5,3 +5,8 @@ compatibility_date = "2026-12-03"
 [[kv_namespaces]]
 binding = "ROOMS"
 id = "2a0eb771cf544800acd668ff0232847a"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agc-mahjong-rooms-db"
+database_id = "1e076b0f-5455-4698-9f2b-e00d978470fb"
