@@ -552,7 +552,7 @@ if (pageType === "table") {
     });
   });
   const winnerPopup=document.createElement("div");winnerPopup.className="winner-popup";winnerPopup.hidden=true;const bigTableEl=document.querySelector(".big-table");if(bigTableEl)bigTableEl.appendChild(winnerPopup);
-  const roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
+  let roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
   let playerId = ""; let playerToken = "";
   try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
   let roomPlayers = [];
@@ -601,7 +601,7 @@ if (pageType === "table") {
     if(g.phase==="discard"&&turn&&turn.id===bot.id){const hu=await botRequest(bot,"hu");if(!hu||hu.error){const me=g.players.find(x=>x.id===bot.id);let idx=(data.myHand||[]).findIndex(t=>me&&t[0]===me.missingSuit);if(idx<0)idx=Math.floor(Math.random()*Math.max(1,(data.myHand||[]).length));await botRequest(bot,"discard",{index:idx});}break;}
     if(g.phase==="claim"&&g.lastDiscard&&g.lastDiscard.by!==bot.id){const hu=await botRequest(bot,"hu");if(!hu||hu.error)await botRequest(bot,"pass");break;}
   }}finally{botBusy=false;}}
-  botButton.addEventListener("click",async()=>{if(bots.length)return;botButton.disabled=true;botButton.textContent="Bots joining...";if(!isSeated)await roomRequest("sit");bots=[{name:"Bot Mei"},{name:"Bot Ken"},{name:"Bot Lin"}];for(const bot of bots){await botRequest(bot,"sit");await botRequest(bot,"ready",{ready:true});}await roomRequest("ready",{ready:true});botButton.textContent="Playing vs Bot";botTimer=window.setInterval(botTick,1400);botTick();pollRoom();});
+  botButton.addEventListener("click",async()=>{if(bots.length)return;botButton.disabled=true;botButton.textContent="Bots joining...";roomId=roomId+"-bot-"+Math.random().toString(36).slice(2,10);playerId="";playerToken="";isSeated=false;isReady=false;const wait=ms=>new Promise(r=>setTimeout(r,ms));await roomRequest("sit");await wait(900);bots=[{name:"Bot Mei"},{name:"Bot Ken"},{name:"Bot Lin"}];for(const bot of bots){await botRequest(bot,"sit");await wait(900);}for(const bot of bots){for(let i=0;i<5;i++){const d=await botRequest(bot,"ready",{ready:true});if(d&&!d.error)break;await wait(900);}}for(let i=0;i<5;i++){const d=await roomRequest("ready",{ready:true});if(d&&!d.error)break;await wait(900);}botButton.textContent="Playing vs Bot";botTimer=window.setInterval(botTick,1400);botTick();pollRoom();});
   pollRoom();
   renderHand();
   renderTableControls();

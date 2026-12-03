@@ -1,7 +1,7 @@
 const STAKES=[10000,50000,100000,500000,1000000,5000000,10000000];
 function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json","cache-control":"no-store","x-content-type-options":"nosniff"}});}
-function cleanRoom(v){const s=String(v||"").replace(/[^a-z0-9_-]/gi,"").slice(0,80);return /^(china|japan|global)-table-0[1-8]-(10000|50000|100000|500000|1000000|5000000|10000000)$/.test(s)?s:"";}
-function roomParts(room){const m=room.match(/^(china|japan|global)-table-0([1-8])-(\d+)$/);return{mode:m[1],stake:Number(m[3])};}
+function cleanRoom(v){const s=String(v||"").replace(/[^a-z0-9_-]/gi,"").slice(0,80);return /^(china|japan|global)-table-0[1-8]-(10000|50000|100000|500000|1000000|5000000|10000000)(-bot-[a-z0-9]{6,12})?$/.test(s)?s:"";}
+function roomParts(room){const m=room.match(/^(china|japan|global)-table-0([1-8])-(\d+)(?:-bot-[a-z0-9]+)?$/);return{mode:m[1],stake:Number(m[3])};}
 async function hash(v){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 function rid(){return crypto.randomUUID().replace(/-/g,"");}
 async function readRoom(env,room){const raw=await env.ROOMS.get("room:"+room);const d=raw?JSON.parse(raw):{players:[],game:null,startAt:0};d.players=(d.players||[]).filter(p=>Date.now()-p.seen<45000);return d;}
