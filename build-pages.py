@@ -172,7 +172,7 @@ def lobby_page(mode, data):
       <span>{data["native"]} · 四位真人玩家</span>
     </div>
   </footer>
-  <script src="assets/mahjong-pages.js?v=room11"></script>
+  <script src="assets/mahjong-pages.js?v=room12"></script>
   <script src="assets/mahjong-audio.js?v=audio2"></script>
 </body>
 </html>
@@ -269,7 +269,7 @@ def table_page(mode, data, index, table):
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room11"></script>
+  <script src="assets/mahjong-pages.js?v=room12"></script>
   <script src="assets/mahjong-audio.js?v=audio2"></script>
 </body>
 </html>

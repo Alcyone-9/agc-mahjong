@@ -258,6 +258,7 @@ function updateUrl() {
   window.history.replaceState({}, "", url);
 }
 function renderStake() {
+  const tableGrid = document.getElementById("tableGrid"); if (tableGrid) tableGrid.style.display = selectedStake ? "" : "none";
   const copy = labels[language];
   const eligible = isEligible();
   const balanceInput = document.getElementById("playerBalance");
