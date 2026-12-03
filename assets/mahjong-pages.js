@@ -173,8 +173,8 @@ function renderTableControls() {
       readyOverlay.type = "button";
       handZone.appendChild(readyOverlay);
     }
-    readyOverlay.hidden = !isSeated || gameStarted;
-    readyOverlay.textContent = isReady ? "Cancel Ready" : "Ready";
+    readyOverlay.hidden = !isSeated || (gameStarted && !isWaitingNextRound);
+    readyOverlay.textContent = isWaitingNextRound ? (isReady ? "Ready for Next Round ✓" : "Ready for Next Round") : (isReady ? "Cancel Ready" : "Ready");
   }
   const seatSouthStatus = document.getElementById("seatSouthStatus");
   if (seatSouthStatus) seatSouthStatus.innerHTML = isSeated ? '<button class="seat-stand" type="button">Stand</button> ' + (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing;
@@ -616,7 +616,7 @@ if (pageType === "table") {
   document.addEventListener("click", (event) => {
     if (event.target.closest(".ready-overlay")) {
       const button = document.getElementById("readyButton") || document.getElementById("sitButton");
-      if (button && isSeated && !gameStarted) button.click();
+      if (button && isSeated && (!gameStarted || isWaitingNextRound)) button.click();
     }
     if (event.target.closest(".seat-stand")) {
       const button = document.getElementById("standButton");
