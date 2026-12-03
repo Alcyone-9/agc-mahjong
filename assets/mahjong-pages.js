@@ -161,8 +161,9 @@ function renderTableControls() {
     sitButton.disabled = !eligible || !hasEmptySeat;
     sitButton.textContent = isSeated ? (isReady ? copy.cancelReady : copy.readyButton) : copy.sitPlay;
   }
-  if (standButton) standButton.disabled = !isSeated;
-  text("seatSouthStatus", isSeated ? (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing);
+  if (standButton) { standButton.disabled = !isSeated; standButton.hidden = !isSeated; }
+  const seatSouthStatus = document.getElementById("seatSouthStatus");
+  if (seatSouthStatus) seatSouthStatus.innerHTML = isSeated ? '<button class="seat-stand" type="button">Stand</button> ' + (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing;
   text("panelBalance", formatAgc(playerBalance));
   text("panelStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
   text("panelSeatStatus", isSeated ? (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing);
@@ -596,6 +597,10 @@ if (pageType === "table") {
   }
   window.setInterval(() => { if (isSeated) roomRequest("heartbeat"); else pollRoom(); }, 2000);
   document.addEventListener("click", (event) => {
+    if (event.target.closest(".seat-stand")) {
+      const button = document.getElementById("standButton");
+      if (button && isSeated) button.click();
+    }
     if (event.target.closest(".seat-sit")) {
       const button = document.getElementById("sitButton");
       if (button && !isSeated) button.click();

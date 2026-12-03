@@ -838,3 +838,6 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 .seat-sit { border: 1px solid var(--brass); border-radius: 999px; padding: .28rem .9rem; background: linear-gradient(135deg, #7a1f2b, #b8860b); color: #fff7e0; font: inherit; font-weight: 800; cursor: pointer; }
 .seat-sit:hover { filter: brightness(1.15); }
 .seat.bot-empty { opacity: 1; filter: none; }
+
+.seat-bottom { position: absolute; }
+.seat-stand { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); border: 1px solid var(--brass); border-radius: 999px; padding: .28rem .9rem; background: linear-gradient(135deg, #7a1f2b, #b8860b); color: #fff7e0; font: inherit; font-weight: 800; cursor: pointer; white-space: nowrap; }
