@@ -129,6 +129,7 @@ playerBalance = Math.max(0, Math.floor(playerBalance));
 let isSeated = false;
 let guestName = initialParams.get("guest") || "";
 let isReady = false;
+  let gameStarted = false;
 let lockedBet = 0;
 let countdownSeconds = 0;
 let countdownTimer = null;
@@ -162,6 +163,18 @@ function renderTableControls() {
     sitButton.textContent = isSeated ? (isReady ? copy.cancelReady : copy.readyButton) : copy.sitPlay;
   }
   if (standButton) { standButton.disabled = !isSeated; standButton.hidden = !isSeated; }
+  const handZone = document.querySelector(".hand-zone");
+  if (handZone) {
+    let readyOverlay = handZone.querySelector(".ready-overlay");
+    if (!readyOverlay) {
+      readyOverlay = document.createElement("button");
+      readyOverlay.className = "ready-overlay";
+      readyOverlay.type = "button";
+      handZone.appendChild(readyOverlay);
+    }
+    readyOverlay.hidden = !isSeated || gameStarted;
+    readyOverlay.textContent = isReady ? "Cancel Ready" : "Ready";
+  }
   const seatSouthStatus = document.getElementById("seatSouthStatus");
   if (seatSouthStatus) seatSouthStatus.innerHTML = isSeated ? '<button class="seat-stand" type="button">Stand</button> ' + (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing;
   text("panelBalance", formatAgc(playerBalance));
@@ -182,6 +195,7 @@ function finishCountdown() {
   countdownSeconds = 0;
   if (!isSeated) { renderStake(); return; }
   if (isReady) {
+    gameStarted = true;
     isReady = false;
     isWaitingNextRound = false;
     tableHistory.push({ key: "historyReady" });
@@ -518,6 +532,7 @@ if (pageType === "table") {
     if (!isSeated) return;
     isSeated = false;
     isReady = false;
+    gameStarted = false;
     lockedBet = 0;
     countdownSeconds = 0;
     if (countdownTimer) { window.clearInterval(countdownTimer); countdownTimer = null; }
@@ -597,6 +612,10 @@ if (pageType === "table") {
   }
   window.setInterval(() => { if (isSeated) roomRequest("heartbeat"); else pollRoom(); }, 2000);
   document.addEventListener("click", (event) => {
+    if (event.target.closest(".ready-overlay")) {
+      const button = document.getElementById("readyButton") || document.getElementById("sitButton");
+      if (button && isSeated && !gameStarted) button.click();
+    }
     if (event.target.closest(".seat-stand")) {
       const button = document.getElementById("standButton");
       if (button && isSeated) button.click();
