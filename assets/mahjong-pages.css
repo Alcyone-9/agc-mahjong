@@ -475,7 +475,11 @@ body.cannot-sit .hand,
 body.is-standing .actions,
 body.is-standing .hand,
 body.waiting-next-round .actions,
-body.waiting-next-round .hand { pointer-events: none; opacity: .45; }
+body.waiting-next-round .hand,
+body.not-ready .actions,
+body.not-ready .hand,
+body.is-ready .actions,
+body.is-ready .hand { pointer-events: none; opacity: .45; }
 /* Royal table themes by minimum bet */
 body[data-prestige="guest"] {
   --stage-bg: linear-gradient(145deg, #4a2b16, #170d09 58%, #2b190f);

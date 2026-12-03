@@ -26,7 +26,7 @@ const labels = {
     depositTooLow: "存款金额至少为 100,000 AGC。", withdrawInvalid: "取款金额必须大于 0 且不能超过余额。", withdrawWhileSeated: "请先站起，再取款。",
     depositDone: "存款已记录到余额。", withdrawDone: "取款已记录，余额已更新。",
     prestigeHost: "私人牌桌礼宾", prestigePriority: "余额、历史与出入款优先服务", prestigeConcierge: "专属存款 / 取款管家",
-    minimumPlayers: "最低开局人数", twoPlayers: "2 位真人玩家", ready: "可以开局", waitingOneMore: "等待第 2 位玩家", seatFull: "座位已满，不能入座。请等待空位。", waitingNextRound: "已入座，等待下一局开始。", historySatNextRound: "入座并等待下一局"
+    minimumPlayers: "最低开局人数", twoPlayers: "2 位真人玩家", ready: "可以开局", waitingOneMore: "等待第 2 位玩家", seatFull: "座位已满，不能入座。请等待空位。", waitingNextRound: "已入座，等待下一局开始。", historySatNextRound: "入座并等待下一局", readyButton: "准备", cancelReady: "取消准备", seatedNotReady: "已入座，尚未准备", readyWaitingOpponent: "已准备，等待对手准备", betPlaced: "最低下注已锁定。按下准备后等待对手。", historyReady: "已准备", historyCancelReady: "取消准备", waitingReady: "等待玩家准备"
   },
   en: {
     brand: "Hu Mahjong", backHome: "Back home", backLobby: "Back to lobby",
@@ -55,7 +55,7 @@ const labels = {
     depositTooLow: "Deposit amount must be at least 100,000 AGC.", withdrawInvalid: "Withdrawal must be above 0 and cannot exceed your balance.", withdrawWhileSeated: "Stand up before withdrawing.",
     depositDone: "Deposit recorded in your balance.", withdrawDone: "Withdrawal recorded and balance updated.",
     prestigeHost: "Private table host", prestigePriority: "Priority balance, history, and cashier service", prestigeConcierge: "Personal deposit / withdraw concierge",
-    minimumPlayers: "Minimum to start", twoPlayers: "2 real players", ready: "Ready to start", waitingOneMore: "Waiting for a second player", seatFull: "All seats are full. You can sit only when a seat opens.", waitingNextRound: "Seated. You will play when the next round starts.", historySatNextRound: "Sat down for the next round"
+    minimumPlayers: "Minimum to start", twoPlayers: "2 real players", ready: "Ready to start", waitingOneMore: "Waiting for a second player", seatFull: "All seats are full. You can sit only when a seat opens.", waitingNextRound: "Seated. You will play when the next round starts.", historySatNextRound: "Sat down for the next round", readyButton: "Ready", cancelReady: "Cancel Ready", seatedNotReady: "Seated, not ready", readyWaitingOpponent: "Ready, waiting for opponent", betPlaced: "Minimum bet placed. Press Ready and wait for an opponent.", historyReady: "Ready", historyCancelReady: "Cancelled Ready", waitingReady: "Waiting for players to ready"
   },
   ja: {
     brand: "胡了麻将", backHome: "ホームへ戻る", backLobby: "ロビーへ戻る",
@@ -84,7 +84,7 @@ const labels = {
     depositTooLow: "入金額は100,000 AGC以上にしてください。", withdrawInvalid: "出金額は0より大きく、残高以下にしてください。", withdrawWhileSeated: "出金する前に立ってください。",
     depositDone: "入金を残高に記録しました。", withdrawDone: "出金を記録し、残高を更新しました。",
     prestigeHost: "専属テーブルホスト", prestigePriority: "残高、履歴、入出金の優先サービス", prestigeConcierge: "専属の入金 / 出金コンシェルジュ",
-    minimumPlayers: "最低開始人数", twoPlayers: "真人プレイヤー2人", ready: "開始できます", waitingOneMore: "2人目を待っています", seatFull: "満席です。空席が出たときだけ座れます。", waitingNextRound: "着席しました。次の局から対局します。", historySatNextRound: "次の局のために着席しました"
+    minimumPlayers: "最低開始人数", twoPlayers: "真人プレイヤー2人", ready: "開始できます", waitingOneMore: "2人目を待っています", seatFull: "満席です。空席が出たときだけ座れます。", waitingNextRound: "着席しました。次の局から対局します。", historySatNextRound: "次の局のために着席しました", readyButton: "準備完了", cancelReady: "準備を取り消す", seatedNotReady: "着席中、未準備", readyWaitingOpponent: "準備完了、相手待ち", betPlaced: "最低ベットを置きました。準備完了を押して相手を待ってください。", historyReady: "準備完了", historyCancelReady: "準備を取り消しました", waitingReady: "プレイヤーの準備待ち"
   }
 };
 
@@ -126,6 +126,8 @@ let playerBalance = Number(initialParams.get("balance")) || (() => {
 })();
 playerBalance = Math.max(0, Math.floor(playerBalance));
 let isSeated = false;
+let isReady = false;
+let lockedBet = 0;
 let isWaitingNextRound = false;
 const tableHistory = [{ key: "historyEntered" }];
 
@@ -142,19 +144,24 @@ function renderTableControls() {
   const info = document.getElementById("tableInfo");
   const seatedPlayers = info ? Number(info.dataset.players || 0) : 0;
   const hasEmptySeat = seatedPlayers < 4;
-  if (!eligible || !hasEmptySeat) { isSeated = false; isWaitingNextRound = false; }
+  if (!eligible || !hasEmptySeat) { isSeated = false; isReady = false; lockedBet = 0; isWaitingNextRound = false; }
   document.body.classList.toggle("is-seated", isSeated);
   document.body.classList.toggle("is-standing", !isSeated);
   document.body.classList.toggle("waiting-next-round", isSeated && isWaitingNextRound);
+  document.body.classList.toggle("not-ready", isSeated && !isReady);
+  document.body.classList.toggle("is-ready", isSeated && isReady);
   document.body.classList.toggle("seat-full", !hasEmptySeat);
   const sitButton = document.getElementById("sitButton");
   const standButton = document.getElementById("standButton");
-  if (sitButton) sitButton.disabled = !eligible || isSeated || !hasEmptySeat;
+  if (sitButton) {
+    sitButton.disabled = !eligible || !hasEmptySeat;
+    sitButton.textContent = isSeated ? (isReady ? copy.cancelReady : copy.readyButton) : copy.sitPlay;
+  }
   if (standButton) standButton.disabled = !isSeated;
-  text("seatSouthStatus", isSeated ? (isWaitingNextRound ? copy.waitingNextRound : copy.yourTurn) : copy.standing);
+  text("seatSouthStatus", isSeated ? (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing);
   text("panelBalance", formatAgc(playerBalance));
   text("panelStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
-  text("panelSeatStatus", isSeated ? (isWaitingNextRound ? copy.waitingNextRound : copy.seated) : copy.standing);
+  text("panelSeatStatus", isSeated ? (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing);
   const historyList = document.getElementById("historyList");
   if (historyList) {
     historyList.innerHTML = "";
@@ -246,7 +253,7 @@ function renderStake() {
     const note = document.getElementById("eligibilityNote");
     if (note) {
       note.className = "eligibility-note " + (eligible && hasEmptySeat ? "eligible" : "blocked");
-      note.textContent = !hasEmptySeat ? copy.seatFull : isSeated ? (isWaitingNextRound ? copy.waitingNextRound : copy.nowSeated) : eligible ? copy.eligibleToSit : selectedStake ? copy.cannotSit : copy.chooseStakeToSit;
+      note.textContent = !hasEmptySeat ? copy.seatFull : isSeated ? (isReady ? copy.readyWaitingOpponent : copy.betPlaced + " " + formatAgc(lockedBet)) : eligible ? copy.eligibleToSit : selectedStake ? copy.cannotSit : copy.chooseStakeToSit;
     }
     document.body.classList.toggle("cannot-sit", !eligible || !hasEmptySeat);
     renderPrestige();
@@ -265,7 +272,7 @@ function tableName(node) {
 function tableStatusText(players, status) {
   const copy = labels[language];
   if (Number(players) < 2) return copy.waitingOneMore;
-  if (Number(players) < 4) return copy.ready;
+  if (Number(players) < 4) return copy.waitingReady;
   return copy[status] || copy.playing;
 }
 
@@ -446,16 +453,27 @@ if (pageType === "table") {
   if (sitButton) sitButton.addEventListener("click", () => {
     const info = document.getElementById("tableInfo");
     const seatedPlayers = info ? Number(info.dataset.players || 0) : 0;
-    if (!isEligible() || isSeated || seatedPlayers >= 4) return;
+    if (!isEligible() || seatedPlayers >= 4) return;
+    if (isSeated) {
+      isReady = !isReady;
+      tableHistory.push({ key: isReady ? "historyReady" : "historyCancelReady" });
+      renderStake();
+      showStatus(isReady ? labels[language].readyWaitingOpponent : labels[language].seatedNotReady);
+      return;
+    }
     isSeated = true;
+    isReady = false;
+    lockedBet = selectedStake;
     isWaitingNextRound = Boolean(info && ["playing", "full"].includes(info.dataset.status));
-    tableHistory.push({ key: isWaitingNextRound ? "historySatNextRound" : "historySat" });
+    tableHistory.push({ key: isWaitingNextRound ? "historySatNextRound" : "historySat", amount: lockedBet });
     renderStake();
-    showStatus(isWaitingNextRound ? labels[language].waitingNextRound : labels[language].nowSeated);
+    showStatus(labels[language].betPlaced + " " + formatAgc(lockedBet));
   });
   if (standButton) standButton.addEventListener("click", () => {
     if (!isSeated) return;
     isSeated = false;
+    isReady = false;
+    lockedBet = 0;
     isWaitingNextRound = false;
     tableHistory.push({ key: "historyStood" });
     renderStake();
