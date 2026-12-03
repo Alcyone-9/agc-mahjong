@@ -473,7 +473,9 @@ body.cannot-sit .big-table { filter: saturate(.55) brightness(.72); }
 body.cannot-sit .actions,
 body.cannot-sit .hand,
 body.is-standing .actions,
-body.is-standing .hand { pointer-events: none; opacity: .45; }
+body.is-standing .hand,
+body.waiting-next-round .actions,
+body.waiting-next-round .hand { pointer-events: none; opacity: .45; }
 .prestige-banner {
   display: grid;
   grid-template-columns: 54px 1fr;
