@@ -586,7 +586,8 @@ if (pageType === "table") {
   const bigTable = document.querySelector(".big-table");
   if (bigTable) bigTable.appendChild(winnerPopup);
   let simRunning = false;
-  const simBalances = { "Bot Mei": 500000, "Bot Ken": 300000, "Bot Lin": 750000, "Bot Tao": 1000000 };
+  const simBalances = { "Bot Mei": 500000, "Bot Ken": 300000, "Bot Lin": 750000, "Bot Tao": 1000000, "Bot Ryu": 600000, "Bot Ana": 850000 };
+  let simSeated = [];
   let simTimers = [];
   function simText() { return simulatorCopy[language] || simulatorCopy.en; }
   function simLater(fn, delay) { const id = window.setTimeout(fn, delay); simTimers.push(id); return id; }
@@ -635,20 +636,24 @@ if (pageType === "table") {
     if (!simRunning) return;
     const copy = simText();
     const stake = selectedStake || 10000;
+    if (discards) discards.innerHTML = "";
+    winnerPopup.hidden = true;
+    clearDeltas();
+    simLog("Round " + round + " · " + formatAgc(stake));
+    if (simSeated.length) {
+      readyPhase(round, stake);
+      return;
+    }
     const bots = [
       { selector: ".seat-right", name: "Bot Mei" },
       { selector: ".seat-top", name: "Bot Ken" },
       { selector: ".seat-left", name: "Bot Lin" },
       { selector: ".seat-bottom", name: "Bot Tao" }
     ];
-    if (discards) discards.innerHTML = "";
-    winnerPopup.hidden = true;
-    clearDeltas();
     setBotSeat(".seat-right", copy.empty, "", "empty");
     setBotSeat(".seat-top", copy.empty, "", "empty");
     setBotSeat(".seat-left", copy.empty, "", "empty");
     setBotSeat(".seat-bottom", copy.empty, "", "empty");
-    simLog("Round " + round + " · " + formatAgc(stake));
     simLater(() => {
       setBotSeat(bots[0].selector, bots[0].name, copy.seated + " · " + copy.bet + " " + formatAgc(stake), "seated");
       simLog(bots[0].name + " " + copy.seated + " · " + formatAgc(stake));
@@ -683,10 +688,54 @@ if (pageType === "table") {
         }
         setBotSeat(bots[1].selector, copy.empty, "", "empty");
         simLog(bots[1].name + " " + copy.autoStand);
-        simLater(() => playBotTurns(round, [bots[0], bots[2], bots[3]], stake), 900);
+        simSeated = [bots[0], bots[2], bots[3]];
+        simLater(() => playBotTurns(round, simSeated.slice(), stake), 900);
       };
       tick();
     }, 3900);
+  }
+  function readyPhase(round, stake) {
+    const copy = simText();
+    const seated = simSeated.slice();
+    seated.forEach((bot) => setBotSeat(bot.selector, bot.name, copy.seated + " · " + copy.notReady, "seated"));
+    const notReady = seated[round % seated.length];
+    const readyBots = seated.filter((bot) => bot !== notReady);
+    readyBots.forEach((bot, index) => {
+      simLater(() => {
+        setBotSeat(bot.selector, bot.name, copy.ready, "ready");
+        simLog(bot.name + " " + copy.ready);
+      }, 700 + index * 700);
+    });
+    simLater(() => {
+      const selectors = [".seat-right", ".seat-top", ".seat-left", ".seat-bottom"];
+      const emptySelector = selectors.find((selector) => !seated.some((bot) => bot.selector === selector));
+      const pool = ["Bot Ken", "Bot Ryu", "Bot Ana", "Bot Mei", "Bot Lin", "Bot Tao"];
+      const replacementName = pool.find((name) => !seated.some((bot) => bot.name === name));
+      const replacement = { selector: emptySelector, name: replacementName };
+      let count = 5;
+      const tick = () => {
+        if (!simRunning) return;
+        if (count > 0) {
+          if (count === 3 && replacement.selector) {
+            setBotSeat(replacement.selector, replacement.name, copy.seated + " · " + copy.bet + " " + formatAgc(stake), "seated");
+            simLog(replacement.name + " " + copy.seated + " · " + formatAgc(stake));
+          }
+          if (count === 2 && replacement.selector) {
+            setBotSeat(replacement.selector, replacement.name, copy.ready, "ready");
+            simLog(replacement.name + " " + copy.ready);
+          }
+          simLog(copy.countdown + ": " + count);
+          count -= 1;
+          simLater(tick, 800);
+          return;
+        }
+        setBotSeat(notReady.selector, copy.empty, "", "empty");
+        simLog(notReady.name + " " + copy.autoStand);
+        simSeated = readyBots.concat(replacement.selector ? [replacement] : []);
+        simLater(() => playBotTurns(round, simSeated.slice(), stake), 900);
+      };
+      tick();
+    }, 700 + readyBots.length * 700);
   }
   function playBotTurns(round, players, stake) {
     if (!simRunning) return;
@@ -717,7 +766,7 @@ if (pageType === "table") {
         const shuffled = players.slice().sort(() => Math.random() - 0.5);
         const winners = shuffled.slice(0, 2);
         const loser = shuffled[2];
-        const deltas = { "Bot Mei": 0, "Bot Ken": 0, "Bot Lin": 0, "Bot Tao": 0 };
+        const deltas = {}; players.forEach((p) => { deltas[p.name] = 0; });
         const winnerLines = winners.map((winner) => {
           const fan = 1 + Math.floor(Math.random() * 3);
           const amount = stake * fan;
@@ -726,15 +775,10 @@ if (pageType === "table") {
           return { winner, fan, amount };
         });
         Object.keys(deltas).forEach((name) => { simBalances[name] += deltas[name]; });
-        const allBots = [
-          { selector: ".seat-right", name: "Bot Mei" },
-          { selector: ".seat-top", name: "Bot Ken" },
-          { selector: ".seat-left", name: "Bot Lin" },
-          { selector: ".seat-bottom", name: "Bot Tao" }
-        ];
+const allBots = players.slice();
         allBots.forEach((bot) => {
           const line = winnerLines.find((item) => item.winner.name === bot.name);
-          setBotSeat(bot.selector, bot.name, line ? copy.hu + " · " + line.fan + " fan" : bot.name === loser.name ? copy.pays : copy.autoStand, line ? "ready" : "seated");
+          setBotSeat(bot.selector, bot.name, line ? copy.hu + " · " + line.fan + " fan" : bot.name === loser.name ? copy.pays : copy.seated, line ? "ready" : "seated");
           showDelta(bot.selector, deltas[bot.name]);
         });
         winnerPopup.innerHTML = "<strong>胡 " + winnerLines.map((item) => item.winner.name).join(" · ") + "</strong>" +
@@ -757,6 +801,7 @@ if (pageType === "table") {
   simButton.addEventListener("click", () => {
     if (simRunning) { stopSimulator(); return; }
     simRunning = true;
+    simSeated = [];
     refreshSimulatorLabels();
     const log = document.getElementById("simulatorLog");
     if (log) log.innerHTML = "";
