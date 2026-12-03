@@ -474,6 +474,55 @@ body.cannot-sit .actions,
 body.cannot-sit .hand,
 body.is-standing .actions,
 body.is-standing .hand { pointer-events: none; opacity: .45; }
+.prestige-banner {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: .85rem;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(214,168,75,.72);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(145,20,24,.52), rgba(214,168,75,.18) 55%, rgba(4,25,19,.72));
+  box-shadow: 0 18px 42px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,231,170,.32);
+}
+.prestige-emblem {
+  width: 54px; height: 54px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(255,231,170,.72);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe7aa, #c99a35 58%, #7a4d12);
+  color: #5d0d10;
+  font: 900 1.65rem "Noto Serif SC", serif;
+  box-shadow: 0 10px 24px rgba(0,0,0,.34);
+}
+.prestige-banner strong {
+  display: block;
+  color: #ffe7aa;
+  font-size: 1.18rem;
+  letter-spacing: .02em;
+}
+.prestige-banner p { margin: .25rem 0 .55rem; color: #fff3d6; }
+.prestige-service {
+  display: grid;
+  gap: .28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #e8dcc0;
+  font-size: .88rem;
+  font-weight: 800;
+}
+.prestige-service li::before { content: "◆ "; color: #f2cf83; }
+body[data-prestige="sultan"] .table-stage,
+body[data-prestige="sultan"] .table-info {
+  border-color: rgba(214,168,75,.78);
+  box-shadow: 0 0 0 1px rgba(201,59,46,.35), 0 24px 70px rgba(145,20,24,.28);
+}
+body[data-prestige="imperial"] .prestige-banner,
+body[data-prestige="sultan"] .prestige-banner {
+  background: linear-gradient(145deg, rgba(190,45,45,.66), rgba(214,168,75,.26) 52%, rgba(35,5,8,.82));
+}
 .table-controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
