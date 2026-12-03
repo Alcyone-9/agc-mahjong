@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将巅峰桌，国际竞赛规则真人牌桌。">
   <title>巅峰桌 · 国际竞赛规则</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room9">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room10">
 </head>
 <body class="table-page" data-page="table" data-mode="global">
   <header>
@@ -71,7 +71,6 @@
         <button class="table-control" id="standButton" type="button" data-i18n="stand">站起</button>
         <button class="table-control" id="balanceButton" type="button" data-panel="balancePanel" aria-expanded="false" data-i18n="balance">余额</button>
         <button class="table-control" id="historyButton" type="button" data-panel="historyPanel" aria-expanded="false" data-i18n="history">历史记录</button>
-        <button class="table-control wide" id="cashierButton" type="button" data-panel="cashierPanel" aria-expanded="false" data-i18n="depositWithdraw">存款 / 取款</button>
       </div>
       <section class="table-panel" id="balancePanel" hidden>
         <h2 data-i18n="balance">余额</h2>
@@ -83,17 +82,6 @@
         <h2 data-i18n="history">历史记录</h2>
         <ul class="history-list" id="historyList"></ul>
       </section>
-      <section class="table-panel" id="cashierPanel" hidden>
-        <h2 data-i18n="depositWithdraw">存款 / 取款</h2>
-        <p data-i18n="cashierHelp">Agent 只管理存款和取款。最低存款 100,000 AGC，无最高上限。</p>
-        <label class="cashier-label" for="cashierAmount"><span data-i18n="amount">金额</span></label>
-        <div class="balance-input"><input id="cashierAmount" type="number" min="0" step="10000" value="100000" inputmode="numeric" aria-label="Deposit or withdrawal amount"><span>AGC</span></div>
-        <div class="cashier-actions">
-          <button class="table-control primary" id="depositButton" type="button" data-i18n="deposit">存款</button>
-          <button class="table-control" id="withdrawButton" type="button" data-i18n="withdraw">取款</button>
-        </div>
-        <p class="cashier-note" id="cashierNote" role="status" aria-live="polite"></p>
-      </section>
       <p id="ruleNote"></p>
       <div class="prototype-note" id="agentNote"></div>
       <div class="prototype-note" id="prototypeNote"></div>
@@ -103,6 +91,6 @@
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room9"></script>
+  <script src="assets/mahjong-pages.js?v=room10"></script>
 </body>
 </html>
