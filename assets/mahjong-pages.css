@@ -834,3 +834,7 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
   .wall-top { top: 130px; }
   .table-status { top: 40px; }
 }
+
+.seat-sit { border: 1px solid var(--brass); border-radius: 999px; padding: .28rem .9rem; background: linear-gradient(135deg, #7a1f2b, #b8860b); color: #fff7e0; font: inherit; font-weight: 800; cursor: pointer; }
+.seat-sit:hover { filter: brightness(1.15); }
+.seat.bot-empty { opacity: 1; filter: none; }

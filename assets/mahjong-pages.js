@@ -296,7 +296,7 @@ function renderStake() {
       if (!seat) return;
       seat.classList.add("bot-empty");
       const labelsInSeat = seat.querySelectorAll("span span, small");
-      if (labelsInSeat[0]) labelsInSeat[0].textContent = language === "ja" ? "空席" : language === "zh" ? "空座" : "Empty seat";
+      if (labelsInSeat[0]) labelsInSeat[0].innerHTML = '<button class="seat-sit" type="button">Sit</button>';
       if (labelsInSeat[1]) labelsInSeat[1].textContent = "";
     });
     const discardsNode = document.getElementById("discards");
@@ -501,32 +501,7 @@ if (pageType === "table") {
   document.querySelectorAll("[data-action]").forEach((button, index) => {
     button.addEventListener("click", () => showStatus(modes[pageMode][language].actionStatus[index]));
   });
-  const guestPanel = document.createElement("section");
-  guestPanel.className = "table-panel guest-panel";
-  guestPanel.innerHTML = '<h2>Play as Guest</h2><label class="cashier-label" for="guestName">Name</label><div class="balance-input"><input id="guestName" type="text" maxlength="24" placeholder="Your name" autocomplete="nickname"></div><label class="cashier-label" for="guestAgc">AGC amount</label><div class="balance-input"><input id="guestAgc" type="number" min="100000" step="10000" value="500000000" inputmode="numeric"><span>AGC</span></div><div class="cashier-actions"><button class="table-control primary" id="guestEnter" type="button">Enter Table</button></div><p class="cashier-note" id="guestNote" role="status" aria-live="polite"></p>';
-  const controlsNode = document.querySelector(".table-controls");
-  if (controlsNode) controlsNode.before(guestPanel);
-  const guestNameInput = document.getElementById("guestName");
-  const guestAgcInput = document.getElementById("guestAgc");
-  if (guestNameInput && guestName) guestNameInput.value = guestName;
-  if (guestAgcInput) guestAgcInput.value = String(playerBalance);
-  function applyGuest() {
-    const name = guestNameInput ? guestNameInput.value.trim() : "";
-    const amount = Math.floor(Number(guestAgcInput && guestAgcInput.value) || 0);
-    const note = document.getElementById("guestNote");
-    if (!name) { if (note) note.textContent = "Enter your name first."; return false; }
-    if (amount < 100000) { if (note) note.textContent = "Minimum AGC amount is 100,000."; return false; }
-    guestName = name;
-    playerBalance = amount;
-    try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); localStorage.setItem("mahjongGuestName", guestName); } catch (error) {}
-    const seatName = document.querySelector(".seat-bottom span span");
-    if (seatName) seatName.textContent = guestName;
-    if (note) note.textContent = guestName + " entered with " + formatAgc(playerBalance) + ".";
-    renderStake();
-    return true;
-  }
-  const guestEnter = document.getElementById("guestEnter");
-  if (guestEnter) guestEnter.addEventListener("click", applyGuest);
+  function applyGuest() { if (!guestName) guestName = "Guest"; return true; }
   const sitButton = document.getElementById("sitButton");
   const standButton = document.getElementById("standButton");
   if (sitButton) sitButton.addEventListener("click", () => {
@@ -613,8 +588,8 @@ if (pageType === "table") {
   const roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
   let playerId = "";
   try {
-    playerId = localStorage.getItem("mahjongPlayerId") || "";
-    if (!playerId) { playerId = "p-" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("mahjongPlayerId", playerId); }
+    playerId = sessionStorage.getItem("mahjongPlayerId") || "";
+    if (!playerId) { playerId = "p-" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("mahjongPlayerId", playerId); }
   } catch (error) { playerId = "p-" + Math.random().toString(36).slice(2); }
   let roomPlayers = [];
   function renderRoom() {
@@ -627,7 +602,7 @@ if (pageType === "table") {
       seat.classList.toggle("bot-empty", !player);
       seat.classList.toggle("bot-ready", Boolean(player && player.ready));
       const labelsInSeat = seat.querySelectorAll("span span, small");
-      if (labelsInSeat[0]) labelsInSeat[0].textContent = player ? player.name : "Empty seat";
+      if (labelsInSeat[0]) { if (player) labelsInSeat[0].textContent = player.name; else labelsInSeat[0].innerHTML = '<button class="seat-sit" type="button">Sit</button>'; }
       if (labelsInSeat[1]) labelsInSeat[1].textContent = player ? (player.ready ? "Ready" : "Seated, not ready") + " · " + formatAgc(player.balance) : "";
     });
     const count = roomPlayers.length;
@@ -652,6 +627,12 @@ if (pageType === "table") {
     } catch (error) {}
   }
   window.setInterval(() => { if (isSeated) roomRequest("heartbeat"); else pollRoom(); }, 2000);
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".seat-sit")) {
+      const button = document.getElementById("sitButton");
+      if (button && !isSeated) button.click();
+    }
+  });
   pollRoom();
   const simulatorCopy = {
     zh: { start: "启动机器人模拟", stop: "停止模拟", title: "机器人模拟记录", empty: "空座", seated: "已入座", bet: "已下注", ready: "已准备", notReady: "未准备", countdown: "2 位机器人已准备，倒计时", joined: "在倒计时中入座并准备", autoStand: "未准备，自动站起", startRound: "本局开始", discard: "打出", pung: "碰", kong: "杠", hu: "胡了", wins: "获胜", pays: "支付", next: "下一局所有机器人重新准备" },
