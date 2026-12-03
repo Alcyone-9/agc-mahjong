@@ -148,7 +148,7 @@ def lobby_page(mode, data):
   <main>
     <div class="wrap lobby-hero">
       <div class="kicker" id="modeKicker">{data["native"]}</div>
-      <h1><span id="modeTitleA">{data["name"]}</span><br><span class="red" id="modeTitleB">大厅</span></h1>
+      <h1><span id="modeTitleA">{data["name"]}</span> <span class="red" id="modeTitleB">大厅</span></h1>
       <p class="lead" id="modeLead">{data["lead"]}</p>
 {stake_panel()}
       <h2 class="step-label mode-step"><span>2</span><span data-i18n="modeStepTitle">选择玩法</span></h2>

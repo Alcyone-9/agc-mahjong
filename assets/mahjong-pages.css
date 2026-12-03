@@ -67,7 +67,7 @@ h1, h2, h3 { font-family: "Noto Serif SC", "Songti SC", "Hiragino Mincho ProN", 
 .kicker { display: inline-flex; align-items: center; gap: .55rem; color: #f2cf83; font-weight: 900; letter-spacing: .08em; }
 .kicker::before { content: ""; width: 34px; height: 2px; background: var(--cinnabar); }
 .lobby-hero { padding: clamp(3rem, 7vw, 6rem) 0 2.2rem; }
-.lobby-hero h1 { margin: .75rem 0 1rem; font-size: clamp(3.2rem, 8vw, 6.6rem); letter-spacing: -.04em; }
+.lobby-hero h1 { margin: .75rem 0 1rem; font-size: clamp(1.8rem, 5.2vw, 4.8rem); letter-spacing: -.04em; white-space: nowrap; }
 .lobby-hero h1 .red { color: #ff6a55; }
 .lead { max-width: 44rem; color: #d7e2da; font-size: clamp(1.05rem, 1.7vw, 1.28rem); }
 .mode-tabs { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
