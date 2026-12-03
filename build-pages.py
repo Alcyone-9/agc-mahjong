@@ -87,7 +87,7 @@ def header(back_href, back_key, back_text):
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="胡了麻将">
         <span class="brand-tile" aria-hidden="true">胡</span>
-        <span><span data-i18n="brand">胡了麻将</span><small>REAL PLAYER MAHJONG</small></span>
+        <span><span data-i18n="brand">胡了麻将</span><small>PLAY REAL. WIN AGC.</small></span>
       </a>
       <div class="nav-actions">
         <a class="back-link" href="{back_href}" data-preserve-stake data-i18n="{back_key}">{back_text}</a>
