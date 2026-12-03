@@ -179,7 +179,7 @@ function renderTableControls() {
   const seatSouthStatus = document.getElementById("seatSouthStatus");
   if (seatSouthStatus) seatSouthStatus.innerHTML = isSeated ? '<button class="seat-stand" type="button">Stand</button> ' + (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing;
   text("panelBalance", formatAgc(playerBalance));
-  text("panelStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
+  text("panelStake", selectedStake ? formatAgc(selectedStake) : "Choose minimum bet");
   text("panelSeatStatus", isSeated ? (isReady ? copy.readyWaitingOpponent : copy.seatedNotReady) : copy.standing);
   const historyList = document.getElementById("historyList");
   if (historyList) {
@@ -289,7 +289,7 @@ function renderStake() {
   document.querySelectorAll(".table-card").forEach((card) => {
     const stake = card.querySelector(".stake-text");
     const enter = card.querySelector(".enter-table");
-    if (stake) stake.textContent = copy.minimumBet + " " + (selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
+    if (stake) stake.textContent = copy.minimumBet + " " + (selectedStake ? formatAgc(selectedStake) : "Choose minimum bet");
     if (enter) {
       const base = enter.getAttribute("href").split("?")[0];
       enter.href = base + stakeQuery();
@@ -301,7 +301,7 @@ function renderStake() {
     link.href = base + stakeQuery();
   });
   if (pageType === "table") {
-    text("infoStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
+    text("infoStake", selectedStake ? formatAgc(selectedStake) : "Choose minimum bet");
     text("infoBalance", formatAgc(playerBalance));
     const info = document.getElementById("tableInfo");
     const hasEmptySeat = !info || Number(info.dataset.players || 0) < 4;
