@@ -72,9 +72,9 @@ def stake_panel():
     )
     return f"""      <section class="stake-panel" id="stakePanel" aria-label="Minimum bet">
         <h2 class="step-label"><span>1</span><span data-i18n="stakeTitle">选择最低下注</span></h2>
-        <p><strong data-i18n="depositRule">最低存款 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">存款余额就是玩家用于对局下注的余额。</span></p>
+        <p><strong data-i18n="depositRule">最低余额 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">玩家余额就是玩家用于对局下注的余额。</span></p>
         <div class="balance-row">
-          <label for="playerBalance"><span data-i18n="balanceLabel">玩家存款余额</span><small data-i18n="balanceHelp">余额必须达到牌桌最低下注，才能入座。</small></label>
+          <label for="playerBalance"><span data-i18n="balanceLabel">玩家余额</span><small data-i18n="balanceHelp">余额必须达到牌桌最低下注，才能入座。</small></label>
           <div class="balance-input"><input id="playerBalance" type="number" min="100000" step="10000" value="100000" inputmode="numeric" aria-label="Player balance"><span>AGC</span></div>
         </div>
         <div class="stake-options" role="group" aria-label="Minimum bet">{buttons}</div>
@@ -141,7 +141,7 @@ def lobby_page(mode, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{data["name"]}大厅，选择一张真人牌桌。">
   <title>{data["title"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room12">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room13">
 </head>
 <body data-page="lobby" data-mode="{mode}">
 {header("index.html", "backHome", "返回首页")}
@@ -172,8 +172,8 @@ def lobby_page(mode, data):
       <span>{data["native"]} · 四位真人玩家</span>
     </div>
   </footer>
-  <script src="assets/mahjong-pages.js?v=room15"></script>
-  <script src="assets/mahjong-audio.js?v=audio2"></script>
+  <script src="assets/mahjong-pages.js?v=room16"></script>
+  <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
 '''
@@ -198,7 +198,7 @@ def table_page(mode, data, index, table):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{zh}，{data["native"]}真人牌桌。">
   <title>{zh} · {data["native"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room12">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room13">
 </head>
 <body class="table-page" data-page="table" data-mode="{mode}">
 {header(f"{mode}.html", "backLobby", "返回大厅")}
@@ -239,7 +239,7 @@ def table_page(mode, data, index, table):
         <div class="info-row"><span data-i18n="infoPlayers">玩家</span><strong id="infoPlayers"></strong></div>
         <div class="info-row"><span data-i18n="minimumPlayers">最低开局人数</span><strong data-i18n="twoPlayers">2 位真人玩家</strong></div>
         <div class="info-row"><span data-i18n="infoStake">最低下注</span><strong id="infoStake"></strong></div>
-        <div class="info-row"><span data-i18n="infoBalance">存款余额</span><strong id="infoBalance"></strong></div>
+        <div class="info-row"><span data-i18n="infoBalance">玩家余额</span><strong id="infoBalance"></strong></div>
         <div class="info-row"><span data-i18n="infoPace">节奏</span><strong id="infoPace"></strong></div>
         <div class="info-row"><span data-i18n="infoStatus">状态</span><strong id="infoStatus"></strong></div>
       </div>
@@ -252,7 +252,7 @@ def table_page(mode, data, index, table):
       </div>
       <section class="table-panel" id="balancePanel" hidden>
         <h2 data-i18n="balance">余额</h2>
-        <div class="info-row"><span data-i18n="infoBalance">存款余额</span><strong id="panelBalance"></strong></div>
+        <div class="info-row"><span data-i18n="infoBalance">玩家余额</span><strong id="panelBalance"></strong></div>
         <div class="info-row"><span data-i18n="infoStake">最低下注</span><strong id="panelStake"></strong></div>
         <div class="info-row"><span data-i18n="seatStatus">座位状态</span><strong id="panelSeatStatus"></strong></div>
       </section>
@@ -269,8 +269,8 @@ def table_page(mode, data, index, table):
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room15"></script>
-  <script src="assets/mahjong-audio.js?v=audio2"></script>
+  <script src="assets/mahjong-pages.js?v=room16"></script>
+  <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
 '''

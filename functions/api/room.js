@@ -1,51 +1,45 @@
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
-}
-function cleanRoom(value) {
-  return String(value || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 80);
-}
-async function readRoom(env, room) {
-  const raw = await env.ROOMS.get("room:" + room);
-  const data = raw ? JSON.parse(raw) : { players: [] };
-  const now = Date.now();
-  data.players = (data.players || []).filter((p) => now - p.seen < 45000);
-  return data;
-}
-async function writeRoom(env, room, data) {
-  await env.ROOMS.put("room:" + room, JSON.stringify(data), { expirationTtl: 3600 });
-}
-export async function onRequestGet({ request, env }) {
-  const url = new URL(request.url);
-  const room = cleanRoom(url.searchParams.get("room"));
-  if (!room) return json({ error: "room required" }, 400);
-  return json(await readRoom(env, room));
-}
-export async function onRequestPost({ request, env }) {
-  const body = await request.json().catch(() => ({}));
-  const room = cleanRoom(body.room);
-  const id = String(body.id || "").slice(0, 80);
-  if (!room || !id) return json({ error: "room and id required" }, 400);
-  const data = await readRoom(env, room);
-  const now = Date.now();
-  let player = data.players.find((p) => p.id === id);
-  if (body.action === "stand") {
-    data.players = data.players.filter((p) => p.id !== id);
-  } else if (body.action === "sit") {
-    if (!player) {
-      if (data.players.length >= 4) return json({ error: "table full", players: data.players }, 409);
-      player = { id, name: String(body.name || "Guest").slice(0, 24), balance: Math.max(0, Math.floor(Number(body.balance) || 0)), ready: false, seen: now };
-      data.players.push(player);
-    } else {
-      player.name = String(body.name || player.name).slice(0, 24);
-      player.balance = Math.max(0, Math.floor(Number(body.balance) || player.balance));
-      player.seen = now;
-    }
-  } else if (player) {
-    if (body.action === "ready") player.ready = Boolean(body.ready);
-    if (body.name) player.name = String(body.name).slice(0, 24);
-    if (body.balance !== undefined) player.balance = Math.max(0, Math.floor(Number(body.balance) || 0));
-    player.seen = now;
-  }
-  await writeRoom(env, room, data);
-  return json(data);
-}
+const STAKES=[10000,50000,100000,500000,1000000,5000000,10000000];
+function json(data,status=200){return new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json","cache-control":"no-store","x-content-type-options":"nosniff"}});}
+function cleanRoom(v){const s=String(v||"").replace(/[^a-z0-9_-]/gi,"").slice(0,80);return /^(china|japan|global)-table-0[1-8]-(10000|50000|100000|500000|1000000|5000000|10000000)$/.test(s)?s:"";}
+function roomParts(room){const m=room.match(/^(china|japan|global)-table-0([1-8])-(\d+)$/);return{mode:m[1],stake:Number(m[3])};}
+async function hash(v){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function rid(){return crypto.randomUUID().replace(/-/g,"");}
+async function readRoom(env,room){const raw=await env.ROOMS.get("room:"+room);const d=raw?JSON.parse(raw):{players:[],game:null,startAt:0};d.players=(d.players||[]).filter(p=>Date.now()-p.seen<45000);return d;}
+async function writeRoom(env,room,d){await env.ROOMS.put("room:"+room,JSON.stringify(d),{expirationTtl:3600});}
+async function rate(env,request,room){const ip=request.headers.get("cf-connecting-ip")||"unknown";const key="rate:"+await hash(ip+room+Math.floor(Date.now()/60000));const n=Number(await env.ROOMS.get(key)||0)+1;await env.ROOMS.put(key,String(n),{expirationTtl:120});return n<=180;}
+function publicState(d,selfId=""){const g=d.game;let game=null;if(g)game={mode:g.mode,stake:g.stake,phase:g.phase,turn:g.turn,wallCount:g.wall.length,discards:g.discards,lastDiscard:g.lastDiscard,claimUntil:g.claimUntil,winners:g.winners,results:g.results,players:g.players.map(p=>({id:p.id,name:p.name,handCount:p.hand.length,melds:p.melds,flowers:p.flowers||[],riichi:!!p.riichi,won:!!p.won,delta:p.delta||0}))};const me=g&&selfId?g.players.find(p=>p.id===selfId):null;return{players:d.players.map(p=>({id:p.id,name:p.name,balance:p.balance,ready:p.ready})),startAt:d.startAt||0,game,myHand:me?me.hand:[],myMissingSuit:me?me.missingSuit:null};}
+function buildWall(mode){const wall=[];for(let s=0;s<3;s++)for(let r=1;r<=9;r++)for(let i=0;i<4;i++)wall.push([s,r]);if(mode!=="china")for(let r=1;r<=7;r++)for(let i=0;i<4;i++)wall.push([3,r]);if(mode==="global")for(let r=1;r<=8;r++)wall.push([4,r]);for(let i=wall.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wall[i],wall[j]]=[wall[j],wall[i]];}return wall;}
+function sortHand(h){h.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return h;}
+function drawTile(g,p){while(g.wall.length){const t=g.wall.pop();if(t[0]===4){p.flowers.push(t);continue;}p.hand.push(t);sortHand(p.hand);return t;}return null;}
+function startGame(d,room){const{mode,stake}=roomParts(room);const ready=d.players.filter(p=>p.ready);if(ready.length<2)return false;d.players=ready;const players=ready.map(p=>({id:p.id,name:p.name,hand:[],melds:[],flowers:[],riichi:false,won:false,delta:0,missingSuit:0}));const g={mode,stake,phase:"discard",turn:0,wall:buildWall(mode),discards:[],lastDiscard:null,claimUntil:0,winners:[],results:[],players,passes:[]};for(let n=0;n<13;n++)for(const p of players)drawTile(g,p);for(const p of players){const c=[0,0,0];p.hand.forEach(t=>{if(t[0]<3)c[t[0]]++;});p.missingSuit=c.indexOf(Math.min(...c));}drawTile(g,players[0]);d.game=g;d.startAt=0;d.players.forEach(p=>p.ready=false);return true;}
+function counts(hand){const c=new Map();for(const t of hand){const k=t[0]+":"+t[1];c.set(k,(c.get(k)||0)+1);}return c;}
+function canSets(c,sets){if(sets===0)return[...c.values()].every(v=>v===0);const f=[...c.entries()].find(([,v])=>v>0);if(!f)return false;const[s,r]=f[0].split(":").map(Number);const key=(a,b)=>a+":"+b;if(c.get(f[0])>=3){c.set(f[0],c.get(f[0])-3);if(canSets(c,sets-1))return true;c.set(f[0],c.get(f[0])+3);}if(s<3&&r<=7&&c.get(key(s,r+1))>0&&c.get(key(s,r+2))>0){c.set(f[0],c.get(f[0])-1);c.set(key(s,r+1),c.get(key(s,r+1))-1);c.set(key(s,r+2),c.get(key(s,r+2))-1);if(canSets(c,sets-1))return true;c.set(f[0],c.get(f[0])+1);c.set(key(s,r+1),c.get(key(s,r+1))+1);c.set(key(s,r+2),c.get(key(s,r+2))+1);}return false;}
+function isWinning(hand,melds){if(hand.length!==14-melds*3)return false;const c=counts(hand);if(melds===0&&[...c.values()].filter(v=>v===2).length===7)return true;for(const[k,v]of c)if(v>=2){const x=new Map(c);x.set(k,v-2);if(canSets(x,4-melds))return true;}return false;}
+function fanFor(g,p,tsumo){let fan=1+(tsumo?1:0)+(p.riichi?1:0);for(const m of p.melds){fan+=m.type==="kong"?2:m.type==="pung"?1:0;if(m.tiles[0][0]===3)fan+=2;}const all=p.hand.concat(p.melds.flatMap(m=>m.tiles));const suits=new Set(all.filter(t=>t[0]<3).map(t=>t[0]));const honors=all.some(t=>t[0]===3);if(suits.size===1&&!honors)fan+=g.mode==="global"?24:3;else if(suits.size===1)fan+=g.mode==="global"?6:2;if(all.every(t=>t[0]<3&&t[1]>1&&t[1]<9))fan+=g.mode==="global"?2:1;if(g.mode==="global"){fan+=p.melds.length*2+(p.melds.length?0:2)+(all.some(t=>t[0]===3&&t[1]>=5)?2:0);}return Math.min(fan,g.mode==="china"?4:13);}
+function hasYaku(g,p,tsumo){if(g.mode!=="japan"||p.riichi||tsumo)return true;const all=p.hand.concat(p.melds.flatMap(m=>m.tiles));if(all.every(t=>t[0]<3&&t[1]>1&&t[1]<9))return true;const c=counts(all);for(let r=5;r<=7;r++)if((c.get("3:"+r)||0)>=3)return true;return false;}
+function validWin(g,p,extra,tsumo){const hand=extra?p.hand.concat([extra]):p.hand;if(g.mode==="china"&&hand.some(t=>t[0]===p.missingSuit))return false;return isWinning(hand,p.melds.length)&&hasYaku(g,p,tsumo)&&(g.mode!=="global"||fanFor(g,p,tsumo)>=8);}
+function settleWin(g,winner,payer,tsumo){const fan=fanFor(g,winner,tsumo),amount=g.stake*fan;winner.won=true;winner.delta+=amount;g.winners.push({id:winner.id,name:winner.name,fan,amount,tsumo});if(tsumo){const others=g.players.filter(p=>p!==winner&&!p.won);const share=Math.ceil(amount/Math.max(1,others.length));others.forEach(p=>p.delta-=share);}else if(payer)payer.delta-=amount;}
+function finish(d){const g=d.game;if(!g||g.phase==="finished")return;const alive=g.players.filter(p=>!p.won);if(g.wall.length===0||alive.length<2||g.winners.length>=3||(g.mode!=="china"&&g.winners.length>=1)){g.phase="finished";g.results=g.players.map(p=>({id:p.id,name:p.name,delta:p.delta}));for(const p of g.players){const s=d.players.find(x=>x.id===p.id);if(s)s.balance=Math.max(0,s.balance+p.delta);}}}
+function nextTurn(d){const g=d.game;let i=g.turn;for(let n=0;n<g.players.length;n++){i=(i+1)%g.players.length;if(!g.players[i].won)break;}g.turn=i;g.phase="discard";g.lastDiscard=null;g.claimUntil=0;g.passes=[];if(!drawTile(g,g.players[i]))finish(d);}
+async function advance(d,room){if(!d.game&&d.startAt&&Date.now()>=d.startAt)startGame(d,room);const g=d.game;if(g&&g.phase==="claim"&&Date.now()>=g.claimUntil)nextTurn(d);finish(d);}
+export async function onRequestGet({request,env}){const url=new URL(request.url);if(url.searchParams.get("stats")){const list=await env.ROOMS.list({prefix:"room:"});const rooms={};let players=0;for(const k of list.keys){const raw=await env.ROOMS.get(k.name);if(!raw)continue;const d=JSON.parse(raw);const active=(d.players||[]).filter(p=>Date.now()-p.seen<45000);rooms[k.name.slice(5)]=active.length;players+=active.length;}let views=Number(await env.ROOMS.get("stats:views")||0);if(url.searchParams.get("view")){views++;await env.ROOMS.put("stats:views",String(views));}return json({players,users:players,burned:0,views,rooms});}const room=cleanRoom(url.searchParams.get("room"));if(!room)return json({error:"invalid room"},400);const d=await readRoom(env,room);await advance(d,room);await writeRoom(env,room,d);return json(publicState(d));}
+export async function onRequestPost({request,env}){const body=await request.json().catch(()=>({}));const room=cleanRoom(body.room);if(!room)return json({error:"invalid room"},400);if(!(await rate(env,request,room)))return json({error:"rate limited"},429);const{stake}=roomParts(room);const d=await readRoom(env,room);await advance(d,room);let player=null,issued="";
+ if(body.action==="sit"){const balance=Math.floor(Number(body.balance)||0);if(balance<100000||balance<stake||balance>1e12)return json({error:"insufficient balance"},403);if(d.players.length>=4)return json({error:"table full"},409);const token=rid()+rid();player={id:"p-"+rid().slice(0,16),tokenHash:await hash(token),name:String(body.name||"Guest").replace(/[<>]/g,"").trim().slice(0,24)||"Guest",balance,ready:false,seen:Date.now()};d.players.push(player);issued=token;}
+ else{player=d.players.find(p=>p.id===String(body.id||""));if(!player||!body.token||player.tokenHash!==await hash(String(body.token)))return json({error:"unauthorized"},401);player.seen=Date.now();
+  if(body.action==="stand"){if(d.game&&d.game.phase!=="finished"&&d.game.players.some(p=>p.id===player.id))return json({error:"cannot stand during round"},409);d.players=d.players.filter(p=>p.id!==player.id);if(d.players.filter(p=>p.ready).length<2)d.startAt=0;}
+  else if(body.action==="ready"){if(d.game&&d.game.phase!=="finished")return json({error:"round running"},409);if(player.balance<stake)return json({error:"insufficient balance"},403);player.ready=Boolean(body.ready);const n=d.players.filter(p=>p.ready).length;if(n>=2&&!d.startAt)d.startAt=Date.now()+10000;if(n<2)d.startAt=0;}
+  else if(body.action==="heartbeat"){}
+  else if(d.game){const g=d.game,me=g.players.find(p=>p.id===player.id);if(!me)return json({error:"not in round"},403);
+   if(body.action==="discard"){if(g.phase!=="discard"||g.players[g.turn]!==me||me.won)return json({error:"not your turn"},409);const idx=Number(body.index);if(!me.hand[idx])return json({error:"invalid tile"},400);const tile=me.hand.splice(idx,1)[0];sortHand(me.hand);g.discards.push({tile,by:me.id});g.lastDiscard={tile,by:me.id};g.phase="claim";g.claimUntil=Date.now()+6000;g.passes=[];}
+   else if(body.action==="pass"){if(g.phase==="claim"&&g.lastDiscard&&g.lastDiscard.by!==me.id&&!g.passes.includes(me.id)){g.passes.push(me.id);if(g.passes.length>=g.players.filter(p=>!p.won&&p.id!==g.lastDiscard.by).length)nextTurn(d);}}
+   else if(body.action==="hu"){if(g.phase==="discard"&&g.players[g.turn]===me&&validWin(g,me,null,true)){settleWin(g,me,null,true);if(g.mode==="china"&&g.players.filter(p=>!p.won).length>=2)nextTurn(d);}else if(g.phase==="claim"&&g.lastDiscard&&g.lastDiscard.by!==me.id&&validWin(g,me,g.lastDiscard.tile,false)){me.hand.push(g.lastDiscard.tile);sortHand(me.hand);settleWin(g,me,g.players.find(p=>p.id===g.lastDiscard.by),false);g.turn=g.players.indexOf(me);if(g.mode==="china"&&g.players.filter(p=>!p.won).length>=2)nextTurn(d);}else return json({error:"cannot hu"},409);}
+   else if(body.action==="riichi"){if(g.mode!=="japan"||g.phase!=="discard"||g.players[g.turn]!==me||me.melds.length)return json({error:"cannot riichi"},409);me.riichi=true;}
+   else if(body.action==="kong"){const e=[...counts(me.hand).entries()].find(([,v])=>v===4);if(g.phase!=="discard"||g.players[g.turn]!==me||!e)return json({error:"cannot kong"},409);const[s,r]=e[0].split(":").map(Number);me.hand=me.hand.filter(t=>!(t[0]===s&&t[1]===r));me.melds.push({type:"kong",tiles:[[s,r],[s,r],[s,r],[s,r]]});drawTile(g,me);}
+   else if(["pung","claimKong","chow"].includes(body.action)){if(g.phase!=="claim"||!g.lastDiscard||g.lastDiscard.by===me.id)return json({error:"no claim window"},409);const tile=g.lastDiscard.tile,same=me.hand.filter(t=>t[0]===tile[0]&&t[1]===tile[1]).length;
+    if(body.action==="pung"&&same>=2){let n=0;me.hand=me.hand.filter(t=>{if(t[0]===tile[0]&&t[1]===tile[1]&&n<2){n++;return false;}return true;});me.melds.push({type:"pung",tiles:[tile,tile,tile]});}
+    else if(body.action==="claimKong"&&same>=3){me.hand=me.hand.filter(t=>!(t[0]===tile[0]&&t[1]===tile[1]));me.melds.push({type:"kong",tiles:[tile,tile,tile,tile]});drawTile(g,me);}
+    else if(body.action==="chow"&&g.mode!=="china"&&tile[0]<3){const starts=[tile[1]-2,tile[1]-1,tile[1]].filter(s=>s>=1&&s<=7);const start=starts.find(s=>[s,s+1,s+2].filter(r=>r!==tile[1]).every(r=>me.hand.some(t=>t[0]===tile[0]&&t[1]===r)));if(start===undefined)return json({error:"cannot chow"},409);for(const r of[start,start+1,start+2].filter(r=>r!==tile[1]))me.hand.splice(me.hand.findIndex(t=>t[0]===tile[0]&&t[1]===r),1);me.melds.push({type:"chow",tiles:[[tile[0],start],[tile[0],start+1],[tile[0],start+2]]});}
+    else return json({error:"cannot claim"},409);sortHand(me.hand);g.turn=g.players.indexOf(me);g.phase="discard";g.lastDiscard=null;g.claimUntil=0;g.passes=[];}
+   else return json({error:"unknown action"},400);}
+  else return json({error:"unknown action"},400);}
+ await advance(d,room);await writeRoom(env,room,d);const out=publicState(d,player?player.id:"");if(issued){out.playerId=player.id;out.token=issued;}return json(out);}

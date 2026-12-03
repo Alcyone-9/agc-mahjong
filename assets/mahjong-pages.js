@@ -4,28 +4,28 @@ const labels = {
     china: "中国麻将", japan: "日本麻将", global: "全球麻将",
     tables: "张牌桌", players: "位玩家", waiting: "等待玩家", playing: "对局中", full: "已满座",
     points: "积分", fast: "快速桌", normal: "普通桌", relaxed: "休闲桌",
-    stakeTitle: "选择最低下注", depositRule: "最低存款 100,000 AGC，无最高上限。", depositRuleText: "存款余额就是玩家用于对局下注的余额。",
-    balanceLabel: "玩家存款余额", balanceHelp: "余额必须达到牌桌最低下注，才能入座。", modeStepTitle: "选择玩法",
+    stakeTitle: "选择最低下注", depositRule: "最低余额 100,000 AGC，无最高上限。", depositRuleText: "玩家余额就是玩家用于对局下注的余额。",
+    balanceLabel: "玩家余额", balanceHelp: "余额必须达到牌桌最低下注，才能入座。", modeStepTitle: "选择玩法",
     chooseStakeFirst: "可以先自由观看。入座前再选择最低下注。", selectedStake: "已选择最低下注", minimumBet: "最低下注",
-    balanceTooLow: "存款余额低于最低存款 100,000 AGC。", insufficientBalance: "余额不足，不能入座这个最低下注的牌桌。",
+    balanceTooLow: "玩家余额低于最低余额 100,000 AGC。", insufficientBalance: "余额不足，不能入座这个最低下注的牌桌。",
     eligibleToSit: "余额足够，可以入座。", cannotSit: "可以继续观看。入座需要余额达到所选最低下注。",
-    chooseStakeToSit: "正在观看。入座前请选择最低下注并存款。", infoStake: "最低下注", infoBalance: "存款余额",
+    chooseStakeToSit: "正在观看。入座前请选择最低下注并余额。", infoStake: "最低下注", infoBalance: "玩家余额",
     enterTable: "进入牌桌", watchTable: "观看牌桌",
     lobbyTables: "开放牌桌", lobbyTablesText: "选择一张桌子进入独立页面",
     lobbyPlayers: "大厅玩家", lobbyPlayersText: "原型示例人数",
     tableLead: "这张牌桌拥有自己的完整页面。座位、手牌、弃牌和操作都在同一屏内。",
     infoMode: "玩法", infoTable: "牌桌", infoPlayers: "玩家", infoPoints: "积分", infoPace: "节奏", infoStatus: "状态",
-    changeMode: "更换玩法", agentNote: "Agent 只管理玩家的存款和取款。最低存款 100,000 AGC，无最高上限。Agent 不占座位，也不能看牌或出牌。", prototypeNote: "存款与下注规则已经确定。正式存款接口尚未开放，也没有承诺收益。",
+    changeMode: "更换玩法", agentNote: "Agent 只管理玩家的余额和余额。最低余额 100,000 AGC，无最高上限。Agent 不占座位，也不能看牌或出牌。", prototypeNote: "余额与下注规则已经确定。正式余额接口尚未开放，也没有承诺收益。",
     seatNorth: "北方玩家", seatWest: "西方玩家", seatEast: "东方玩家", seatSouth: "你",
     thinking: "思考中", yourTurn: "轮到你出牌", handLabel: "你的手牌",
     discard: "已打出", draw: "摸到新牌",
-    sitPlay: "入座（开始）", stand: "站起", balance: "余额", history: "历史记录", depositWithdraw: "存款 / 取款",
+    sitPlay: "入座（开始）", stand: "站起", balance: "余额", history: "历史记录", depositWithdraw: "玩家余额",
     seated: "已入座", standing: "站立观看", seatStatus: "座位状态", nowSeated: "已入座，可以开始对局。", nowStanding: "已站起，正在观看牌桌。",
-    historyEntered: "进入牌桌", historySat: "入座", historyStood: "站起", historyDeposit: "存款", historyWithdraw: "取款",
-    cashierHelp: "Agent 只管理存款和取款。最低存款 100,000 AGC，无最高上限。", amount: "金额", deposit: "存款", withdraw: "取款",
-    depositTooLow: "存款金额至少为 100,000 AGC。", withdrawInvalid: "取款金额必须大于 0 且不能超过余额。", withdrawWhileSeated: "请先站起，再取款。",
-    depositDone: "存款已记录到余额。", withdrawDone: "取款已记录，余额已更新。",
-    prestigeHost: "私人牌桌礼宾", prestigePriority: "余额、历史与出入款优先服务", prestigeConcierge: "专属存款 / 取款管家",
+    historyEntered: "进入牌桌", historySat: "入座", historyStood: "站起", historyDeposit: "余额", historyWithdraw: "余额",
+    cashierHelp: "Agent 只识别玩家钱包。最低余额 100,000 AGC，无最高上限。", amount: "金额", deposit: "余额", withdraw: "余额",
+    depositTooLow: "余额金额至少为 100,000 AGC。", withdrawInvalid: "余额金额必须大于 0 且不能超过余额。", withdrawWhileSeated: "请先站起，再余额。",
+    depositDone: "余额已记录到余额。", withdrawDone: "余额已记录，余额已更新。",
+    prestigeHost: "私人牌桌礼宾", prestigePriority: "余额、历史与出入款优先服务", prestigeConcierge: "专属玩家余额管家",
     minimumPlayers: "最低开局人数", twoPlayers: "2 位真人玩家", ready: "可以开局", waitingOneMore: "等待第 2 位玩家", seatFull: "座位已满，不能入座。请等待空位。", waitingNextRound: "已入座，等待下一局开始。", historySatNextRound: "入座并等待下一局", readyButton: "准备", cancelReady: "取消准备", seatedNotReady: "已入座，尚未准备", readyWaitingOpponent: "已准备，等待对手准备", betPlaced: "最低下注已锁定。按下准备后等待对手。", historyReady: "已准备", historyCancelReady: "取消准备", waitingReady: "等待玩家准备", countdownJoin: "已有 2 位玩家准备。第三、第四位玩家可在倒计时内准备加入", seconds: "秒", roundStarting: "倒计时结束，准备好的玩家开始本局。下一局需要重新准备。", autoStood: "倒计时结束时尚未准备，已自动站起并释放座位。", historyAutoStood: "未准备，自动站起"
   },
   en: {
@@ -36,25 +36,25 @@ const labels = {
     stakeTitle: "Choose your minimum bet", depositRule: "Minimum balance 100,000 AGC.", depositRuleText: "",
     balanceLabel: "Player balance", balanceHelp: "Your balance must cover the table minimum bet before you can sit.", modeStepTitle: "Choose a version",
     chooseStakeFirst: "Choose a minimum bet before sitting.", selectedStake: "Minimum bet selected", minimumBet: "Minimum bet",
-    balanceTooLow: "Deposit balance is below the 100,000 AGC minimum deposit.", insufficientBalance: "Insufficient balance to sit at this minimum bet.",
+    balanceTooLow: "Player balance is below the 100,000 AGC minimum balance.", insufficientBalance: "Insufficient balance to sit at this minimum bet.",
     eligibleToSit: "Your balance covers this table. You can sit.", cannotSit: "You can keep watching. Sitting requires a balance that covers the selected minimum bet.",
-    chooseStakeToSit: "You are watching. Choose a minimum bet and deposit before sitting.", infoStake: "Minimum bet", infoBalance: "Player balance",
+    chooseStakeToSit: "You are watching. Choose a minimum bet before sitting.", infoStake: "Minimum bet", infoBalance: "Player balance",
     enterTable: "Enter table", watchTable: "Watch table",
     lobbyTables: "Open tables", lobbyTablesText: "Choose a table to open its own page",
     lobbyPlayers: "Lobby players", lobbyPlayersText: "Prototype sample count",
     tableLead: "This table has its own full page. Seats, hand, discards, and actions stay on one screen.",
     infoMode: "Mode", infoTable: "Table", infoPlayers: "Players", infoPoints: "Points", infoPace: "Pace", infoStatus: "Status",
-    changeMode: "Change mode", agentNote: "The agent only manages player deposits and withdrawals. Minimum deposit 100,000 AGC, with no maximum. It takes no seat and cannot see tiles or make moves.", prototypeNote: "Deposit and wagering rules are set. The live deposit interface is not open yet and no return is promised.",
+    changeMode: "Change mode", agentNote: "The agent only manages player wallet balance. Minimum balance 100,000 AGC, with no maximum. It takes no seat and cannot see tiles or make moves.", prototypeNote: "Wallet balance and wagering rules are set. Live settlement is not open yet and no return is promised.",
     seatNorth: "North player", seatWest: "West player", seatEast: "East player", seatSouth: "You",
     thinking: "Thinking", yourTurn: "Your discard", handLabel: "Your hand",
     discard: "Discarded", draw: "Drew a new tile",
-    sitPlay: "Sit (Play)", stand: "Stand", balance: "Balance", history: "History", depositWithdraw: "Deposit / Withdraw",
+    sitPlay: "Sit (Play)", stand: "Stand", balance: "Balance", history: "History", depositWithdraw: "Player balance",
     seated: "Seated", standing: "Standing", seatStatus: "Seat status", nowSeated: "You are seated and ready to play.", nowStanding: "You are standing and watching the table.",
-    historyEntered: "Entered table", historySat: "Sat down", historyStood: "Stood up", historyDeposit: "Deposit", historyWithdraw: "Withdraw",
-    cashierHelp: "The agent only manages deposits and withdrawals. Minimum deposit 100,000 AGC, with no maximum.", amount: "Amount", deposit: "Deposit", withdraw: "Withdraw",
-    depositTooLow: "Deposit amount must be at least 100,000 AGC.", withdrawInvalid: "Withdrawal must be above 0 and cannot exceed your balance.", withdrawWhileSeated: "Stand up before withdrawing.",
-    depositDone: "Deposit recorded in your balance.", withdrawDone: "Withdrawal recorded and balance updated.",
-    prestigeHost: "Private table host", prestigePriority: "Priority balance, history, and cashier service", prestigeConcierge: "Personal deposit / withdraw concierge",
+    historyEntered: "Entered table", historySat: "Sat down", historyStood: "Stood up", historyDeposit: "Balance", historyWithdraw: "Balance",
+    cashierHelp: "The agent only manages wallet balance. Minimum balance 100,000 AGC, with no maximum.", amount: "Amount", deposit: "Balance", withdraw: "Balance",
+    depositTooLow: "Balance must be at least 100,000 AGC.", withdrawInvalid: "Amount must be above 0 and cannot exceed your balance.", withdrawWhileSeated: "Stand up first.",
+    depositDone: "Balance recorded.", withdrawDone: "Balance updated.",
+    prestigeHost: "Private table host", prestigePriority: "Priority balance, history, and cashier service", prestigeConcierge: "Personal table concierge",
     minimumPlayers: "Minimum to start", twoPlayers: "2 real players", ready: "Ready to start", waitingOneMore: "Waiting for a second player", seatFull: "All seats are full. You can sit only when a seat opens.", waitingNextRound: "Seated. You will play when the next round starts.", historySatNextRound: "Sat down for the next round", readyButton: "Ready", cancelReady: "Cancel Ready", seatedNotReady: "Seated, not ready", readyWaitingOpponent: "Ready, waiting for opponent", betPlaced: "Minimum bet placed. Press Ready and wait for an opponent.", historyReady: "Ready", historyCancelReady: "Cancelled Ready", waitingReady: "Waiting for players to ready", countdownJoin: "2 players are ready. Players 3 and 4 may ready during the countdown", seconds: "seconds", roundStarting: "Countdown finished. Ready players start this round. Everyone must ready again next round.", autoStood: "Not ready when the countdown ended. You stood automatically and released the seat.", historyAutoStood: "Auto-stood for not readying"
   },
   ja: {
@@ -62,28 +62,28 @@ const labels = {
     china: "中国麻雀", japan: "日本麻雀", global: "世界麻雀",
     tables: "卓", players: "人", waiting: "対局待ち", playing: "対局中", full: "満席",
     points: "点", fast: "早卓", normal: "通常卓", relaxed: "ゆったり卓",
-    stakeTitle: "最低ベットを選ぶ", depositRule: "最低入金額は100,000 AGC、上限はありません。", depositRuleText: "入金残高が対局で賭ける残高になります。",
-    balanceLabel: "プレイヤーの入金残高", balanceHelp: "席に座るには、卓の最低ベット以上の残高が必要です。", modeStepTitle: "ルールを選ぶ",
+    stakeTitle: "最低ベットを選ぶ", depositRule: "最低残高は100,000 AGC、上限はありません。", depositRuleText: "プレイヤー残高が対局で賭ける残高になります。",
+    balanceLabel: "プレイヤー残高", balanceHelp: "席に座るには、卓の最低ベット以上の残高が必要です。", modeStepTitle: "ルールを選ぶ",
     chooseStakeFirst: "まず自由に見学できます。着席前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", minimumBet: "最低ベット",
-    balanceTooLow: "入金残高が最低入金額100,000 AGC未満です。", insufficientBalance: "この最低ベットの卓には残高不足で座れません。",
+    balanceTooLow: "プレイヤー残高が最低残高100,000 AGC未満です。", insufficientBalance: "この最低ベットの卓には残高不足で座れません。",
     eligibleToSit: "残高は十分です。席に座れます。", cannotSit: "見学は続けられます。着席には選択した最低ベット以上の残高が必要です。",
-    chooseStakeToSit: "見学中です。着席前に最低ベットを選び、入金してください。", infoStake: "最低ベット", infoBalance: "入金残高",
+    chooseStakeToSit: "見学中です。着席前に最低ベットを選び、残高してください。", infoStake: "最低ベット", infoBalance: "プレイヤー残高",
     enterTable: "卓へ入る", watchTable: "卓を見る",
     lobbyTables: "開放中の卓", lobbyTablesText: "卓を選ぶと専用ページが開きます",
     lobbyPlayers: "ロビーの人数", lobbyPlayersText: "試作の表示人数",
     tableLead: "この卓には専用の全画面ページがあります。座席、手牌、捨て牌、操作を一画面で確認できます。",
     infoMode: "ルール", infoTable: "卓", infoPlayers: "人数", infoPoints: "点数", infoPace: "速度", infoStatus: "状態",
-    changeMode: "ルールを変更", agentNote: "Agentはプレイヤーの入金と出金を管理するだけです。最低入金額は100,000 AGCで上限はありません。席には座らず、牌を見たり打ったりできません。", prototypeNote: "入出金とベットのルールは決まっています。正式な入金インターフェースはまだ開いておらず、収益の約束もありません。",
+    changeMode: "ルールを変更", agentNote: "Agentはプレイヤーの残高と残高を管理するだけです。最低残高は100,000 AGCで上限はありません。席には座らず、牌を見たり打ったりできません。", prototypeNote: "プレイヤー残高とベットのルールは決まっています。正式な残高インターフェースはまだ開いておらず、収益の約束もありません。",
     seatNorth: "北のプレイヤー", seatWest: "西のプレイヤー", seatEast: "東のプレイヤー", seatSouth: "あなた",
     thinking: "考え中", yourTurn: "あなたの打牌", handLabel: "あなたの手牌",
     discard: "打牌しました", draw: "新しい牌をツモりました",
-    sitPlay: "座る（対局）", stand: "立つ", balance: "残高", history: "履歴", depositWithdraw: "入金 / 出金",
+    sitPlay: "座る（対局）", stand: "立つ", balance: "残高", history: "履歴", depositWithdraw: "残高 / 残高",
     seated: "着席中", standing: "立って観戦中", seatStatus: "席の状態", nowSeated: "着席しました。対局できます。", nowStanding: "立って卓を観戦しています。",
-    historyEntered: "卓に入りました", historySat: "着席しました", historyStood: "立ちました", historyDeposit: "入金", historyWithdraw: "出金",
-    cashierHelp: "Agentは入金と出金を管理するだけです。最低入金額は100,000 AGCで上限はありません。", amount: "金額", deposit: "入金", withdraw: "出金",
-    depositTooLow: "入金額は100,000 AGC以上にしてください。", withdrawInvalid: "出金額は0より大きく、残高以下にしてください。", withdrawWhileSeated: "出金する前に立ってください。",
-    depositDone: "入金を残高に記録しました。", withdrawDone: "出金を記録し、残高を更新しました。",
-    prestigeHost: "専属テーブルホスト", prestigePriority: "残高、履歴、入出金の優先サービス", prestigeConcierge: "専属の入金 / 出金コンシェルジュ",
+    historyEntered: "卓に入りました", historySat: "着席しました", historyStood: "立ちました", historyDeposit: "残高", historyWithdraw: "残高",
+    cashierHelp: "Agentはプレイヤーのウォレットを識別するだけです。最低残高は100,000 AGCで上限はありません。", amount: "金額", deposit: "残高", withdraw: "残高",
+    depositTooLow: "残高額は100,000 AGC以上にしてください。", withdrawInvalid: "残高額は0より大きく、残高以下にしてください。", withdrawWhileSeated: "残高する前に立ってください。",
+    depositDone: "残高を残高に記録しました。", withdrawDone: "残高を記録し、残高を更新しました。",
+    prestigeHost: "専属テーブルホスト", prestigePriority: "残高、履歴、プレイヤー残高の優先サービス", prestigeConcierge: "専属の残高 / 残高コンシェルジュ",
     minimumPlayers: "最低開始人数", twoPlayers: "真人プレイヤー2人", ready: "開始できます", waitingOneMore: "2人目を待っています", seatFull: "満席です。空席が出たときだけ座れます。", waitingNextRound: "着席しました。次の局から対局します。", historySatNextRound: "次の局のために着席しました", readyButton: "準備完了", cancelReady: "準備を取り消す", seatedNotReady: "着席中、未準備", readyWaitingOpponent: "準備完了、相手待ち", betPlaced: "最低ベットを置きました。準備完了を押して相手を待ってください。", historyReady: "準備完了", historyCancelReady: "準備を取り消しました", waitingReady: "プレイヤーの準備待ち", countdownJoin: "2人が準備完了。3人目と4人目はカウントダウン中に準備できます", seconds: "秒", roundStarting: "カウントダウン終了。準備完了のプレイヤーが開始します。次局は全員再び準備が必要です。", autoStood: "カウントダウン終了時に未準備のため、自動で立ち、席を空けました。", historyAutoStood: "未準備のため自動で立ちました"
   }
 };
@@ -113,18 +113,18 @@ let language = "zh";
 const pageMode = document.body.dataset.mode || "china";
 const pageType = document.body.dataset.page || "lobby";
 const stakeTiers = [10000, 50000, 100000, 500000, 1000000, 5000000, 10000000];
-const playerCounts = {
+let playerCounts = {
   china: [6, 5, 4, 3, 2, 2, 1],
   japan: [5, 5, 5, 3, 2, 2, 1],
   global: [7, 4, 4, 3, 2, 2, 1]
 };
 function modePlayerTotal(mode) { return playerCounts[mode].reduce((sum, count) => sum + count, 0); }
+fetch("/api/room?stats=1").then(r=>r.json()).then(d=>{["china","japan","global"].forEach(mode=>{playerCounts[mode]=stakeTiers.map(stake=>Object.entries(d.rooms||{}).filter(([k])=>k.startsWith(mode+"-table-")&&k.endsWith("-"+stake)).reduce((sum,[,v])=>sum+v,0));});applyLanguage(language);}).catch(()=>{});
 const initialParams = new URLSearchParams(window.location.search);
 let selectedStake = stakeTiers.includes(Number(initialParams.get("stake"))) ? Number(initialParams.get("stake")) : null;
-let playerBalance = Number(initialParams.get("balance")) || (() => {
+let playerBalance = (() => {
   try { return Number(localStorage.getItem("mahjongPlayerBalance")) || 100000; } catch (error) { return 100000; }
 })();
-if (initialParams.get("balance")) { try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); } catch (error) {} }
 playerBalance = Math.max(0, Math.floor(playerBalance));
 let isSeated = false;
 let guestName = initialParams.get("guest") || "";
@@ -229,7 +229,7 @@ function startCountdown() {
 }
 const prestigeByStake = {
   10000: { level: "guest", zh: ["贵宾 VIP", "以贵宾礼遇迎接你入座，私人服务就在牌桌旁。"], en: ["VIP Guest", "You are welcomed with VIP courtesy and private table service."], ja: ["VIPゲスト", "VIPの礼遇でお迎えし、専属サービスが卓のそばで支えます。"] },
-  50000: { level: "gold", zh: ["黄金 VIP", "黄金贵宾礼遇，入座、余额与出入款都有专人照应。"], en: ["Gold VIP", "Gold VIP courtesy, with personal care for seating, balance, and cashier service."], ja: ["ゴールドVIP", "ゴールドVIPの礼遇で、着席、残高、入出金まで丁寧に支えます。"] },
+  50000: { level: "gold", zh: ["黄金 VIP", "黄金贵宾礼遇，入座、余额与出入款都有专人照应。"], en: ["Gold VIP", "Gold VIP courtesy, with personal care for seating, balance, and cashier service."], ja: ["ゴールドVIP", "ゴールドVIPの礼遇で、着席、残高、プレイヤー残高まで丁寧に支えます。"] },
   100000: { level: "royal", zh: ["皇家 VIP", "皇家礼遇牌桌。坐下之后，服务只围着玩家转。"], en: ["Royal VIP", "A royal table where the service revolves around the player."], ja: ["ロイヤルVIP", "王室のような礼遇の卓。サービスはプレイヤーを中心に回ります。"] },
   500000: { level: "imperial", zh: ["帝王 VIP", "帝王级牌桌礼遇，优先服务与专属管家随时待命。"], en: ["Imperial VIP", "Imperial table courtesy, priority service, and a personal concierge on standby."], ja: ["インペリアルVIP", "皇帝級の礼遇、優先サービス、専属コンシェルジュが待機します。"] },
   1000000: { level: "phoenix", zh: ["凤凰 VIP", "凤凰贵宾厅，只为有气场的真人玩家准备。"], en: ["Phoenix VIP", "The Phoenix VIP hall, prepared for players who arrive with presence."], ja: ["フェニックスVIP", "存在感のある真人プレイヤーのためのフェニックスVIPホールです。"] },
@@ -369,7 +369,12 @@ function applyLanguage(next) {
     text("rulesTitle", language === "en" ? "Rules" : language === "ja" ? "ルール" : "规则");
     text("rulesText", local.rule);
     const rulesList = document.getElementById("rulesList");
-    if (rulesList) rulesList.innerHTML = [mode.tileCount + " " + local.tileText, local.feature + ": " + local.featureText, local.handDetail].map((item) => "<li>" + item + "</li>").join("");
+    const extraRules = {
+      china: {zh:["每局先定缺一种花色，胡牌前必须打完该花色。","不能吃牌，可以碰、杠、胡。","第一位胡牌后牌局继续，最多三位赢家。","自摸由其他未胡玩家支付，点炮由放铳者支付。","每回合摸一张、打一张；无人响应时轮到下一位。"],en:["Choose a missing suit. Every tile of that suit must be discarded before hu.","No chow. Pung, kong, and hu are allowed.","Play continues after the first hu, up to three winners.","Self-draw is paid by the other active players. A discard win is paid by the discarder.","Draw one tile and discard one tile each turn. If nobody claims, play passes on."],ja:["欠色を決め、和了前にその色をすべて捨てます。","チーはできません。ポン、カン、和了ができます。","最初の和了後も続き、最大3人が勝てます。","ツモは他の参加者、ロンは放銃者が支払います。","毎ターン1枚引いて1枚捨て、鳴きがなければ次へ進みます。"]},
+      japan: {zh:["和牌必须有役，宝牌只增加番数。","听牌且门清时可以立直。","振听时不能荣和。","可以吃、碰、杠、荣和与自摸。","每回合摸一张、打一张；无人响应时轮到下一位。"],en:["A winning hand needs a yaku. Dora only add value.","A closed tenpai hand may declare riichi.","Furiten prevents ron.","Chow, pung, kong, ron, and tsumo are allowed.","Draw one tile and discard one tile each turn. If nobody claims, play passes on."],ja:["和了には役が必要で、ドラは打点だけを上げます。","門前で聴牌したらリーチできます。","フリテンではロンできません。","チー、ポン、カン、ロン、ツモができます。","毎ターン1枚引いて1枚捨て、鳴きがなければ次へ進みます。"]},
+      global: {zh:["使用144张牌，包括花牌。","和牌至少8番，花牌番不计入起和。","可以吃、碰、杠、和牌。","摸到花牌时亮出并补牌。","每回合摸一张、打一张；无人响应时轮到下一位。"],en:["All 144 tiles are used, including flowers.","A win needs at least 8 fan. Flower fan does not count toward the minimum.","Chow, pung, kong, and hu are allowed.","A drawn flower is exposed and replaced.","Draw one tile and discard one tile each turn. If nobody claims, play passes on."],ja:["花牌を含む144枚を使います。","和了には最低8翻が必要で、花牌の翻は条件に数えません。","チー、ポン、カン、和了ができます。","花牌を引いたら公開して補充します。","毎ターン1枚引いて1枚捨て、鳴きがなければ次へ進みます。"]}
+    };
+    if (rulesList) rulesList.innerHTML = [mode.tileCount + " " + local.tileText, local.feature + ": " + local.featureText, local.handDetail].concat(extraRules[pageMode][language]).map((item) => "<li>" + item + "</li>").join("");
     cards.forEach((card, index) => {
       card.dataset.tableTheme = pageMode + "-" + (index + 1);
       const title = card.querySelector(".table-name");
@@ -464,7 +469,7 @@ if (pageType === "table") {
     ["八", "万", "red"], ["二", "条", "green"], ["九", "万", "red"],
     ["一", "万", "red"], ["九", "条", "green"], ["五", "条", "green"]
   ];
-  let drawIndex = 0;
+  let drawIndex = 0; let serverGame=null; let serverHand=[]; let serverPlayers=[];
   let statusTimer;
   const hand = document.getElementById("hand");
   const discards = document.getElementById("discards");
@@ -481,7 +486,8 @@ if (pageType === "table") {
   function renderHand() {
     if (!hand) return;
     hand.innerHTML = "";
-    tiles.forEach((tile, index) => {
+    const shownTiles = serverGame ? serverHand.map(tileLabel) : tiles;
+    shownTiles.forEach((tile, index) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "tile " + tile[2];
@@ -491,7 +497,9 @@ if (pageType === "table") {
       hand.appendChild(button);
     });
   }
+  function tileLabel(t){const ranks=["一","二","三","四","五","六","七","八","九"];const suits=[["万","red"],["筒","blue"],["条","green"]];if(t[0]<3)return[ranks[t[1]-1],suits[t[0]][0],suits[t[0]][1]];if(t[0]===3)return[["東","南","西","北","中","發","白"][t[1]-1],"字","blue"];return["花","牌","red"];}
   function discardTile(index) {
+    if(serverGame){roomRequest("discard",{index});return;}
     const discarded = tiles[index];
     if (discards) {
       const span = document.createElement("span");
@@ -506,8 +514,11 @@ if (pageType === "table") {
     showStatus(labels[language].discard + " " + discarded[0] + discarded[1] + " · " + labels[language].draw);
   }
   document.querySelectorAll("[data-action]").forEach((button, index) => {
-    button.addEventListener("click", () => showStatus(modes[pageMode][language].actionStatus[index]));
+    button.addEventListener("click", () => { if(!serverGame){showStatus(modes[pageMode][language].actionStatus[index]);return;} const acts=pageMode==="china"?["pung","claimKong","hu"]:["pung","claimKong","hu"]; roomRequest(serverGame.phase==="discard"&&index===1?"kong":acts[index]); });
   });
+  const claimControls=document.createElement("div");claimControls.className="claim-controls";claimControls.hidden=true;
+  [["chow","Chow"],["riichi","Riichi"],["pass","Pass"]].forEach(([act,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>roomRequest(act));claimControls.appendChild(b);});
+  const stageEl=document.querySelector(".table-stage");if(stageEl)stageEl.appendChild(claimControls);
   function applyGuest() { if (!guestName) guestName = "Guest"; return true; }
   const sitButton = document.getElementById("sitButton");
   if (sitButton) sitButton.hidden = true;
@@ -518,36 +529,15 @@ if (pageType === "table") {
     if (!guestName && !applyGuest()) return;
     if (!isEligible() || seatedPlayers >= 4) return;
     if (isSeated) {
-      isReady = !isReady;
-      tableHistory.push({ key: isReady ? "historyReady" : "historyCancelReady" });
-      renderStake();
-      roomRequest("ready");
-      if (isReady) startCountdown();
-      else showStatus(labels[language].seatedNotReady);
+      const nextReady=!isReady;
+      roomRequest("ready",{ready:nextReady}).then(data=>{if(data&&!data.error){isReady=nextReady;tableHistory.push({key:isReady?"historyReady":"historyCancelReady"});renderStake();showStatus(isReady?labels[language].readyWaitingOpponent:labels[language].seatedNotReady);}else showStatus(data&&data.error?data.error:"Ready failed");});
       return;
     }
-    isSeated = true;
-    isReady = false;
-    lockedBet = selectedStake;
-    isWaitingNextRound = Boolean(info && ["playing", "full"].includes(info.dataset.status));
-    tableHistory.push({ key: isWaitingNextRound ? "historySatNextRound" : "historySat", amount: lockedBet });
-    renderStake();
-    roomRequest("sit");
-    showStatus(labels[language].betPlaced + " " + formatAgc(lockedBet));
+    roomRequest("sit").then(data=>{if(data&&!data.error){isSeated=true;isReady=false;lockedBet=selectedStake;isWaitingNextRound=Boolean(serverGame&&serverGame.phase!=="finished");tableHistory.push({key:isWaitingNextRound?"historySatNextRound":"historySat",amount:lockedBet});renderStake();showStatus(labels[language].betPlaced+" "+formatAgc(lockedBet));}else showStatus(data&&data.error?data.error:"Sit failed");});
   });
   if (standButton) standButton.addEventListener("click", () => {
     if (!isSeated) return;
-    isSeated = false;
-    isReady = false;
-    gameStarted = false;
-    lockedBet = 0;
-    countdownSeconds = 0;
-    if (countdownTimer) { window.clearInterval(countdownTimer); countdownTimer = null; }
-    isWaitingNextRound = false;
-    tableHistory.push({ key: "historyStood" });
-    renderStake();
-    roomRequest("stand");
-    showStatus(labels[language].nowStanding);
+    roomRequest("stand").then(data=>{if(data&&data.error){showStatus(data.error);return;}isSeated=false;isReady=false;gameStarted=false;lockedBet=0;isWaitingNextRound=false;tableHistory.push({key:"historyStood"});renderStake();showStatus(labels[language].nowStanding);});
   });
   document.querySelectorAll("[data-panel]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -561,336 +551,49 @@ if (pageType === "table") {
       renderTableControls();
     });
   });
-  function cashierAmount() {
-    const input = document.getElementById("cashierAmount");
-    return Math.max(0, Math.floor(Number(input && input.value) || 0));
-  }
-  function setCashierNote(message) {
-    text("cashierNote", message);
-    showStatus(message);
-  }
-  function saveBalance() {
-    try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); } catch (error) {}
-    updateUrl();
+  const winnerPopup=document.createElement("div");winnerPopup.className="winner-popup";winnerPopup.hidden=true;const bigTableEl=document.querySelector(".big-table");if(bigTableEl)bigTableEl.appendChild(winnerPopup);
+  const roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
+  let playerId = ""; let playerToken = "";
+  try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
+  let roomPlayers = [];
+  function renderRoom(data){
+    if(!data)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[];
+    const info=document.getElementById("tableInfo"); if(info){info.dataset.players=String(roomPlayers.length); info.dataset.status=serverGame&&serverGame.phase!=="finished"?"playing":roomPlayers.length>=4?"full":"waiting";}
+    text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
+    const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}
+    const others=roomPlayers.filter(p=>p.id!==playerId);
+    [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0])spans[0].textContent=other?other.name:"Empty seat";if(spans[1])spans[1].textContent=other?(other.ready?"Ready":"Seated")+" · "+formatAgc(other.balance):"";});
+    if(serverGame){
+      gameStarted=serverGame.phase!=="finished"; isWaitingNextRound=false;
+      if(discards){discards.innerHTML="";serverGame.discards.slice(-18).forEach(d=>{const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);discards.appendChild(span);});}
+      const turnPlayer=serverGame.players[serverGame.turn];
+      showStatus(serverGame.phase==="finished"?"Round finished":serverGame.phase==="claim"?"Claim window":turnPlayer&&turnPlayer.id===playerId?"Your turn":"Waiting for "+(turnPlayer?turnPlayer.name:"player"));
+      claimControls.hidden=!(serverGame.phase==="claim"&&serverGame.lastDiscard&&serverGame.lastDiscard.by!==playerId)&&!(pageMode==="japan"&&serverGame.phase==="discard"&&turnPlayer&&turnPlayer.id===playerId);
+      if(serverGame.phase==="finished"&&serverGame.results){winnerPopup.innerHTML="<strong>Result</strong>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}
+      renderHand();
+    } else { gameStarted=false; claimControls.hidden=true; if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
     renderStake();
   }
-  const depositButton = document.getElementById("depositButton");
-  const withdrawButton = document.getElementById("withdrawButton");
-  if (depositButton) depositButton.addEventListener("click", () => {
-    const amount = cashierAmount();
-    if (amount < 100000) { setCashierNote(labels[language].depositTooLow); return; }
-    playerBalance += amount;
-    tableHistory.push({ key: "historyDeposit", amount });
-    saveBalance();
-    setCashierNote(labels[language].depositDone);
-  });
-  if (withdrawButton) withdrawButton.addEventListener("click", () => {
-    const amount = cashierAmount();
-    if (isSeated) { setCashierNote(labels[language].withdrawWhileSeated); return; }
-    if (amount <= 0 || amount > playerBalance) { setCashierNote(labels[language].withdrawInvalid); return; }
-    playerBalance -= amount;
-    tableHistory.push({ key: "historyWithdraw", amount });
-    saveBalance();
-    setCashierNote(labels[language].withdrawDone);
-  });
-
-  const roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
-  let playerId = "";
-  try {
-    playerId = sessionStorage.getItem("mahjongPlayerId") || "";
-    if (!playerId) { playerId = "p-" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("mahjongPlayerId", playerId); }
-  } catch (error) { playerId = "p-" + Math.random().toString(36).slice(2); }
-  let roomPlayers = [];
-  function renderRoom() {}
-  async function roomRequest(action) {
-    try {
-      const response = await fetch("/api/room", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room: roomId, id: playerId, action, name: guestName, balance: playerBalance, ready: isReady }) });
-      const data = await response.json();
-      if (Array.isArray(data.players)) { roomPlayers = data.players; renderRoom(); }
-      return data;
-    } catch (error) { return null; }
+  async function roomRequest(action,extra={}){
+    try{
+      const response=await fetch("/api/room",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({room:roomId,id:playerId,token:playerToken,action,name:guestName||localStorage.getItem("mahjongAgentId")||"Guest",balance:playerBalance,ready:isReady,...extra})});
+      const data=await response.json();
+      if(data.playerId&&data.token){playerId=data.playerId;playerToken=data.token;try{sessionStorage.setItem("mahjongPlayerId:"+roomId,playerId);sessionStorage.setItem("mahjongPlayerToken:"+roomId,playerToken);}catch(error){}}
+      if(action==="stand"&&!data.error){playerId="";playerToken="";try{sessionStorage.removeItem("mahjongPlayerId:"+roomId);sessionStorage.removeItem("mahjongPlayerToken:"+roomId);}catch(error){}}
+      renderRoom(data); return data;
+    }catch(error){return null;}
   }
-  async function pollRoom() {
-    try {
-      const response = await fetch("/api/room?room=" + encodeURIComponent(roomId), { cache: "no-store" });
-      const data = await response.json();
-      if (Array.isArray(data.players)) { roomPlayers = data.players; renderRoom(); }
-    } catch (error) {}
+  async function pollRoom(){
+    if(isSeated&&playerId){await roomRequest("heartbeat");return;}
+    try{const response=await fetch("/api/room?room="+encodeURIComponent(roomId),{cache:"no-store"});renderRoom(await response.json());}catch(error){}
   }
-  window.setInterval(() => { if (isSeated) roomRequest("heartbeat"); else pollRoom(); }, 2000);
-  document.addEventListener("click", (event) => {
-    if (event.target.closest(".ready-overlay")) {
-      const button = document.getElementById("readyButton") || document.getElementById("sitButton");
-      if (button && isSeated && (!gameStarted || isWaitingNextRound)) button.click();
-    }
-    if (event.target.closest(".seat-stand")) {
-      const button = document.getElementById("standButton");
-      if (button && isSeated) button.click();
-    }
-    if (event.target.closest(".seat-sit")) {
-      const button = document.getElementById("sitButton");
-      if (button && !isSeated) button.click();
-    }
+  window.setInterval(pollRoom,2000);
+  document.addEventListener("click",(event)=>{
+    if(event.target.closest(".ready-overlay")){const button=document.getElementById("sitButton");if(button&&isSeated&&(!gameStarted||isWaitingNextRound))button.click();}
+    if(event.target.closest(".seat-stand")){const button=document.getElementById("standButton");if(button&&isSeated)button.click();}
+    if(event.target.closest(".seat-sit")){const button=document.getElementById("sitButton");if(button&&!isSeated)button.click();}
   });
   pollRoom();
-  const simulatorCopy = {
-    zh: { start: "启动机器人模拟", stop: "停止模拟", title: "机器人模拟记录", empty: "空座", seated: "已入座", bet: "已下注", ready: "已准备", notReady: "未准备", countdown: "2 位机器人已准备，倒计时", joined: "在倒计时中入座并准备", autoStand: "未准备，自动站起", startRound: "本局开始", discard: "打出", pung: "碰", kong: "杠", hu: "胡了", wins: "获胜", pays: "支付", next: "下一局所有机器人重新准备" },
-    en: { start: "Start Bot Simulator", stop: "Stop Simulator", title: "Bot simulator log", empty: "Empty seat", seated: "Seated", bet: "bet placed", ready: "Ready", notReady: "Not ready", countdown: "2 bots ready. Countdown", joined: "sat and readied during countdown", autoStand: "not ready, auto-stood", startRound: "Round started", discard: "discards", pung: "Pung", kong: "Kong", hu: "Hu", wins: "wins", pays: "pays", next: "Next round: every bot must ready again" },
-    ja: { start: "ボットシミュレーター開始", stop: "シミュレーター停止", title: "ボットシミュレーター記録", empty: "空席", seated: "着席", bet: "ベット済み", ready: "準備完了", notReady: "未準備", countdown: "ボット2人が準備完了。カウントダウン", joined: "カウントダウン中に着席して準備完了", autoStand: "未準備のため自動で立ちました", startRound: "局開始", discard: "捨て牌", pung: "ポン", kong: "カン", hu: "和了", wins: "勝利", pays: "支払い", next: "次局は全ボットが再び準備します" }
-  };
-  const simControls = document.querySelector(".table-controls");
-  const simButton = document.createElement("button");
-  simButton.type = "button";
-  simButton.className = "table-control primary wide simulator-button";
-  simButton.id = "simulatorButton";
-  const simPanel = document.createElement("section");
-  simPanel.className = "table-panel simulator-panel";
-  simPanel.innerHTML = '<h2 id="simulatorTitle"></h2><ol class="simulator-log" id="simulatorLog"></ol>';
-  if (simControls) {
-    // Simulator UI removed: tables start empty for real players.
-  }
-  const winnerPopup = document.createElement("div");
-  winnerPopup.className = "winner-popup";
-  winnerPopup.hidden = true;
-  const bigTable = document.querySelector(".big-table");
-  if (bigTable) bigTable.appendChild(winnerPopup);
-  let simRunning = false;
-  let simBalances = {};
-  let simSeated = [];
-  let simTimers = [];
-  function simText() { return simulatorCopy[language] || simulatorCopy.en; }
-  function simLater(fn, delay) { const id = window.setTimeout(fn, delay); simTimers.push(id); return id; }
-  function simLog(message) {
-    const log = document.getElementById("simulatorLog");
-    if (!log) return;
-    const item = document.createElement("li");
-    item.textContent = message;
-    log.prepend(item);
-    while (log.children.length > 14) log.lastChild.remove();
-    showStatus(message);
-  }
-  function setBotSeat(selector, name, statusText, state) {
-    const seat = document.querySelector(selector);
-    if (!seat) return;
-    seat.classList.toggle("active", state === "turn");
-    seat.classList.toggle("bot-ready", state === "ready");
-    seat.classList.toggle("bot-empty", state === "empty");
-    const labelsInSeat = seat.querySelectorAll("span span, small");
-    if (labelsInSeat[0]) labelsInSeat[0].textContent = name;
-    if (labelsInSeat[1]) labelsInSeat[1].textContent = statusText + (simBalances[name] !== undefined ? " · " + formatAgc(simBalances[name]) : "");
-  }
-  function showDelta(selector, delta) {
-    const seat = document.querySelector(selector);
-    if (!seat) return;
-    seat.querySelectorAll(".delta-badge").forEach((node) => node.remove());
-    const badge = document.createElement("span");
-    badge.className = "delta-badge " + (delta > 0 ? "positive" : delta < 0 ? "negative" : "zero");
-    badge.textContent = (delta > 0 ? "+" : delta < 0 ? "-" : "") + formatAgc(Math.abs(delta));
-    seat.appendChild(badge);
-  }
-  function clearDeltas() { document.querySelectorAll(".delta-badge").forEach((node) => node.remove()); }
-  function randomTile() {
-    const ranks = ["一","二","三","四","五","六","七","八","九"];
-    const suits = [["万","red"],["条","green"],["筒","blue"]];
-    const suit = suits[Math.floor(Math.random() * suits.length)];
-    return [ranks[Math.floor(Math.random() * ranks.length)], suit[0], suit[1]];
-  }
-  function stopSimulator() {
-    simRunning = false;
-    simTimers.forEach((id) => window.clearTimeout(id));
-    simTimers = [];
-    simButton.textContent = simText().start;
-  }
-  function runSimulatorRound(round) {
-    if (!simRunning) return;
-    const copy = simText();
-    const stake = selectedStake || 10000;
-    if (discards) discards.innerHTML = "";
-    winnerPopup.hidden = true;
-    clearDeltas();
-    simLog("Round " + round + " · " + formatAgc(stake));
-    if (simSeated.length) {
-      readyPhase(round, stake);
-      return;
-    }
-    const bots = [
-      { selector: ".seat-right", name: "Bot Mei" },
-      { selector: ".seat-top", name: "Bot Ken" },
-      { selector: ".seat-left", name: "Bot Lin" },
-      { selector: ".seat-bottom", name: "Bot Tao" }
-    ];
-    setBotSeat(".seat-right", copy.empty, "", "empty");
-    setBotSeat(".seat-top", copy.empty, "", "empty");
-    setBotSeat(".seat-left", copy.empty, "", "empty");
-    setBotSeat(".seat-bottom", copy.empty, "", "empty");
-    simLater(() => {
-      setBotSeat(bots[0].selector, bots[0].name, copy.seated + " · " + copy.bet + " " + formatAgc(stake), "seated");
-      simLog(bots[0].name + " " + copy.seated + " · " + formatAgc(stake));
-    }, 700);
-    simLater(() => {
-      setBotSeat(bots[0].selector, bots[0].name, copy.ready, "ready");
-      simLog(bots[0].name + " " + copy.ready);
-    }, 1500);
-    simLater(() => {
-      setBotSeat(bots[1].selector, bots[1].name, copy.seated + " · " + copy.notReady, "seated");
-      simLog(bots[1].name + " " + copy.seated + " · " + copy.notReady);
-    }, 2300);
-    simLater(() => {
-      setBotSeat(bots[2].selector, bots[2].name, copy.seated + " · " + copy.bet + " " + formatAgc(stake), "seated");
-      simLog(bots[2].name + " " + copy.seated + " · " + formatAgc(stake));
-    }, 3100);
-    simLater(() => {
-      setBotSeat(bots[2].selector, bots[2].name, copy.ready, "ready");
-      simLog(bots[2].name + " " + copy.ready);
-      let count = 5;
-      const tick = () => {
-        if (!simRunning) return;
-        if (count > 0) {
-          if (count === 3) {
-            setBotSeat(bots[3].selector, bots[3].name, copy.ready, "ready");
-            simLog(bots[3].name + " " + copy.joined);
-          }
-          simLog(copy.countdown + ": " + count);
-          count -= 1;
-          simLater(tick, 800);
-          return;
-        }
-        setBotSeat(bots[1].selector, copy.empty, "", "empty");
-        simLog(bots[1].name + " " + copy.autoStand);
-        simSeated = [bots[0], bots[2], bots[3]];
-        simLater(() => playBotTurns(round, simSeated.slice(), stake), 900);
-      };
-      tick();
-    }, 3900);
-  }
-  function readyPhase(round, stake) {
-    const copy = simText();
-    const seated = simSeated.slice();
-    seated.forEach((bot) => setBotSeat(bot.selector, bot.name, copy.seated + " · " + copy.notReady, "seated"));
-    const chosenNotReady = seated[round % seated.length];
-    const notReadyBots = seated.filter((bot) => bot === chosenNotReady || simBalances[bot.name] < stake);
-    const readyBots = seated.filter((bot) => !notReadyBots.includes(bot));
-    readyBots.forEach((bot, index) => {
-      simLater(() => {
-        setBotSeat(bot.selector, bot.name, copy.ready, "ready");
-        simLog(bot.name + " " + copy.ready);
-      }, 700 + index * 700);
-    });
-    simLater(() => {
-      const selectors = [".seat-right", ".seat-top", ".seat-left", ".seat-bottom"];
-      const emptySelectors = selectors.filter((selector) => !readyBots.some((bot) => bot.selector === selector));
-      const pool = ["Bot Ken", "Bot Ryu", "Bot Ana", "Bot Mei", "Bot Lin", "Bot Tao"];
-      const usedNames = new Set(readyBots.map((bot) => bot.name));
-      const replacements = emptySelectors.map((selector) => {
-        const name = pool.find((candidate) => simBalances[candidate] >= stake && !usedNames.has(candidate));
-        if (name) usedNames.add(name);
-        return { selector, name };
-      }).filter((bot) => bot.name);
-      let count = 5;
-      const tick = () => {
-        if (!simRunning) return;
-        if (count > 0) {
-          if (count === 3) replacements.forEach((replacement) => {
-            setBotSeat(replacement.selector, replacement.name, copy.seated + " · " + copy.bet + " " + formatAgc(stake), "seated");
-            simLog(replacement.name + " " + copy.seated + " · " + formatAgc(stake));
-          });
-          if (count === 2) replacements.forEach((replacement) => {
-            setBotSeat(replacement.selector, replacement.name, copy.ready, "ready");
-            simLog(replacement.name + " " + copy.ready);
-          });
-          simLog(copy.countdown + ": " + count);
-          count -= 1;
-          simLater(tick, 800);
-          return;
-        }
-        notReadyBots.forEach((bot) => {
-          if (!replacements.some((replacement) => replacement.selector === bot.selector)) setBotSeat(bot.selector, copy.empty, "", "empty");
-          simLog(bot.name + " " + copy.autoStand);
-        });
-        simSeated = readyBots.concat(replacements);
-        simLater(() => playBotTurns(round, simSeated.slice(), stake), 900);
-      };
-      tick();
-    }, 700 + readyBots.length * 700);
-  }
-  function playBotTurns(round, players, stake) {
-    if (!simRunning) return;
-    const copy = simText();
-    simLog(copy.startRound + " · " + players.map((p) => p.name).join(" vs "));
-    let turn = 0;
-    const totalTurns = 16;
-    const step = () => {
-      if (!simRunning) return;
-      const player = players[turn % players.length];
-      players.forEach((p) => setBotSeat(p.selector, p.name, copy.ready, p === player ? "turn" : "ready"));
-      const tile = randomTile();
-      if (discards) {
-        const node = document.createElement("span");
-        node.className = "tile " + tile[2] + " discard-pop";
-        node.innerHTML = tileMarkup(tile);
-        discards.appendChild(node);
-        while (discards.children.length > 18) discards.firstChild.remove();
-      }
-      let action = copy.discard + " " + tile[0] + tile[1];
-      if (turn === 5) action += " · " + copy.pung;
-      if (turn === 10) action += " · " + copy.kong;
-      simLog(player.name + " " + action);
-      turn += 1;
-      if (turn < totalTurns) {
-        simLater(step, 850);
-      } else {
-        const shuffled = players.slice().sort(() => Math.random() - 0.5);
-        const winners = shuffled.slice(0, 2);
-        const loser = shuffled[2];
-        const deltas = {}; players.forEach((p) => { deltas[p.name] = 0; });
-        const rawLines = winners.map((winner) => {
-          const fan = 1 + Math.floor(Math.random() * 3);
-          return { winner, fan, rawAmount: stake * fan };
-        });
-        const rawTotal = rawLines.reduce((sum, item) => sum + item.rawAmount, 0);
-        const payable = Math.min(rawTotal, Math.max(0, simBalances[loser.name]));
-        const winnerLines = rawLines.map((item) => {
-          const amount = rawTotal ? Math.floor(payable * item.rawAmount / rawTotal) : 0;
-          deltas[item.winner.name] += amount;
-          return { winner: item.winner, fan: item.fan, amount };
-        });
-        deltas[loser.name] -= winnerLines.reduce((sum, item) => sum + item.amount, 0);
-        Object.keys(deltas).forEach((name) => { simBalances[name] += deltas[name]; });
-const allBots = players.slice();
-        allBots.forEach((bot) => {
-          const line = winnerLines.find((item) => item.winner.name === bot.name);
-          setBotSeat(bot.selector, bot.name, line ? copy.hu + " · " + line.fan + " fan" : bot.name === loser.name ? copy.pays : copy.seated, line ? "ready" : "seated");
-          showDelta(bot.selector, deltas[bot.name]);
-        });
-        winnerPopup.innerHTML = "<strong>胡 " + winnerLines.map((item) => item.winner.name).join(" · ") + "</strong>" +
-          winnerLines.map((item) => "<span>" + item.winner.name + " +" + formatAgc(item.amount) + " · " + item.fan + " fan</span>").join("") +
-          allBots.map((bot) => "<small>" + bot.name + ": " + (deltas[bot.name] > 0 ? "+" : deltas[bot.name] < 0 ? "-" : "") + formatAgc(Math.abs(deltas[bot.name])) + " · " + formatAgc(simBalances[bot.name]) + "</small>").join("");
-        winnerPopup.hidden = false;
-        simLog(winnerLines.map((item) => item.winner.name + " +" + formatAgc(item.amount)).join(" · ") + " · " + loser.name + " -" + formatAgc(Math.abs(deltas[loser.name])));
-        simLater(() => {
-          simLog(copy.next);
-          runSimulatorRound(round + 1);
-        }, 2600);
-      }
-    };
-    simLater(step, 700);
-  }
-  function refreshSimulatorLabels() {
-    simButton.textContent = simRunning ? simText().stop : simText().start;
-    text("simulatorTitle", simText().title);
-  }
-  simButton.addEventListener("click", () => {
-    if (simRunning) { stopSimulator(); return; }
-    simRunning = true;
-    simSeated = [];
-    const baseStake = selectedStake || 10000;
-    simBalances = { "Bot Mei": baseStake * 50, "Bot Ken": baseStake * 30, "Bot Lin": baseStake * 75, "Bot Tao": baseStake * 100, "Bot Ryu": baseStake * 60, "Bot Ana": baseStake * 85 };
-    refreshSimulatorLabels();
-    const log = document.getElementById("simulatorLog");
-    if (log) log.innerHTML = "";
-    runSimulatorRound(1);
-  });
-  refreshSimulatorLabels();
   renderHand();
   renderTableControls();
 }
