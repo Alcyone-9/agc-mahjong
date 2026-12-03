@@ -112,9 +112,9 @@
     }
     .lang button[aria-pressed="true"] { background: var(--ivory); color: var(--ink); }
     .hero {
-      max-width: 980px;
       padding: clamp(2.5rem, 5vw, 4.5rem) 0 4.5rem;
     }
+    .hero > div { max-width: 980px; }
     .kicker {
       display: inline-flex;
       align-items: center;
@@ -310,12 +310,12 @@
     .mode-option[aria-pressed="true"] .mode-check { background: var(--brass); border-color: var(--brass); color: #271806; }
     .hero-banner {
       position: relative;
-      margin: 0;
+      margin: 1.25rem auto 0;
       overflow: hidden;
-      aspect-ratio: 21 / 9;
+      aspect-ratio: 16 / 7;
       max-height: 520px;
       border: 1px solid rgba(214, 168, 75, .42);
-      border-radius: 34px;
+      border-radius: 28px;
       background: #071a14;
       box-shadow: var(--shadow);
     }
@@ -324,7 +324,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 38%;
+      object-position: center 42%;
     }
     .hero-banner figcaption {
       position: absolute;
