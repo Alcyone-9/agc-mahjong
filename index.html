@@ -476,6 +476,12 @@
     .auth-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
     .auth-row input { flex: 1 1 240px; padding: .8rem 1rem; border-radius: 999px; border: 1px solid rgba(214,168,75,.45); background: rgba(0,0,0,.28); color: inherit; font: inherit; font-weight: 800; }
     .auth-note { color: var(--muted); margin: .65rem 0 0; }
+
+    .banner-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: .85rem; }
+    .banner-stat { padding: .9rem 1rem; border: 1px solid rgba(214,168,75,.35); border-radius: 16px; background: rgba(0,0,0,.18); text-align: center; }
+    .banner-stat strong { display: block; font-size: 1.35rem; color: #f3d27a; }
+    .banner-stat span { color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+    @media (max-width: 640px) { .banner-stats { grid-template-columns: repeat(2, 1fr); } }
   </style>
 </head>
 <body>
@@ -500,13 +506,19 @@
 
   <main id="main">
       <figure class="wrap hero-banner">
-        <img src="assets/mahjong-banner.jpg" alt="胡了麻将海报，红色中牌与中国、日本、全球麻将元素" width="1120" height="1540" fetchpriority="high">
+        <img src="assets/mahjong-banner-agentic-coin.jpg" alt="胡了麻将海报，红色中牌与中国、日本、全球麻将元素" width="1120" height="1540" fetchpriority="high">
         <figcaption aria-label="Mahjong versions">
           <span>中国麻将</span>
           <span>日本麻将</span>
           <span>全球麻将</span>
         </figcaption>
       </figure>
+      <div class="wrap banner-stats" aria-label="Mahjong statistics">
+        <div class="banner-stat"><strong id="statPlayers">69</strong><span>Players</span></div>
+        <div class="banner-stat"><strong id="statUsers">69</strong><span>Users</span></div>
+        <div class="banner-stat"><strong id="statBurned">0 AGC</strong><span>Burned</span></div>
+        <div class="banner-stat"><strong id="statViews">0</strong><span>Views</span></div>
+      </div>
     <div class="wrap hero" id="top">
       <div>
         <div class="kicker" data-i18n="kicker">四人麻将</div>
@@ -985,6 +997,13 @@
     } else {
       renderMode();
     }
+
+    (() => {
+      const views = Number(localStorage.getItem("mahjongViews") || "0") + 1;
+      localStorage.setItem("mahjongViews", String(views));
+      const el = document.getElementById("statViews");
+      if (el) el.textContent = views.toLocaleString("en-US");
+    })();
   </script>
 </body>
 </html>
