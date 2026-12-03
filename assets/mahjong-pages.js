@@ -538,6 +538,7 @@ if (pageType === "table") {
       isReady = !isReady;
       tableHistory.push({ key: isReady ? "historyReady" : "historyCancelReady" });
       renderStake();
+      roomRequest("ready");
       if (isReady) startCountdown();
       else showStatus(labels[language].seatedNotReady);
       return;
@@ -548,6 +549,7 @@ if (pageType === "table") {
     isWaitingNextRound = Boolean(info && ["playing", "full"].includes(info.dataset.status));
     tableHistory.push({ key: isWaitingNextRound ? "historySatNextRound" : "historySat", amount: lockedBet });
     renderStake();
+    roomRequest("sit");
     showStatus(labels[language].betPlaced + " " + formatAgc(lockedBet));
   });
   if (standButton) standButton.addEventListener("click", () => {
@@ -560,6 +562,7 @@ if (pageType === "table") {
     isWaitingNextRound = false;
     tableHistory.push({ key: "historyStood" });
     renderStake();
+    roomRequest("stand");
     showStatus(labels[language].nowStanding);
   });
   document.querySelectorAll("[data-panel]").forEach((button) => {
@@ -606,6 +609,50 @@ if (pageType === "table") {
     saveBalance();
     setCashierNote(labels[language].withdrawDone);
   });
+
+  const roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
+  let playerId = "";
+  try {
+    playerId = localStorage.getItem("mahjongPlayerId") || "";
+    if (!playerId) { playerId = "p-" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("mahjongPlayerId", playerId); }
+  } catch (error) { playerId = "p-" + Math.random().toString(36).slice(2); }
+  let roomPlayers = [];
+  function renderRoom() {
+    const others = roomPlayers.filter((player) => player.id !== playerId);
+    const selectors = [".seat-right", ".seat-top", ".seat-left"];
+    selectors.forEach((selector, index) => {
+      const seat = document.querySelector(selector);
+      if (!seat) return;
+      const player = others[index];
+      seat.classList.toggle("bot-empty", !player);
+      seat.classList.toggle("bot-ready", Boolean(player && player.ready));
+      const labelsInSeat = seat.querySelectorAll("span span, small");
+      if (labelsInSeat[0]) labelsInSeat[0].textContent = player ? player.name : "Empty seat";
+      if (labelsInSeat[1]) labelsInSeat[1].textContent = player ? (player.ready ? "Ready" : "Seated, not ready") + " · " + formatAgc(player.balance) : "";
+    });
+    const count = roomPlayers.length;
+    const info = document.getElementById("tableInfo");
+    if (info) info.dataset.players = String(count);
+    text("infoPlayers", count + "/4 " + labels[language].players);
+    text("infoStatus", tableStatusText(count, "waiting"));
+  }
+  async function roomRequest(action) {
+    try {
+      const response = await fetch("/api/room", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room: roomId, id: playerId, action, name: guestName, balance: playerBalance, ready: isReady }) });
+      const data = await response.json();
+      if (Array.isArray(data.players)) { roomPlayers = data.players; renderRoom(); }
+      return data;
+    } catch (error) { return null; }
+  }
+  async function pollRoom() {
+    try {
+      const response = await fetch("/api/room?room=" + encodeURIComponent(roomId), { cache: "no-store" });
+      const data = await response.json();
+      if (Array.isArray(data.players)) { roomPlayers = data.players; renderRoom(); }
+    } catch (error) {}
+  }
+  window.setInterval(() => { if (isSeated) roomRequest("heartbeat"); else pollRoom(); }, 2000);
+  pollRoom();
   const simulatorCopy = {
     zh: { start: "启动机器人模拟", stop: "停止模拟", title: "机器人模拟记录", empty: "空座", seated: "已入座", bet: "已下注", ready: "已准备", notReady: "未准备", countdown: "2 位机器人已准备，倒计时", joined: "在倒计时中入座并准备", autoStand: "未准备，自动站起", startRound: "本局开始", discard: "打出", pung: "碰", kong: "杠", hu: "胡了", wins: "获胜", pays: "支付", next: "下一局所有机器人重新准备" },
     en: { start: "Start Bot Simulator", stop: "Stop Simulator", title: "Bot simulator log", empty: "Empty seat", seated: "Seated", bet: "bet placed", ready: "Ready", notReady: "Not ready", countdown: "2 bots ready. Countdown", joined: "sat and readied during countdown", autoStand: "not ready, auto-stood", startRound: "Round started", discard: "discards", pung: "Pung", kong: "Kong", hu: "Hu", wins: "wins", pays: "pays", next: "Next round: every bot must ready again" },

@@ -1,0 +1,7 @@
+name = "agc-mahjong"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-03"
+
+[[kv_namespaces]]
+binding = "ROOMS"
+id = "2a0eb771cf544800acd668ff0232847a"
