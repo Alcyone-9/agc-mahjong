@@ -11,8 +11,10 @@
   button.id = "mahjongSoundToggle";
   button.textContent = enabled ? "Sound On" : "Sound Off";
   button.setAttribute("aria-pressed", String(enabled));
-  button.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;padding:.65rem 1rem;border-radius:999px;border:1px solid rgba(214,168,75,.65);background:rgba(10,18,16,.92);color:#f3d27a;font:800 14px system-ui;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.35)";
-  document.body.appendChild(button);
+  button.style.cssText = "padding:.55rem .9rem;border-radius:999px;border:1px solid rgba(214,168,75,.65);background:rgba(10,18,16,.92);color:#f3d27a;font:800 14px system-ui;cursor:pointer";
+  const langBox = document.querySelector(".lang");
+  if (langBox && langBox.parentElement) langBox.parentElement.insertBefore(button, langBox.nextSibling);
+  else { button.style.position = "fixed"; button.style.right = "16px"; button.style.bottom = "16px"; button.style.zIndex = "9999"; document.body.appendChild(button); }
 
   function ensureContext() {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();

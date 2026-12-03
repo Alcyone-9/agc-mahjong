@@ -893,7 +893,7 @@
         document.getElementById("rule" + (index + 1) + "Title").textContent = rule[1];
         document.getElementById("rule" + (index + 1) + "Text").textContent = rule[2];
       });
-      document.getElementById("agentCode").textContent = mode.code.replace('"minimumBet": 10000', '"minimumBet": ' + (selectedStake || 10000));
+      const agentCodeEl = document.getElementById("agentCode"); if (agentCodeEl) agentCodeEl.textContent = mode.code.replace('"minimumBet": 10000', '"minimumBet": ' + (selectedStake || 10000));
       document.getElementById("footerText").textContent = local.footer;
       const nativeName = modeLabels[language][selectedMode + "Native"];
       document.title = language === "en" ? "Hu Mahjong · " + nativeName : "胡了麻将 · " + nativeName;
@@ -912,7 +912,7 @@
       });
       renderMode();
     }
-    document.getElementById("playerBalance").addEventListener("input", (event) => {
+    document.getElementById("playerBalance")?.addEventListener("input", (event) => {
       playerBalance = Math.max(0, Math.floor(Number(event.target.value) || 0));
       try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); } catch (error) {}
       renderMode();
@@ -983,6 +983,6 @@
       if (el) el.textContent = views.toLocaleString("en-US");
     })();
   </script>
-  <script src="assets/mahjong-audio.js?v=audio1"></script>
+  <script src="assets/mahjong-audio.js?v=audio2"></script>
 </body>
 </html>

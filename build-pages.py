@@ -173,7 +173,7 @@ def lobby_page(mode, data):
     </div>
   </footer>
   <script src="assets/mahjong-pages.js?v=room10"></script>
-  <script src="assets/mahjong-audio.js?v=audio1"></script>
+  <script src="assets/mahjong-audio.js?v=audio2"></script>
 </body>
 </html>
 '''
@@ -270,7 +270,7 @@ def table_page(mode, data, index, table):
     </aside>
   </main>
   <script src="assets/mahjong-pages.js?v=room10"></script>
-  <script src="assets/mahjong-audio.js?v=audio1"></script>
+  <script src="assets/mahjong-audio.js?v=audio2"></script>
 </body>
 </html>
 '''
