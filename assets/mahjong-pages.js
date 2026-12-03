@@ -149,7 +149,7 @@ function renderTableControls() {
   const info = document.getElementById("tableInfo");
   const seatedPlayers = info ? Number(info.dataset.players || 0) : 0;
   const hasEmptySeat = seatedPlayers < 4;
-  if (!eligible || !hasEmptySeat) { isSeated = false; isReady = false; lockedBet = 0; isWaitingNextRound = false; }
+  if (!eligible) { isSeated = false; isReady = false; lockedBet = 0; isWaitingNextRound = false; }
   document.body.classList.toggle("is-seated", isSeated);
   document.body.classList.toggle("is-standing", !isSeated);
   document.body.classList.toggle("waiting-next-round", isSeated && isWaitingNextRound);
