@@ -288,21 +288,7 @@ function renderStake() {
     text("infoStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
     text("infoBalance", formatAgc(playerBalance));
     const info = document.getElementById("tableInfo");
-    if (info) info.dataset.players = isSeated ? "1" : "0";
-    text("infoPlayers", (isSeated ? 1 : 0) + "/4 " + copy.players);
-    text("infoStatus", tableStatusText(isSeated ? 1 : 0, "waiting"));
-    [".seat-top", ".seat-left", ".seat-right"].forEach((selector) => {
-      const seat = document.querySelector(selector);
-      if (!seat) return;
-      seat.classList.add("bot-empty");
-      const labelsInSeat = seat.querySelectorAll("span span, small");
-      if (labelsInSeat[0]) labelsInSeat[0].innerHTML = '<button class="seat-sit" type="button">Sit</button>';
-      if (labelsInSeat[1]) labelsInSeat[1].textContent = "";
-    });
-    const discardsNode = document.getElementById("discards");
-    if (discardsNode) discardsNode.innerHTML = "";
-    document.querySelectorAll(".wall, .actions, .hand-zone").forEach((node) => { node.style.display = "none"; });
-    const hasEmptySeat = true;
+    const hasEmptySeat = !info || Number(info.dataset.players || 0) < 4;
     const note = document.getElementById("eligibilityNote");
     if (note) {
       note.className = "eligibility-note " + (eligible && hasEmptySeat ? "eligible" : "blocked");
@@ -592,25 +578,7 @@ if (pageType === "table") {
     if (!playerId) { playerId = "p-" + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem("mahjongPlayerId", playerId); }
   } catch (error) { playerId = "p-" + Math.random().toString(36).slice(2); }
   let roomPlayers = [];
-  function renderRoom() {
-    const others = roomPlayers.filter((player) => player.id !== playerId);
-    const selectors = [".seat-right", ".seat-top", ".seat-left"];
-    selectors.forEach((selector, index) => {
-      const seat = document.querySelector(selector);
-      if (!seat) return;
-      const player = others[index];
-      seat.classList.toggle("bot-empty", !player);
-      seat.classList.toggle("bot-ready", Boolean(player && player.ready));
-      const labelsInSeat = seat.querySelectorAll("span span, small");
-      if (labelsInSeat[0]) { if (player) labelsInSeat[0].textContent = player.name; else labelsInSeat[0].innerHTML = '<button class="seat-sit" type="button">Sit</button>'; }
-      if (labelsInSeat[1]) labelsInSeat[1].textContent = player ? (player.ready ? "Ready" : "Seated, not ready") + " · " + formatAgc(player.balance) : "";
-    });
-    const count = roomPlayers.length;
-    const info = document.getElementById("tableInfo");
-    if (info) info.dataset.players = String(count);
-    text("infoPlayers", count + "/4 " + labels[language].players);
-    text("infoStatus", tableStatusText(count, "waiting"));
-  }
+  function renderRoom() {}
   async function roomRequest(action) {
     try {
       const response = await fetch("/api/room", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ room: roomId, id: playerId, action, name: guestName, balance: playerBalance, ready: isReady }) });
