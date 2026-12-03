@@ -208,7 +208,7 @@ def table_page(mode, data, index, table):
         <div class="seat seat-top"><span class="avatar">北</span><span><span data-i18n="seatNorth">北方玩家</span><small data-i18n="thinking">思考中</small></span></div>
         <div class="seat seat-left"><span class="avatar">西</span><span><span data-i18n="seatWest">西方玩家</span><small>12,000</small></span></div>
         <div class="seat seat-right"><span class="avatar">东</span><span><span data-i18n="seatEast">东方玩家</span><small>12,000</small></span></div>
-        <div class="seat seat-bottom active"><span class="avatar">南</span><span><span data-i18n="seatSouth">你</span><small data-i18n="yourTurn">轮到你出牌</small></span></div>
+        <div class="seat seat-bottom active"><span class="avatar">南</span><span><span data-i18n="seatSouth">你</span><small id="seatSouthStatus">站立观看</small></span></div>
         <div class="wall wall-top" aria-hidden="true">{'<i></i>' * 12}</div>
         <div class="wall wall-left" aria-hidden="true">{'<i></i>' * 10}</div>
         <div class="wall wall-right" aria-hidden="true">{'<i></i>' * 10}</div>
@@ -242,6 +242,34 @@ def table_page(mode, data, index, table):
         <div class="info-row"><span data-i18n="infoStatus">状态</span><strong id="infoStatus"></strong></div>
       </div>
       <div class="eligibility-note" id="eligibilityNote"></div>
+      <div class="table-controls" aria-label="Table options">
+        <button class="table-control primary" id="sitButton" type="button" data-i18n="sitPlay">入座（开始）</button>
+        <button class="table-control" id="standButton" type="button" data-i18n="stand">站起</button>
+        <button class="table-control" id="balanceButton" type="button" data-panel="balancePanel" aria-expanded="false" data-i18n="balance">余额</button>
+        <button class="table-control" id="historyButton" type="button" data-panel="historyPanel" aria-expanded="false" data-i18n="history">历史记录</button>
+        <button class="table-control wide" id="cashierButton" type="button" data-panel="cashierPanel" aria-expanded="false" data-i18n="depositWithdraw">存款 / 取款</button>
+      </div>
+      <section class="table-panel" id="balancePanel" hidden>
+        <h2 data-i18n="balance">余额</h2>
+        <div class="info-row"><span data-i18n="infoBalance">存款余额</span><strong id="panelBalance"></strong></div>
+        <div class="info-row"><span data-i18n="infoStake">最低下注</span><strong id="panelStake"></strong></div>
+        <div class="info-row"><span data-i18n="seatStatus">座位状态</span><strong id="panelSeatStatus"></strong></div>
+      </section>
+      <section class="table-panel" id="historyPanel" hidden>
+        <h2 data-i18n="history">历史记录</h2>
+        <ul class="history-list" id="historyList"></ul>
+      </section>
+      <section class="table-panel" id="cashierPanel" hidden>
+        <h2 data-i18n="depositWithdraw">存款 / 取款</h2>
+        <p data-i18n="cashierHelp">Agent 只管理存款和取款。最低存款 100,000 AGC，无最高上限。</p>
+        <label class="cashier-label" for="cashierAmount"><span data-i18n="amount">金额</span></label>
+        <div class="balance-input"><input id="cashierAmount" type="number" min="0" step="10000" value="100000" inputmode="numeric" aria-label="Deposit or withdrawal amount"><span>AGC</span></div>
+        <div class="cashier-actions">
+          <button class="table-control primary" id="depositButton" type="button" data-i18n="deposit">存款</button>
+          <button class="table-control" id="withdrawButton" type="button" data-i18n="withdraw">取款</button>
+        </div>
+        <p class="cashier-note" id="cashierNote" role="status" aria-live="polite"></p>
+      </section>
       <p id="ruleNote"></p>
       <div class="prototype-note" id="agentNote"></div>
       <div class="prototype-note" id="prototypeNote"></div>

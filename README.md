@@ -17,3 +17,10 @@ Deposit and wagering rules:
 - The deposited balance is the player's wagering balance.
 - Before choosing a Mahjong version or table, the player chooses a minimum bet from 10,000 to 10,000,000 AGC.
 - A player can sit only when the deposit balance is at least the table minimum bet. A player with 100,000 AGC cannot sit at a table whose minimum bet is above 100,000 AGC.
+
+Table page options:
+- Sit (Play)
+- Stand
+- Balance
+- History
+- Deposit / Withdraw

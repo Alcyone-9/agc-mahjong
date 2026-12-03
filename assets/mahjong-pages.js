@@ -18,7 +18,13 @@ const labels = {
     changeMode: "更换玩法", agentNote: "Agent 只管理玩家的存款和取款。最低存款 100,000 AGC，无最高上限。Agent 不占座位，也不能看牌或出牌。", prototypeNote: "存款与下注规则已经确定。正式存款接口尚未开放，也没有承诺收益。",
     seatNorth: "北方玩家", seatWest: "西方玩家", seatEast: "东方玩家", seatSouth: "你",
     thinking: "思考中", yourTurn: "轮到你出牌", handLabel: "你的手牌",
-    discard: "已打出", draw: "摸到新牌"
+    discard: "已打出", draw: "摸到新牌",
+    sitPlay: "入座（开始）", stand: "站起", balance: "余额", history: "历史记录", depositWithdraw: "存款 / 取款",
+    seated: "已入座", standing: "站立观看", seatStatus: "座位状态", nowSeated: "已入座，可以开始对局。", nowStanding: "已站起，正在观看牌桌。",
+    historyEntered: "进入牌桌", historySat: "入座", historyStood: "站起", historyDeposit: "存款", historyWithdraw: "取款",
+    cashierHelp: "Agent 只管理存款和取款。最低存款 100,000 AGC，无最高上限。", amount: "金额", deposit: "存款", withdraw: "取款",
+    depositTooLow: "存款金额至少为 100,000 AGC。", withdrawInvalid: "取款金额必须大于 0 且不能超过余额。", withdrawWhileSeated: "请先站起，再取款。",
+    depositDone: "存款已记录到余额。", withdrawDone: "取款已记录，余额已更新。"
   },
   en: {
     brand: "Hu Mahjong", backHome: "Back home", backLobby: "Back to lobby",
@@ -39,7 +45,13 @@ const labels = {
     changeMode: "Change mode", agentNote: "The agent only manages player deposits and withdrawals. Minimum deposit 100,000 AGC, with no maximum. It takes no seat and cannot see tiles or make moves.", prototypeNote: "Deposit and wagering rules are set. The live deposit interface is not open yet and no return is promised.",
     seatNorth: "North player", seatWest: "West player", seatEast: "East player", seatSouth: "You",
     thinking: "Thinking", yourTurn: "Your discard", handLabel: "Your hand",
-    discard: "Discarded", draw: "Drew a new tile"
+    discard: "Discarded", draw: "Drew a new tile",
+    sitPlay: "Sit (Play)", stand: "Stand", balance: "Balance", history: "History", depositWithdraw: "Deposit / Withdraw",
+    seated: "Seated", standing: "Standing", seatStatus: "Seat status", nowSeated: "You are seated and ready to play.", nowStanding: "You are standing and watching the table.",
+    historyEntered: "Entered table", historySat: "Sat down", historyStood: "Stood up", historyDeposit: "Deposit", historyWithdraw: "Withdraw",
+    cashierHelp: "The agent only manages deposits and withdrawals. Minimum deposit 100,000 AGC, with no maximum.", amount: "Amount", deposit: "Deposit", withdraw: "Withdraw",
+    depositTooLow: "Deposit amount must be at least 100,000 AGC.", withdrawInvalid: "Withdrawal must be above 0 and cannot exceed your balance.", withdrawWhileSeated: "Stand up before withdrawing.",
+    depositDone: "Deposit recorded in your balance.", withdrawDone: "Withdrawal recorded and balance updated."
   },
   ja: {
     brand: "胡了麻将", backHome: "ホームへ戻る", backLobby: "ロビーへ戻る",
@@ -60,7 +72,13 @@ const labels = {
     changeMode: "ルールを変更", agentNote: "Agentはプレイヤーの入金と出金を管理するだけです。最低入金額は100,000 AGCで上限はありません。席には座らず、牌を見たり打ったりできません。", prototypeNote: "入出金とベットのルールは決まっています。正式な入金インターフェースはまだ開いておらず、収益の約束もありません。",
     seatNorth: "北のプレイヤー", seatWest: "西のプレイヤー", seatEast: "東のプレイヤー", seatSouth: "あなた",
     thinking: "考え中", yourTurn: "あなたの打牌", handLabel: "あなたの手牌",
-    discard: "打牌しました", draw: "新しい牌をツモりました"
+    discard: "打牌しました", draw: "新しい牌をツモりました",
+    sitPlay: "座る（対局）", stand: "立つ", balance: "残高", history: "履歴", depositWithdraw: "入金 / 出金",
+    seated: "着席中", standing: "立って観戦中", seatStatus: "席の状態", nowSeated: "着席しました。対局できます。", nowStanding: "立って卓を観戦しています。",
+    historyEntered: "卓に入りました", historySat: "着席しました", historyStood: "立ちました", historyDeposit: "入金", historyWithdraw: "出金",
+    cashierHelp: "Agentは入金と出金を管理するだけです。最低入金額は100,000 AGCで上限はありません。", amount: "金額", deposit: "入金", withdraw: "出金",
+    depositTooLow: "入金額は100,000 AGC以上にしてください。", withdrawInvalid: "出金額は0より大きく、残高以下にしてください。", withdrawWhileSeated: "出金する前に立ってください。",
+    depositDone: "入金を残高に記録しました。", withdrawDone: "出金を記録し、残高を更新しました。"
   }
 };
 
@@ -95,12 +113,39 @@ let playerBalance = Number(initialParams.get("balance")) || (() => {
   try { return Number(localStorage.getItem("mahjongPlayerBalance")) || 100000; } catch (error) { return 100000; }
 })();
 playerBalance = Math.max(0, Math.floor(playerBalance));
+let isSeated = false;
+const tableHistory = [{ key: "historyEntered" }];
 
 function formatAgc(value) {
   return new Intl.NumberFormat(language === "zh" ? "zh-CN" : language, { maximumFractionDigits: 0 }).format(value) + " AGC";
 }
 function isEligible() {
   return playerBalance >= 100000 && selectedStake && selectedStake <= playerBalance;
+}
+function renderTableControls() {
+  if (pageType !== "table") return;
+  const copy = labels[language];
+  const eligible = isEligible();
+  if (!eligible) isSeated = false;
+  document.body.classList.toggle("is-seated", isSeated);
+  document.body.classList.toggle("is-standing", !isSeated);
+  const sitButton = document.getElementById("sitButton");
+  const standButton = document.getElementById("standButton");
+  if (sitButton) sitButton.disabled = !eligible || isSeated;
+  if (standButton) standButton.disabled = !isSeated;
+  text("seatSouthStatus", isSeated ? copy.yourTurn : copy.standing);
+  text("panelBalance", formatAgc(playerBalance));
+  text("panelStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
+  text("panelSeatStatus", isSeated ? copy.seated : copy.standing);
+  const historyList = document.getElementById("historyList");
+  if (historyList) {
+    historyList.innerHTML = "";
+    tableHistory.slice().reverse().forEach((entry) => {
+      const item = document.createElement("li");
+      item.textContent = copy[entry.key] + (entry.amount ? ": " + formatAgc(entry.amount) : "");
+      historyList.appendChild(item);
+    });
+  }
 }
 function stakeQuery() {
   return selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "?balance=" + playerBalance;
@@ -159,9 +204,10 @@ function renderStake() {
     const note = document.getElementById("eligibilityNote");
     if (note) {
       note.className = "eligibility-note " + (eligible ? "eligible" : "blocked");
-      note.textContent = eligible ? copy.eligibleToSit : selectedStake ? copy.cannotSit : copy.chooseStakeToSit;
+      note.textContent = isSeated ? copy.nowSeated : eligible ? copy.eligibleToSit : selectedStake ? copy.cannotSit : copy.chooseStakeToSit;
     }
     document.body.classList.toggle("cannot-sit", !eligible);
+    renderTableControls();
   }
 }
 
@@ -348,5 +394,66 @@ if (pageType === "table") {
   document.querySelectorAll("[data-action]").forEach((button, index) => {
     button.addEventListener("click", () => showStatus(modes[pageMode][language].actionStatus[index]));
   });
+  const sitButton = document.getElementById("sitButton");
+  const standButton = document.getElementById("standButton");
+  if (sitButton) sitButton.addEventListener("click", () => {
+    if (!isEligible() || isSeated) return;
+    isSeated = true;
+    tableHistory.push({ key: "historySat" });
+    renderStake();
+    showStatus(labels[language].nowSeated);
+  });
+  if (standButton) standButton.addEventListener("click", () => {
+    if (!isSeated) return;
+    isSeated = false;
+    tableHistory.push({ key: "historyStood" });
+    renderStake();
+    showStatus(labels[language].nowStanding);
+  });
+  document.querySelectorAll("[data-panel]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const panel = document.getElementById(button.dataset.panel);
+      if (!panel) return;
+      const willOpen = panel.hidden;
+      document.querySelectorAll(".table-panel").forEach((item) => { item.hidden = true; });
+      document.querySelectorAll("[data-panel]").forEach((item) => item.setAttribute("aria-expanded", "false"));
+      panel.hidden = !willOpen;
+      button.setAttribute("aria-expanded", String(willOpen));
+      renderTableControls();
+    });
+  });
+  function cashierAmount() {
+    const input = document.getElementById("cashierAmount");
+    return Math.max(0, Math.floor(Number(input && input.value) || 0));
+  }
+  function setCashierNote(message) {
+    text("cashierNote", message);
+    showStatus(message);
+  }
+  function saveBalance() {
+    try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); } catch (error) {}
+    updateUrl();
+    renderStake();
+  }
+  const depositButton = document.getElementById("depositButton");
+  const withdrawButton = document.getElementById("withdrawButton");
+  if (depositButton) depositButton.addEventListener("click", () => {
+    const amount = cashierAmount();
+    if (amount < 100000) { setCashierNote(labels[language].depositTooLow); return; }
+    playerBalance += amount;
+    tableHistory.push({ key: "historyDeposit", amount });
+    saveBalance();
+    setCashierNote(labels[language].depositDone);
+  });
+  if (withdrawButton) withdrawButton.addEventListener("click", () => {
+    const amount = cashierAmount();
+    if (isSeated) { setCashierNote(labels[language].withdrawWhileSeated); return; }
+    if (amount <= 0 || amount > playerBalance) { setCashierNote(labels[language].withdrawInvalid); return; }
+    playerBalance -= amount;
+    tableHistory.push({ key: "historyWithdraw", amount });
+    saveBalance();
+    setCashierNote(labels[language].withdrawDone);
+  });
   renderHand();
+  renderTableControls();
 }

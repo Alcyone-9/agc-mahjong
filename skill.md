@@ -31,3 +31,5 @@ Before any deposit or withdrawal, confirm the player, amount, asset, and destina
 - Minimum bet choices run from 10,000 to 10,000,000 AGC.
 - Before a player sits, verify that the deposit balance is at least the table minimum bet.
 - A player with 100,000 AGC must not be seated at a table whose minimum bet is above 100,000 AGC.
+
+The table page exposes Sit (Play), Stand, Balance, History, and Deposit / Withdraw to the human player. The agent remains limited to deposit and withdrawal management.
