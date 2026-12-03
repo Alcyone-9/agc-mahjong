@@ -175,13 +175,12 @@ const prestigeByStake = {
   10000000: { level: "sultan", zh: ["苏丹 VIP · 至尊龙厅", "至尊龙厅。最高荣誉，最宠玩家的皇家服务。"], en: ["Sultan VIP · 至尊龙厅", "The supreme Dragon Hall. The highest honour and the most pampering royal service."], ja: ["スルタンVIP · 至尊龙厅", "至尊龙厅。最高の栄誉と、最も手厚いロイヤルサービスです。"] }
 };
 function renderPrestige() {
-  if (pageType !== "table") return;
   const prestige = prestigeByStake[selectedStake] || prestigeByStake[100000];
   const copy = prestige[language] || prestige.zh;
   document.body.dataset.prestige = prestige.level;
   document.body.dataset.prestigeTitle = copy[0];
   const tableMatch = window.location.pathname.match(/-table-(\d+)(?:\.html)?$/);
-  if (tableMatch) document.body.dataset.tableTheme = pageMode + "-" + Number(tableMatch[1]);
+  if (pageType === "table" && tableMatch) document.body.dataset.tableTheme = pageMode + "-" + Number(tableMatch[1]);
   const info = document.getElementById("tableInfo");
   const stage = document.querySelector(".table-stage");
   if (stage) stage.dataset.prestigeTitle = (info ? tableName(info) + " · " : "") + copy[0];
