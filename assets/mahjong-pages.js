@@ -586,7 +586,7 @@ if (pageType === "table") {
   const bigTable = document.querySelector(".big-table");
   if (bigTable) bigTable.appendChild(winnerPopup);
   let simRunning = false;
-  const simBalances = { "Bot Mei": 500000, "Bot Ken": 300000, "Bot Lin": 750000, "Bot Tao": 1000000, "Bot Ryu": 600000, "Bot Ana": 850000 };
+  let simBalances = {};
   let simSeated = [];
   let simTimers = [];
   function simText() { return simulatorCopy[language] || simulatorCopy.en; }
@@ -698,8 +698,9 @@ if (pageType === "table") {
     const copy = simText();
     const seated = simSeated.slice();
     seated.forEach((bot) => setBotSeat(bot.selector, bot.name, copy.seated + " · " + copy.notReady, "seated"));
-    const notReady = seated[round % seated.length];
-    const readyBots = seated.filter((bot) => bot !== notReady);
+    const chosenNotReady = seated[round % seated.length];
+    const notReadyBots = seated.filter((bot) => bot === chosenNotReady || simBalances[bot.name] < stake);
+    const readyBots = seated.filter((bot) => !notReadyBots.includes(bot));
     readyBots.forEach((bot, index) => {
       simLater(() => {
         setBotSeat(bot.selector, bot.name, copy.ready, "ready");
@@ -708,30 +709,36 @@ if (pageType === "table") {
     });
     simLater(() => {
       const selectors = [".seat-right", ".seat-top", ".seat-left", ".seat-bottom"];
-      const emptySelector = selectors.find((selector) => !seated.some((bot) => bot.selector === selector));
+      const emptySelectors = selectors.filter((selector) => !readyBots.some((bot) => bot.selector === selector));
       const pool = ["Bot Ken", "Bot Ryu", "Bot Ana", "Bot Mei", "Bot Lin", "Bot Tao"];
-      const replacementName = pool.find((name) => !seated.some((bot) => bot.name === name));
-      const replacement = { selector: emptySelector, name: replacementName };
+      const usedNames = new Set(readyBots.map((bot) => bot.name));
+      const replacements = emptySelectors.map((selector) => {
+        const name = pool.find((candidate) => simBalances[candidate] >= stake && !usedNames.has(candidate));
+        if (name) usedNames.add(name);
+        return { selector, name };
+      }).filter((bot) => bot.name);
       let count = 5;
       const tick = () => {
         if (!simRunning) return;
         if (count > 0) {
-          if (count === 3 && replacement.selector) {
+          if (count === 3) replacements.forEach((replacement) => {
             setBotSeat(replacement.selector, replacement.name, copy.seated + " · " + copy.bet + " " + formatAgc(stake), "seated");
             simLog(replacement.name + " " + copy.seated + " · " + formatAgc(stake));
-          }
-          if (count === 2 && replacement.selector) {
+          });
+          if (count === 2) replacements.forEach((replacement) => {
             setBotSeat(replacement.selector, replacement.name, copy.ready, "ready");
             simLog(replacement.name + " " + copy.ready);
-          }
+          });
           simLog(copy.countdown + ": " + count);
           count -= 1;
           simLater(tick, 800);
           return;
         }
-        setBotSeat(notReady.selector, copy.empty, "", "empty");
-        simLog(notReady.name + " " + copy.autoStand);
-        simSeated = readyBots.concat(replacement.selector ? [replacement] : []);
+        notReadyBots.forEach((bot) => {
+          if (!replacements.some((replacement) => replacement.selector === bot.selector)) setBotSeat(bot.selector, copy.empty, "", "empty");
+          simLog(bot.name + " " + copy.autoStand);
+        });
+        simSeated = readyBots.concat(replacements);
         simLater(() => playBotTurns(round, simSeated.slice(), stake), 900);
       };
       tick();
@@ -767,13 +774,18 @@ if (pageType === "table") {
         const winners = shuffled.slice(0, 2);
         const loser = shuffled[2];
         const deltas = {}; players.forEach((p) => { deltas[p.name] = 0; });
-        const winnerLines = winners.map((winner) => {
+        const rawLines = winners.map((winner) => {
           const fan = 1 + Math.floor(Math.random() * 3);
-          const amount = stake * fan;
-          deltas[winner.name] += amount;
-          deltas[loser.name] -= amount;
-          return { winner, fan, amount };
+          return { winner, fan, rawAmount: stake * fan };
         });
+        const rawTotal = rawLines.reduce((sum, item) => sum + item.rawAmount, 0);
+        const payable = Math.min(rawTotal, Math.max(0, simBalances[loser.name]));
+        const winnerLines = rawLines.map((item) => {
+          const amount = rawTotal ? Math.floor(payable * item.rawAmount / rawTotal) : 0;
+          deltas[item.winner.name] += amount;
+          return { winner: item.winner, fan: item.fan, amount };
+        });
+        deltas[loser.name] -= winnerLines.reduce((sum, item) => sum + item.amount, 0);
         Object.keys(deltas).forEach((name) => { simBalances[name] += deltas[name]; });
 const allBots = players.slice();
         allBots.forEach((bot) => {
@@ -802,6 +814,8 @@ const allBots = players.slice();
     if (simRunning) { stopSimulator(); return; }
     simRunning = true;
     simSeated = [];
+    const baseStake = selectedStake || 10000;
+    simBalances = { "Bot Mei": baseStake * 50, "Bot Ken": baseStake * 30, "Bot Lin": baseStake * 75, "Bot Tao": baseStake * 100, "Bot Ryu": baseStake * 60, "Bot Ana": baseStake * 85 };
     refreshSimulatorLabels();
     const log = document.getElementById("simulatorLog");
     if (log) log.innerHTML = "";
