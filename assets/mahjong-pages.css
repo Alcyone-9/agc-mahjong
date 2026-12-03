@@ -853,6 +853,7 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 .lobby-rules { margin-top:1.5rem; padding:1.25rem; border:1px solid rgba(214,168,75,.3); border-radius:18px; background:rgba(0,0,0,.18); }
 .lobby-rules ul { margin:.75rem 0 0; padding-left:1.2rem; }
 
+.claim-controls[hidden]{display:none!important}
 .claim-controls{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:9;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .claim-controls button{border:1px solid #d8b45a;background:#123c2d;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
 @media (max-width:760px){.nav-actions{flex-wrap:wrap;justify-content:flex-end;gap:6px}.nav-actions .mode-tabs{order:3;width:100%;justify-content:flex-end}.brand-logo{width:40px;height:40px}}
