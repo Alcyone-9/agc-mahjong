@@ -33,3 +33,5 @@ Every Mahjong table has VIP royal prestige service by minimum bet tier, up to Su
 Minimum players to start: 2 real players. One seated player waits for a second player.
 
 New players can sit only in an empty seat and join play from the next round when a round is already running.
+
+The homepage shows total players across all versions and minimum bet tiers, plus player counts per version and per minimum bet.

@@ -30,3 +30,5 @@ Every table carries VIP royal service styling and prestige by minimum bet: VIP G
 A table needs a minimum of 2 real players to start. With only 1 player seated, the table waits for a second player.
 
 A newly arriving player can sit only when a seat is empty. If a round is already running, the newly seated player waits and plays from the next round.
+
+Player counts are shown as a homepage total across all three Mahjong versions and every minimum bet, with a count for each version and each minimum bet tier.

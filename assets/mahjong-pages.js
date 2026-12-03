@@ -113,6 +113,12 @@ let language = "zh";
 const pageMode = document.body.dataset.mode || "china";
 const pageType = document.body.dataset.page || "lobby";
 const stakeTiers = [10000, 50000, 100000, 500000, 1000000, 5000000, 10000000];
+const playerCounts = {
+  china: [6, 5, 4, 3, 2, 2, 1],
+  japan: [5, 5, 5, 3, 2, 2, 1],
+  global: [7, 4, 4, 3, 2, 2, 1]
+};
+function modePlayerTotal(mode) { return playerCounts[mode].reduce((sum, count) => sum + count, 0); }
 const initialParams = new URLSearchParams(window.location.search);
 let selectedStake = stakeTiers.includes(Number(initialParams.get("stake"))) ? Number(initialParams.get("stake")) : null;
 let playerBalance = Number(initialParams.get("balance")) || (() => {
@@ -196,6 +202,8 @@ function renderStake() {
     button.disabled = playerBalance < 100000 || value > playerBalance;
     button.title = button.disabled ? copy.insufficientBalance : "";
     button.setAttribute("aria-pressed", String(value === selectedStake));
+    const small = button.querySelector("small");
+    if (small) small.textContent = "AGC · " + playerCounts[pageMode][stakeTiers.indexOf(value)] + " " + copy.players;
   });
   const selected = document.getElementById("stakeSelected");
   if (selected) {
@@ -287,7 +295,7 @@ function applyLanguage(next) {
     text("summaryFeature", local.feature);
     text("summaryFeatureText", local.featureText);
     const cards = document.querySelectorAll(".table-card");
-    const playerTotal = Array.from(cards).reduce((sum, card) => sum + Number(card.dataset.players || 0), 0);
+    const playerTotal = modePlayerTotal(pageMode);
     text("summaryTables", cards.length + " " + copy.tables);
     text("summaryTablesText", copy.lobbyTablesText);
     text("summaryPlayers", playerTotal + " " + copy.players);

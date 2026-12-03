@@ -238,6 +238,21 @@
       box-shadow: 0 12px 28px rgba(0,0,0,.24);
     }
     .stake-selected { margin-top: .85rem !important; color: var(--muted) !important; font-size: .94rem; }
+    .total-players {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.4rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(214,168,75,.55);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(201,59,46,.24), rgba(214,168,75,.14), rgba(255,255,255,.035));
+    }
+    .total-players span { color: #f2cf83; font-weight: 900; }
+    .total-players small { display: block; margin-top: .15rem; color: var(--muted); font-weight: 700; }
+    .total-players strong { font-family: "Noto Serif SC", serif; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+    .mode-players { display: block; margin-top: .35rem; color: #f2cf83; font-weight: 900; }
     .mode-step { margin-top: 1.35rem; }
     .mode-list.is-locked { opacity: .48; }
     .mode-list.is-locked .mode-option { cursor: not-allowed; }
@@ -491,6 +506,10 @@
         <div class="kicker" data-i18n="kicker">四人麻将</div>
         <h1><span data-i18n="heroTitleA">选择你的</span><br><span class="red" data-i18n="heroTitleB">麻将。</span></h1>
         <p class="lead" id="modeLead">真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。</p>
+        <div class="total-players" aria-label="Total players">
+          <span><span data-i18n="totalPlayers">总玩家人数</span><small data-i18n="totalPlayersText">三种玩法与全部最低下注合计</small></span>
+          <strong id="totalPlayers">69</strong>
+        </div>
         <div class="stake-panel" id="stakePanel">
           <h2 class="step-label"><span>1</span><span data-i18n="stakeTitle">选择最低下注</span></h2>
           <p><strong data-i18n="depositRule">最低存款 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">存款余额就是玩家用于对局下注的余额。</span></p>
@@ -516,7 +535,7 @@
             <span>
               <span class="mode-name" data-mode-text="chinaName">中国麻将</span>
               <span class="mode-native" data-mode-text="chinaNative">四川血战到底</span>
-              <span class="mode-meta" data-mode-text="chinaMeta">108 张 · 定缺 · 三家胡</span>
+              <span class="mode-meta" data-mode-text="chinaMeta">108 张 · 定缺 · 三家胡</span><span class="mode-players" data-mode-players="china">23 位玩家</span>
             </span>
             <span class="mode-check" aria-hidden="true">✓</span>
           </a>
@@ -525,7 +544,7 @@
             <span>
               <span class="mode-name" data-mode-text="japanName">日本麻将</span>
               <span class="mode-native" data-mode-text="japanNative">立直麻将</span>
-              <span class="mode-meta" data-mode-text="japanMeta">136 张 · 立直 · 宝牌</span>
+              <span class="mode-meta" data-mode-text="japanMeta">136 张 · 立直 · 宝牌</span><span class="mode-players" data-mode-players="japan">23 位玩家</span>
             </span>
             <span class="mode-check" aria-hidden="true">✓</span>
           </a>
@@ -534,7 +553,7 @@
             <span>
               <span class="mode-name" data-mode-text="globalName">全球麻将</span>
               <span class="mode-native" data-mode-text="globalNative">国际竞赛规则</span>
-              <span class="mode-meta" data-mode-text="globalMeta">144 张 · 花牌 · 8 番起和</span>
+              <span class="mode-meta" data-mode-text="globalMeta">144 张 · 花牌 · 8 番起和</span><span class="mode-players" data-mode-players="global">23 位玩家</span>
             </span>
             <span class="mode-check" aria-hidden="true">✓</span>
           </a>
@@ -636,7 +655,7 @@
         skip: "跳到主要内容", brand: "胡了麻将", navRules: "玩法", navAgent: "存取款", navPrototype: "原型进度",
         kicker: "四人麻将", heroTitleA: "选择你的", heroTitleB: "麻将。",
         lead: "真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。",
-        ctaTable: "看看牌桌", ctaRules: "了解规则", statusStrong: "原型开发中。", statusText: "先选择最低下注，再选择中国、日本或全球麻将进入大厅。", stakeTitle: "选择最低下注", depositRule: "最低存款 100,000 AGC，无最高上限。", depositRuleText: "存款余额就是玩家用于对局下注的余额。", modeStepTitle: "选择玩法", chooseStakeFirst: "请先选择最低下注，再选择玩法。", selectedStake: "已选择最低下注", balanceLabel: "玩家存款余额", balanceHelp: "余额必须达到牌桌最低下注，才能入座。", balanceTooLow: "存款余额低于最低存款 100,000 AGC。", insufficientBalance: "余额不足，不能选择这个最低下注。",
+        ctaTable: "看看牌桌", ctaRules: "了解规则", statusStrong: "原型开发中。", statusText: "先选择最低下注，再选择中国、日本或全球麻将进入大厅。", stakeTitle: "选择最低下注", depositRule: "最低存款 100,000 AGC，无最高上限。", depositRuleText: "存款余额就是玩家用于对局下注的余额。", modeStepTitle: "选择玩法", chooseStakeFirst: "请先选择最低下注，再选择玩法。", selectedStake: "已选择最低下注", balanceLabel: "玩家存款余额", balanceHelp: "余额必须达到牌桌最低下注，才能入座。", balanceTooLow: "存款余额低于最低存款 100,000 AGC。", insufficientBalance: "余额不足，不能选择这个最低下注。", totalPlayers: "总玩家人数", totalPlayersText: "三种玩法与全部最低下注合计", players: "位玩家",
         strip1Title: "4 人", strip1Text: "四位真人玩家同桌", strip2Text: "万、条、筒三门牌", strip3Title: "三家胡", strip3Text: "第一位胡牌后牌局继续", strip4Text: "为不同玩家准备的牌桌",
         rulesTitle: "熟悉的四川打法", rulesLead: "不把麻将改成抽奖，也不把五张牌包装成麻将。这里保留定缺、碰杠和血战到底的核心节奏。",
         rule1Title: "先定缺", rule1Text: "开局选择一门不要的牌。胡牌前必须把这一门全部打掉。",
@@ -652,7 +671,7 @@
         skip: "Skip to main content", brand: "Hu Mahjong", navRules: "How to play", navAgent: "Deposit and withdraw", navPrototype: "Prototype",
         kicker: "Four-player Mahjong", heroTitleA: "Choose your", heroTitleB: "Mahjong.",
         lead: "Real four-player Mahjong with Ding Que, pung, kong, and hu. Three players can win the same hand. The table comes first.",
-        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "Choose a minimum bet first, then choose Chinese, Japanese, or global Mahjong to enter a lobby.", stakeTitle: "Choose your minimum bet", depositRule: "Minimum deposit 100,000 AGC, with no maximum.", depositRuleText: "The deposited balance is the balance players wager with.", modeStepTitle: "Choose a version", chooseStakeFirst: "Choose a minimum bet before choosing a version.", selectedStake: "Minimum bet selected", balanceLabel: "Player deposit balance", balanceHelp: "Your balance must cover the table minimum bet before you can sit.", balanceTooLow: "Deposit balance is below the 100,000 AGC minimum deposit.", insufficientBalance: "Insufficient balance for this minimum bet.",
+        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "Choose a minimum bet first, then choose Chinese, Japanese, or global Mahjong to enter a lobby.", stakeTitle: "Choose your minimum bet", depositRule: "Minimum deposit 100,000 AGC, with no maximum.", depositRuleText: "The deposited balance is the balance players wager with.", modeStepTitle: "Choose a version", chooseStakeFirst: "Choose a minimum bet before choosing a version.", selectedStake: "Minimum bet selected", balanceLabel: "Player deposit balance", balanceHelp: "Your balance must cover the table minimum bet before you can sit.", balanceTooLow: "Deposit balance is below the 100,000 AGC minimum deposit.", insufficientBalance: "Insufficient balance for this minimum bet.", totalPlayers: "Total players", totalPlayersText: "Across all three versions and every minimum bet", players: "players",
         strip1Title: "4 players", strip1Text: "Four real players at one table", strip2Text: "Characters, bamboo, and dots", strip3Title: "Three winners", strip3Text: "Play continues after the first hu", strip4Text: "A table for different players",
         rulesTitle: "The Sichuan game players know", rulesLead: "No lottery mechanics and no five-tile shortcut dressed as Mahjong. Ding Que, pung, kong, and Bloody Battle keep their real rhythm.",
         rule1Title: "Choose a missing suit", rule1Text: "Pick one suit to remove. Every tile from that suit must leave your hand before you can hu.",
@@ -668,7 +687,7 @@
         skip: "本文へ移動", brand: "胡了麻将", navRules: "遊び方", navAgent: "入出金", navPrototype: "試作状況",
         kicker: "四人麻雀", heroTitleA: "あなたの", heroTitleB: "麻雀を選ぶ。",
         lead: "本物の四人麻雀。定缺、ポン、カン、和了があり、一局で三人まで勝てます。まず卓をしっかり作ります。",
-        ctaTable: "卓を見る", ctaRules: "ルールを見る", statusStrong: "試作開発中。", statusText: "まず最低ベットを選び、次に中国、日本、世界麻雀から選んでロビーへ進みます。", stakeTitle: "最低ベットを選ぶ", depositRule: "最低入金額は100,000 AGC、上限はありません。", depositRuleText: "入金残高が対局で賭ける残高になります。", modeStepTitle: "ルールを選ぶ", chooseStakeFirst: "ルールを選ぶ前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", balanceLabel: "プレイヤーの入金残高", balanceHelp: "席に座るには、卓の最低ベット以上の残高が必要です。", balanceTooLow: "入金残高が最低入金額100,000 AGC未満です。", insufficientBalance: "この最低ベットには残高が不足しています。",
+        ctaTable: "卓を見る", ctaRules: "ルールを見る", statusStrong: "試作開発中。", statusText: "まず最低ベットを選び、次に中国、日本、世界麻雀から選んでロビーへ進みます。", stakeTitle: "最低ベットを選ぶ", depositRule: "最低入金額は100,000 AGC、上限はありません。", depositRuleText: "入金残高が対局で賭ける残高になります。", modeStepTitle: "ルールを選ぶ", chooseStakeFirst: "ルールを選ぶ前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", balanceLabel: "プレイヤーの入金残高", balanceHelp: "席に座るには、卓の最低ベット以上の残高が必要です。", balanceTooLow: "入金残高が最低入金額100,000 AGC未満です。", insufficientBalance: "この最低ベットには残高が不足しています。", totalPlayers: "総プレイヤー数", totalPlayersText: "3つのルールと全ての最低ベットの合計", players: "人",
         strip1Title: "4人", strip1Text: "本物のプレイヤー四人の卓", strip2Text: "萬子、索子、筒子", strip3Title: "三人和了", strip3Text: "一人目が和了しても対局は続く", strip4Text: "異なるプレイヤーのための卓",
         rulesTitle: "四川で親しまれた打ち方", rulesLead: "抽選のような仕組みや、五枚だけの簡略版を麻雀とは呼びません。定缺、ポン、カン、血戦到底の流れを保ちます。",
         rule1Title: "まず定缺", rule1Text: "不要な一色を選びます。和了する前に、その色をすべて切り終える必要があります。",
@@ -825,6 +844,27 @@
     let selectedStake = null;
     let playerBalance = 100000;
     const stakeTiers = [10000, 50000, 100000, 500000, 1000000, 5000000, 10000000];
+    const playerCounts = {
+      china: [6, 5, 4, 3, 2, 2, 1],
+      japan: [5, 5, 5, 3, 2, 2, 1],
+      global: [7, 4, 4, 3, 2, 2, 1]
+    };
+    function modePlayerTotal(mode) { return playerCounts[mode].reduce((sum, count) => sum + count, 0); }
+    function stakePlayerTotal(stake) {
+      const index = stakeTiers.indexOf(stake);
+      return Object.values(playerCounts).reduce((sum, counts) => sum + counts[index], 0);
+    }
+    function renderPlayerCounts() {
+      const total = Object.keys(playerCounts).reduce((sum, mode) => sum + modePlayerTotal(mode), 0);
+      document.getElementById("totalPlayers").textContent = total;
+      document.querySelectorAll("[data-mode-players]").forEach((node) => {
+        node.textContent = modePlayerTotal(node.dataset.modePlayers) + " " + copy[language].players;
+      });
+      document.querySelectorAll("[data-stake]").forEach((button) => {
+        const small = button.querySelector("small");
+        if (small) small.textContent = "AGC · " + stakePlayerTotal(Number(button.dataset.stake)) + " " + copy[language].players;
+      });
+    }
     function formatStake(value) {
       return new Intl.NumberFormat(language === "zh" ? "zh-CN" : language, { maximumFractionDigits: 0 }).format(value) + " AGC";
     }
@@ -845,6 +885,7 @@
       const cta = document.getElementById("modeCta");
       cta.setAttribute("aria-disabled", String(locked));
       cta.href = selectedMode + ".html" + (selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "");
+      renderPlayerCounts();
       document.getElementById("stakeSelected").textContent = playerBalance < 100000
         ? copy[language].balanceTooLow
         : selectedStake
