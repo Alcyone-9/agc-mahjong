@@ -166,12 +166,12 @@ function renderTableControls() {
   }
 }
 const prestigeByStake = {
-  10000: { level: "vip", zh: ["贵宾 VIP", "以贵宾礼遇迎接你入座，私人服务就在牌桌旁。"], en: ["VIP Guest", "You are welcomed with VIP courtesy and private table service."], ja: ["VIPゲスト", "VIPの礼遇でお迎えし、専属サービスが卓のそばで支えます。"] },
-  50000: { level: "vip", zh: ["黄金 VIP", "黄金贵宾礼遇，入座、余额与出入款都有专人照应。"], en: ["Gold VIP", "Gold VIP courtesy, with personal care for seating, balance, and cashier service."], ja: ["ゴールドVIP", "ゴールドVIPの礼遇で、着席、残高、入出金まで丁寧に支えます。"] },
+  10000: { level: "guest", zh: ["贵宾 VIP", "以贵宾礼遇迎接你入座，私人服务就在牌桌旁。"], en: ["VIP Guest", "You are welcomed with VIP courtesy and private table service."], ja: ["VIPゲスト", "VIPの礼遇でお迎えし、専属サービスが卓のそばで支えます。"] },
+  50000: { level: "gold", zh: ["黄金 VIP", "黄金贵宾礼遇，入座、余额与出入款都有专人照应。"], en: ["Gold VIP", "Gold VIP courtesy, with personal care for seating, balance, and cashier service."], ja: ["ゴールドVIP", "ゴールドVIPの礼遇で、着席、残高、入出金まで丁寧に支えます。"] },
   100000: { level: "royal", zh: ["皇家 VIP", "皇家礼遇牌桌。坐下之后，服务只围着玩家转。"], en: ["Royal VIP", "A royal table where the service revolves around the player."], ja: ["ロイヤルVIP", "王室のような礼遇の卓。サービスはプレイヤーを中心に回ります。"] },
-  500000: { level: "royal", zh: ["帝王 VIP", "帝王级牌桌礼遇，优先服务与专属管家随时待命。"], en: ["Imperial VIP", "Imperial table courtesy, priority service, and a personal concierge on standby."], ja: ["インペリアルVIP", "皇帝級の礼遇、優先サービス、専属コンシェルジュが待機します。"] },
-  1000000: { level: "imperial", zh: ["凤凰 VIP", "凤凰贵宾厅，只为有气场的真人玩家准备。"], en: ["Phoenix VIP", "The Phoenix VIP hall, prepared for players who arrive with presence."], ja: ["フェニックスVIP", "存在感のある真人プレイヤーのためのフェニックスVIPホールです。"] },
-  5000000: { level: "imperial", zh: ["神龙 VIP", "神龙贵宾厅，最高规格的牌桌服务与礼遇。"], en: ["Dragon VIP", "The Dragon VIP hall, with the highest standard of table service and courtesy."], ja: ["ドラゴンVIP", "最高水準のテーブルサービスと礼遇を備えたドラゴンVIPホールです。"] },
+  500000: { level: "imperial", zh: ["帝王 VIP", "帝王级牌桌礼遇，优先服务与专属管家随时待命。"], en: ["Imperial VIP", "Imperial table courtesy, priority service, and a personal concierge on standby."], ja: ["インペリアルVIP", "皇帝級の礼遇、優先サービス、専属コンシェルジュが待機します。"] },
+  1000000: { level: "phoenix", zh: ["凤凰 VIP", "凤凰贵宾厅，只为有气场的真人玩家准备。"], en: ["Phoenix VIP", "The Phoenix VIP hall, prepared for players who arrive with presence."], ja: ["フェニックスVIP", "存在感のある真人プレイヤーのためのフェニックスVIPホールです。"] },
+  5000000: { level: "dragon", zh: ["神龙 VIP", "神龙贵宾厅，最高规格的牌桌服务与礼遇。"], en: ["Dragon VIP", "The Dragon VIP hall, with the highest standard of table service and courtesy."], ja: ["ドラゴンVIP", "最高水準のテーブルサービスと礼遇を備えたドラゴンVIPホールです。"] },
   10000000: { level: "sultan", zh: ["苏丹 VIP · 至尊龙厅", "至尊龙厅。最高荣誉，最宠玩家的皇家服务。"], en: ["Sultan VIP · 至尊龙厅", "The supreme Dragon Hall. The highest honour and the most pampering royal service."], ja: ["スルタンVIP · 至尊龙厅", "至尊龙厅。最高の栄誉と、最も手厚いロイヤルサービスです。"] }
 };
 function renderPrestige() {
@@ -179,8 +179,7 @@ function renderPrestige() {
   const prestige = prestigeByStake[selectedStake] || prestigeByStake[100000];
   const copy = prestige[language] || prestige.zh;
   document.body.dataset.prestige = prestige.level;
-  text("prestigeTitle", copy[0]);
-  text("prestigeText", copy[1]);
+  document.body.dataset.prestigeTitle = copy[0];
 }
 function stakeQuery() {
   return selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "?balance=" + playerBalance;

@@ -28,7 +28,7 @@ Deposit and wagering rules:
 
 Table page options are Sit (Play), Stand, Balance, History, and Deposit / Withdraw.
 
-Every Mahjong table has VIP royal prestige service by minimum bet tier, up to Sultan VIP at 10,000,000 AGC.
+Every Mahjong table has a distinct table theme and background for each minimum bet prestige service by minimum bet tier, up to Sultan VIP at 10,000,000 AGC.
 
 Minimum players to start: 2 real players. One seated player waits for a second player.
 
