@@ -533,7 +533,7 @@
           <p><strong data-i18n="depositRule">最低存款 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">存款余额就是玩家用于对局下注的余额。</span></p>
           <div class="balance-row">
             <label for="playerBalance"><span data-i18n="balanceLabel">玩家存款余额</span><small data-i18n="balanceHelp">余额必须达到牌桌最低下注，才能入座。</small></label>
-            <div class="balance-input"><input id="playerBalance" type="number" min="100000" step="10000" value="100000" inputmode="numeric" aria-label="Player deposit balance"><span>AGC</span></div>
+            <div class="balance-input"><input id="playerBalance" type="number" min="100000" step="10000" value="100000" inputmode="numeric" aria-label="Player balance"><span>AGC</span></div>
           </div>
           <div class="stake-options" role="group" aria-label="Minimum bet">
             <button class="stake-option" type="button" data-stake="10000" aria-pressed="false">10K<small>AGC</small></button>
@@ -689,7 +689,7 @@
         skip: "Skip to main content", brand: "Hu Mahjong", navRules: "How to play", navAgent: "Deposit and withdraw", navPrototype: "Prototype",
         kicker: "Four-player Mahjong", heroTitleA: "Choose your ", heroTitleB: "Mahjong.",
         lead: "Real four-player Mahjong with Ding Que, pung, kong, and hu. Three players can win the same hand. The table comes first.",
-        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "Browse lobbies and tables freely first. Deposit and minimum bet are only needed when you sit.", stakeTitle: "Choose your minimum bet", depositRule: "Minimum deposit 100,000 AGC, with no maximum.", depositRuleText: "The deposited balance is the balance players wager with.", modeStepTitle: "Choose a version", chooseStakeFirst: "Browse freely first. Choose a minimum bet before sitting.", selectedStake: "Minimum bet selected", balanceLabel: "Player deposit balance", balanceHelp: "No deposit is needed to watch. Your balance must cover the minimum bet to sit.", balanceTooLow: "You can keep browsing. Sitting requires a deposit of at least 100,000 AGC.", insufficientBalance: "Insufficient balance to sit at this minimum bet, but you can watch first.", totalPlayers: "Total players", totalPlayersText: "Across all three versions and every minimum bet", players: "players",
+        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "Browse lobbies and tables freely first. Deposit and minimum bet are only needed when you sit.", stakeTitle: "Choose your minimum bet", depositRule: "Minimum balance 100,000 AGC, with no maximum.", depositRuleText: "Your wallet balance is the balance you wager with.", modeStepTitle: "Choose a version", chooseStakeFirst: "Browse freely first. Choose a minimum bet before sitting.", selectedStake: "Minimum bet selected", balanceLabel: "Player balance", balanceHelp: "Your balance must cover the minimum bet to sit.", balanceTooLow: "You can keep browsing. Sitting requires a deposit of at least 100,000 AGC.", insufficientBalance: "Insufficient balance to sit at this minimum bet, but you can watch first.", totalPlayers: "Total players", totalPlayersText: "Across all three versions and every minimum bet", players: "players",
         strip1Title: "4 players", strip1Text: "Four real players at one table", strip2Text: "Characters, bamboo, and dots", strip3Title: "Three winners", strip3Text: "Play continues after the first hu", strip4Text: "A table for different players",
         rulesTitle: "The Sichuan game players know", rulesLead: "No lottery mechanics and no five-tile shortcut dressed as Mahjong. Ding Que, pung, kong, and Bloody Battle keep their real rhythm.",
         rule1Title: "Choose a missing suit", rule1Text: "Pick one suit to remove. Every tile from that suit must leave your hand before you can hu.",
@@ -991,7 +991,7 @@
       document.getElementById("stakePanel").hidden = !loggedIn;
       document.getElementById("loggedAgent").textContent = loggedIn ? agentId : "";
       document.getElementById("authNote").textContent = loggedIn
-        ? "Logged in as " + agentId + ". Your agentic wallet AGC balance is used directly. No deposit needed."
+        ? "Logged in as " + agentId + "."
         : "Guests can browse freely. Login signs the contract with your Agent ID and reads the AGC balance from your agentic wallet.";
     }
     document.getElementById("agentIdInput").addEventListener("input", (event) => {
