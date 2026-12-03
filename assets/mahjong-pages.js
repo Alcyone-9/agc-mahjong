@@ -517,7 +517,7 @@ if (pageType === "table") {
     button.addEventListener("click", () => { if(!serverGame){showStatus(modes[pageMode][language].actionStatus[index]);return;} const acts=pageMode==="china"?["pung","claimKong","hu"]:["pung","claimKong","hu"]; roomRequest(serverGame.phase==="discard"&&index===1?"kong":acts[index]); });
   });
   const claimControls=document.createElement("div");claimControls.className="claim-controls";claimControls.hidden=true;
-  [["chow","Chow"],["riichi","Riichi"],["pass","Pass"]].forEach(([act,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>roomRequest(act));claimControls.appendChild(b);});
+  (pageMode==="china"?[["pass","Pass"]]:pageMode==="japan"?[["riichi","Riichi"],["pass","Pass"]]:[["chow","Chow"],["pass","Pass"]]).forEach(([act,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>roomRequest(act));claimControls.appendChild(b);});
   const stageEl=document.querySelector(".table-stage");if(stageEl)stageEl.appendChild(claimControls);
   function applyGuest() { if (!guestName) guestName = "Guest"; return true; }
   const sitButton = document.getElementById("sitButton");
@@ -572,7 +572,7 @@ if (pageType === "table") {
       if(serverGame.phase==="finished"&&serverGame.results){winnerPopup.innerHTML="<strong>Result</strong>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}
       renderHand();
     } else { gameStarted=false; claimControls.hidden=true; if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
-    renderStake();
+    renderStake(); if(serverGame&&serverGame.phase!=="finished"){text("infoStatus","Playing");text("panelSeatStatus","Playing");}
   }
   async function roomRequest(action,extra={}){
     try{
