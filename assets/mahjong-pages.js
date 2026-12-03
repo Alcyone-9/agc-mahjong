@@ -258,7 +258,7 @@ function updateUrl() {
   window.history.replaceState({}, "", url);
 }
 function renderStake() {
-  const tableGrid = document.getElementById("tableGrid"); if (tableGrid) tableGrid.style.display = selectedStake ? "" : "none";
+  const tableGrid = document.getElementById("tableGrid"); if (tableGrid) tableGrid.style.display = selectedStake ? "" : "none"; const lobbySummary = document.querySelector(".lobby-summary"); if (lobbySummary) lobbySummary.style.display = selectedStake ? "" : "none";
   const copy = labels[language];
   const eligible = isEligible();
   const balanceInput = document.getElementById("playerBalance");
