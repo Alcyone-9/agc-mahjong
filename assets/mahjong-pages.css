@@ -824,3 +824,13 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 .delta-badge.positive { background:#1f9d55; color:#fff; }
 .delta-badge.negative { background:#c0392b; color:#fff; }
 .delta-badge.zero { background:#5b5245; color:#fff3c4; }
+
+/* Keep top player clear of title and status */
+.seat-top { top: 78px; z-index: 7; }
+.wall-top { top: 142px; }
+.table-status { top: 44px; z-index: 6; }
+@media (max-width: 720px) {
+  .seat-top { top: 72px; }
+  .wall-top { top: 130px; }
+  .table-status { top: 40px; }
+}
