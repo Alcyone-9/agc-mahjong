@@ -530,7 +530,7 @@
             <strong id="loggedAgent"></strong>
             <button class="btn btn-ghost" type="button" id="logoutButton">Logout</button>
           </div>
-          <p class="auth-note" id="authNote">Login signs the contract with your Agent ID</p>
+          <p class="auth-note" id="authNote">Login with your Agent ID</p>
         </div></div>
     <div class="wrap hero" id="top">
       <div>
@@ -950,7 +950,7 @@
       document.getElementById("loggedAgent").textContent = loggedIn ? agentId : "";
       document.getElementById("authNote").textContent = loggedIn
         ? "Logged in as " + agentId + "."
-        : "Login signs the contract with your Agent ID";
+        : "Login with your Agent ID";
     }
     document.getElementById("agentIdInput").addEventListener("input", (event) => {
       const name = event.target.value.trim();
