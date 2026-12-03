@@ -858,9 +858,7 @@
         link.setAttribute("aria-disabled", "false");
         link.href = link.dataset.mode + ".html" + query;
       });
-      const cta = document.getElementById("modeCta");
-      cta.setAttribute("aria-disabled", "false");
-      cta.href = selectedMode + ".html" + query;
+      const cta = document.getElementById("modeCta"); if (cta) { cta.setAttribute("aria-disabled", "false"); cta.href = selectedMode + ".html" + query; }
       renderPlayerCounts();
       const stakeSelectedEl = document.getElementById("stakeSelected"); if (stakeSelectedEl) stakeSelectedEl.textContent = !selectedStake
         ? copy[language].chooseStakeFirst
@@ -881,7 +879,7 @@
         button.setAttribute("aria-pressed", String(button.dataset.mode === selectedMode));
       });
       document.getElementById("modeLead").textContent = local.lead;
-      document.getElementById("modeCta").textContent = local.cta;
+      const modeCtaEl = document.getElementById("modeCta"); if (modeCtaEl) modeCtaEl.textContent = local.cta;
       document.getElementById("tileCount").textContent = mode.tileCount;
       document.getElementById("tileText").textContent = local.tileText;
       document.getElementById("featureTitle").textContent = local.featureTitle;
