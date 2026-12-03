@@ -524,10 +524,9 @@
           </div>
           <div class="auth-row" id="memberAuth" hidden>
             <strong id="loggedAgent"></strong>
-            <button class="btn btn-primary" type="button" id="depositButton">Deposit (via agent)</button>
             <button class="btn btn-ghost" type="button" id="logoutButton">Logout</button>
           </div>
-          <p class="auth-note" id="authNote">Guests can browse freely. Login signs the contract with your Agent ID. Deposit is optional after login.</p>
+          <p class="auth-note" id="authNote">Guests can browse freely. Login signs the contract with your Agent ID and reads the AGC balance from your agentic wallet.</p>
         </div>
         <div class="stake-panel" id="stakePanel" hidden>
           <h2 class="step-label"><span>1</span><span data-i18n="stakeTitle">选择最低下注</span></h2>
@@ -992,8 +991,8 @@
       document.getElementById("stakePanel").hidden = !loggedIn;
       document.getElementById("loggedAgent").textContent = loggedIn ? agentId : "";
       document.getElementById("authNote").textContent = loggedIn
-        ? "Logged in as " + agentId + ". Deposit is optional. You can browse without depositing."
-        : "Guests can browse freely. Login signs the contract with your Agent ID. Deposit is optional after login.";
+        ? "Logged in as " + agentId + ". Your agentic wallet AGC balance is used directly. No deposit needed."
+        : "Guests can browse freely. Login signs the contract with your Agent ID and reads the AGC balance from your agentic wallet.";
     }
     document.getElementById("agentIdInput").addEventListener("input", (event) => {
       const name = event.target.value.trim();
@@ -1008,9 +1007,6 @@
     document.getElementById("logoutButton").addEventListener("click", () => {
       try { localStorage.removeItem("mahjongAgentId"); } catch (error) {}
       renderAuth();
-    });
-    document.getElementById("depositButton").addEventListener("click", () => {
-      document.getElementById("stakePanel").scrollIntoView({ behavior: "smooth", block: "center" });
     });
     renderAuth();
     const initialLanguage = new URLSearchParams(window.location.search).get("lang") || (() => {
