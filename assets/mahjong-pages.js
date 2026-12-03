@@ -4,12 +4,18 @@ const labels = {
     china: "中国麻将", japan: "日本麻将", global: "全球麻将",
     tables: "张牌桌", players: "位玩家", waiting: "等待玩家", playing: "对局中", full: "已满座",
     points: "积分", fast: "快速桌", normal: "普通桌", relaxed: "休闲桌",
+    stakeTitle: "选择最低下注", depositRule: "最低存款 100,000 AGC，无最高上限。", depositRuleText: "存款余额就是玩家用于对局下注的余额。",
+    balanceLabel: "玩家存款余额", balanceHelp: "余额必须达到牌桌最低下注，才能入座。", modeStepTitle: "选择玩法",
+    chooseStakeFirst: "请先选择最低下注，再选择玩法和牌桌。", selectedStake: "已选择最低下注", minimumBet: "最低下注",
+    balanceTooLow: "存款余额低于最低存款 100,000 AGC。", insufficientBalance: "余额不足，不能入座这个最低下注的牌桌。",
+    eligibleToSit: "余额足够，可以入座。", cannotSit: "余额不足，不能入座。请返回大厅选择更低的最低下注，或先增加存款。",
+    chooseStakeToSit: "请先在大厅选择最低下注。", infoStake: "最低下注", infoBalance: "存款余额",
     enterTable: "进入牌桌", watchTable: "观看牌桌",
     lobbyTables: "开放牌桌", lobbyTablesText: "选择一张桌子进入独立页面",
     lobbyPlayers: "大厅玩家", lobbyPlayersText: "原型示例人数",
     tableLead: "这张牌桌拥有自己的完整页面。座位、手牌、弃牌和操作都在同一屏内。",
     infoMode: "玩法", infoTable: "牌桌", infoPlayers: "玩家", infoPoints: "积分", infoPace: "节奏", infoStatus: "状态",
-    changeMode: "更换玩法", agentNote: "Agent 只管理玩家的存款和取款，不占座位，也不能看牌或出牌。", prototypeNote: "原型页面只展示牌桌方向，不开放真钱对局，也没有承诺收益。",
+    changeMode: "更换玩法", agentNote: "Agent 只管理玩家的存款和取款。最低存款 100,000 AGC，无最高上限。Agent 不占座位，也不能看牌或出牌。", prototypeNote: "存款与下注规则已经确定。正式存款接口尚未开放，也没有承诺收益。",
     seatNorth: "北方玩家", seatWest: "西方玩家", seatEast: "东方玩家", seatSouth: "你",
     thinking: "思考中", yourTurn: "轮到你出牌", handLabel: "你的手牌",
     discard: "已打出", draw: "摸到新牌"
@@ -19,12 +25,18 @@ const labels = {
     china: "Chinese Mahjong", japan: "Japanese Mahjong", global: "Global Mahjong",
     tables: "tables", players: "players", waiting: "Waiting", playing: "Playing", full: "Full",
     points: "points", fast: "Fast table", normal: "Normal table", relaxed: "Relaxed table",
+    stakeTitle: "Choose your minimum bet", depositRule: "Minimum deposit 100,000 AGC, with no maximum.", depositRuleText: "The deposited balance is the balance players wager with.",
+    balanceLabel: "Player deposit balance", balanceHelp: "Your balance must cover the table minimum bet before you can sit.", modeStepTitle: "Choose a version",
+    chooseStakeFirst: "Choose a minimum bet before choosing a version and table.", selectedStake: "Minimum bet selected", minimumBet: "Minimum bet",
+    balanceTooLow: "Deposit balance is below the 100,000 AGC minimum deposit.", insufficientBalance: "Insufficient balance to sit at this minimum bet.",
+    eligibleToSit: "Your balance covers this table. You can sit.", cannotSit: "Insufficient balance. You cannot sit. Return to the lobby for a lower minimum bet or deposit more first.",
+    chooseStakeToSit: "Choose a minimum bet in the lobby first.", infoStake: "Minimum bet", infoBalance: "Deposit balance",
     enterTable: "Enter table", watchTable: "Watch table",
     lobbyTables: "Open tables", lobbyTablesText: "Choose a table to open its own page",
     lobbyPlayers: "Lobby players", lobbyPlayersText: "Prototype sample count",
     tableLead: "This table has its own full page. Seats, hand, discards, and actions stay on one screen.",
     infoMode: "Mode", infoTable: "Table", infoPlayers: "Players", infoPoints: "Points", infoPace: "Pace", infoStatus: "Status",
-    changeMode: "Change mode", agentNote: "The agent only manages player deposits and withdrawals. It takes no seat and cannot see tiles or make moves.", prototypeNote: "This prototype page shows the table direction. Real-money play is not open and no return is promised.",
+    changeMode: "Change mode", agentNote: "The agent only manages player deposits and withdrawals. Minimum deposit 100,000 AGC, with no maximum. It takes no seat and cannot see tiles or make moves.", prototypeNote: "Deposit and wagering rules are set. The live deposit interface is not open yet and no return is promised.",
     seatNorth: "North player", seatWest: "West player", seatEast: "East player", seatSouth: "You",
     thinking: "Thinking", yourTurn: "Your discard", handLabel: "Your hand",
     discard: "Discarded", draw: "Drew a new tile"
@@ -34,12 +46,18 @@ const labels = {
     china: "中国麻雀", japan: "日本麻雀", global: "世界麻雀",
     tables: "卓", players: "人", waiting: "対局待ち", playing: "対局中", full: "満席",
     points: "点", fast: "早卓", normal: "通常卓", relaxed: "ゆったり卓",
+    stakeTitle: "最低ベットを選ぶ", depositRule: "最低入金額は100,000 AGC、上限はありません。", depositRuleText: "入金残高が対局で賭ける残高になります。",
+    balanceLabel: "プレイヤーの入金残高", balanceHelp: "席に座るには、卓の最低ベット以上の残高が必要です。", modeStepTitle: "ルールを選ぶ",
+    chooseStakeFirst: "ルールと卓を選ぶ前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", minimumBet: "最低ベット",
+    balanceTooLow: "入金残高が最低入金額100,000 AGC未満です。", insufficientBalance: "この最低ベットの卓には残高不足で座れません。",
+    eligibleToSit: "残高は十分です。席に座れます。", cannotSit: "残高不足のため座れません。ロビーでより低い最低ベットを選ぶか、先に入金してください。",
+    chooseStakeToSit: "まずロビーで最低ベットを選んでください。", infoStake: "最低ベット", infoBalance: "入金残高",
     enterTable: "卓へ入る", watchTable: "卓を見る",
     lobbyTables: "開放中の卓", lobbyTablesText: "卓を選ぶと専用ページが開きます",
     lobbyPlayers: "ロビーの人数", lobbyPlayersText: "試作の表示人数",
     tableLead: "この卓には専用の全画面ページがあります。座席、手牌、捨て牌、操作を一画面で確認できます。",
     infoMode: "ルール", infoTable: "卓", infoPlayers: "人数", infoPoints: "点数", infoPace: "速度", infoStatus: "状態",
-    changeMode: "ルールを変更", agentNote: "Agentはプレイヤーの入金と出金を管理するだけです。席には座らず、牌を見たり打ったりできません。", prototypeNote: "この試作ページは卓の方向性を示すもので、金銭を賭ける対局は開いていません。",
+    changeMode: "ルールを変更", agentNote: "Agentはプレイヤーの入金と出金を管理するだけです。最低入金額は100,000 AGCで上限はありません。席には座らず、牌を見たり打ったりできません。", prototypeNote: "入出金とベットのルールは決まっています。正式な入金インターフェースはまだ開いておらず、収益の約束もありません。",
     seatNorth: "北のプレイヤー", seatWest: "西のプレイヤー", seatEast: "東のプレイヤー", seatSouth: "あなた",
     thinking: "考え中", yourTurn: "あなたの打牌", handLabel: "あなたの手牌",
     discard: "打牌しました", draw: "新しい牌をツモりました"
@@ -49,27 +67,103 @@ const labels = {
 const modes = {
   china: {
     tileCount: "108", center: "胡", actions: ["碰", "杠", "胡"],
-    zh: { name: "中国麻将", native: "四川血战到底", lead: "选择一张四川血战到底牌桌。每张桌子都有自己的完整页面。", tileText: "万、条、筒三门牌", feature: "三家胡", featureText: "第一位胡牌后牌局继续", handDetail: "定缺：筒", rule: "定缺后才能胡牌。没有吃牌，碰和杠决定节奏。", actionStatus: ["碰牌演示", "杠牌演示", "胡牌演示"] },
-    en: { name: "Chinese Mahjong", native: "Sichuan Bloody Battle", lead: "Choose a Sichuan Bloody Battle table. Every table opens on its own full page.", tileText: "Characters, bamboo, and dots", feature: "Three winners", featureText: "Play continues after the first hu", handDetail: "Missing suit: dots", rule: "Clear your missing suit before hu. There is no chow, so pung and kong set the pace.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
-    ja: { name: "中国麻雀", native: "四川血戦到底", lead: "四川血戦到底の卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "萬子、索子、筒子", feature: "三人和了", featureText: "一人目が和了しても対局は続く", handDetail: "定缺：筒子", rule: "定缺の色を切り終えてから和了できます。チーはなく、ポンとカンが流れを決めます。", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"] }
+    zh: { name: "中国麻将", native: "四川血战到底", lead: "先选择最低下注，再选择四川血战到底牌桌。每张桌子都有自己的完整页面。", tileText: "万、条、筒三门牌", feature: "三家胡", featureText: "第一位胡牌后牌局继续", handDetail: "定缺：筒", rule: "定缺后才能胡牌。没有吃牌，碰和杠决定节奏。", actionStatus: ["碰牌演示", "杠牌演示", "胡牌演示"] },
+    en: { name: "Chinese Mahjong", native: "Sichuan Bloody Battle", lead: "Choose a minimum bet first, then a Sichuan Bloody Battle table. Every table opens on its own full page.", tileText: "Characters, bamboo, and dots", feature: "Three winners", featureText: "Play continues after the first hu", handDetail: "Missing suit: dots", rule: "Clear your missing suit before hu. There is no chow, so pung and kong set the pace.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
+    ja: { name: "中国麻雀", native: "四川血戦到底", lead: "まず最低ベットを選び、次に四川血戦到底の卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "萬子、索子、筒子", feature: "三人和了", featureText: "一人目が和了しても対局は続く", handDetail: "定缺：筒子", rule: "定缺の色を切り終えてから和了できます。チーはなく、ポンとカンが流れを決めます。", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"] }
   },
   japan: {
     tileCount: "136", center: "和", actions: ["ポン", "カン", "ロン"],
-    zh: { name: "日本麻将", native: "立直麻将", lead: "选择一张立直麻将牌桌。每张桌子都有自己的完整页面。", tileText: "数牌、风牌与三元牌", feature: "立直", featureText: "听牌后宣言，换取更高收益与风险", handDetail: "立直：未宣言", rule: "和牌必须有役。宝牌只加番，振听时不能荣和。", actionStatus: ["碰牌演示", "杠牌演示", "荣和演示"] },
-    en: { name: "Japanese Mahjong", native: "Riichi Mahjong", lead: "Choose a Riichi Mahjong table. Every table opens on its own full page.", tileText: "Suits, winds, and dragons", feature: "Riichi", featureText: "Declare tenpai for more value and more risk", handDetail: "Riichi: not declared", rule: "A winning hand needs a yaku. Dora add value, and furiten prevents ron.", actionStatus: ["Pon preview", "Kan preview", "Ron preview"] },
-    ja: { name: "日本麻雀", native: "リーチ麻雀", lead: "リーチ麻雀の卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "数牌、風牌、三元牌", feature: "リーチ", featureText: "聴牌を宣言し、打点と危険を引き受ける", handDetail: "リーチ：未宣言", rule: "和了には役が必要です。ドラは打点を上げ、フリテンではロンできません。", actionStatus: ["ポンの表示", "カンの表示", "ロンの表示"] }
+    zh: { name: "日本麻将", native: "立直麻将", lead: "先选择最低下注，再选择立直麻将牌桌。每张桌子都有自己的完整页面。", tileText: "数牌、风牌与三元牌", feature: "立直", featureText: "听牌后宣言，换取更高收益与风险", handDetail: "立直：未宣言", rule: "和牌必须有役。宝牌只加番，振听时不能荣和。", actionStatus: ["碰牌演示", "杠牌演示", "荣和演示"] },
+    en: { name: "Japanese Mahjong", native: "Riichi Mahjong", lead: "Choose a minimum bet first, then a Riichi Mahjong table. Every table opens on its own full page.", tileText: "Suits, winds, and dragons", feature: "Riichi", featureText: "Declare tenpai for more value and more risk", handDetail: "Riichi: not declared", rule: "A winning hand needs a yaku. Dora add value, and furiten prevents ron.", actionStatus: ["Pon preview", "Kan preview", "Ron preview"] },
+    ja: { name: "日本麻雀", native: "リーチ麻雀", lead: "まず最低ベットを選び、次にリーチ麻雀の卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "数牌、風牌、三元牌", feature: "リーチ", featureText: "聴牌を宣言し、打点と危険を引き受ける", handDetail: "リーチ：未宣言", rule: "和了には役が必要です。ドラは打点を上げ、フリテンではロンできません。", actionStatus: ["ポンの表示", "カンの表示", "ロンの表示"] }
   },
   global: {
     tileCount: "144", center: "和", actions: ["碰", "杠", "和"],
-    zh: { name: "全球麻将", native: "国际竞赛规则", lead: "选择一张国际竞赛规则牌桌。每张桌子都有自己的完整页面。", tileText: "数牌、字牌与花牌", feature: "8 番起和", featureText: "先凑够番数，再完成和牌", handDetail: "起和：8 番", rule: "144 张牌包含花牌。和牌至少需要 8 番，花牌番不计入起和番数。", actionStatus: ["碰牌演示", "杠牌演示", "和牌演示"] },
-    en: { name: "Global Mahjong", native: "Mahjong Competition Rules", lead: "Choose a Mahjong Competition Rules table. Every table opens on its own full page.", tileText: "Suits, honours, and flowers", feature: "8 fan minimum", featureText: "Build enough fan before winning", handDetail: "Minimum: 8 fan", rule: "All 144 tiles are in play. A win needs at least 8 fan, and flower fan does not count toward the minimum.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
-    ja: { name: "世界麻雀", native: "国際競技ルール", lead: "国際競技ルールの卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "数牌、字牌、花牌", feature: "8翻から和了", featureText: "翻数を満たしてから和了する", handDetail: "和了条件：8翻", rule: "花牌を含む144枚を使います。和了には最低8翻が必要で、花牌の翻は条件に数えません。", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"] }
+    zh: { name: "全球麻将", native: "国际竞赛规则", lead: "先选择最低下注，再选择国际竞赛规则牌桌。每张桌子都有自己的完整页面。", tileText: "数牌、字牌与花牌", feature: "8 番起和", featureText: "先凑够番数，再完成和牌", handDetail: "起和：8 番", rule: "144 张牌包含花牌。和牌至少需要 8 番，花牌番不计入起和番数。", actionStatus: ["碰牌演示", "杠牌演示", "和牌演示"] },
+    en: { name: "Global Mahjong", native: "Mahjong Competition Rules", lead: "Choose a minimum bet first, then a Mahjong Competition Rules table. Every table opens on its own full page.", tileText: "Suits, honours, and flowers", feature: "8 fan minimum", featureText: "Build enough fan before winning", handDetail: "Minimum: 8 fan", rule: "All 144 tiles are in play. A win needs at least 8 fan, and flower fan does not count toward the minimum.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
+    ja: { name: "世界麻雀", native: "国際競技ルール", lead: "まず最低ベットを選び、次に国際競技ルールの卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "数牌、字牌、花牌", feature: "8翻から和了", featureText: "翻数を満たしてから和了する", handDetail: "和了条件：8翻", rule: "花牌を含む144枚を使います。和了には最低8翻が必要で、花牌の翻は条件に数えません。", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"] }
   }
 };
 
 let language = "zh";
 const pageMode = document.body.dataset.mode || "china";
 const pageType = document.body.dataset.page || "lobby";
+const stakeTiers = [10000, 50000, 100000, 500000, 1000000, 5000000, 10000000];
+const initialParams = new URLSearchParams(window.location.search);
+let selectedStake = stakeTiers.includes(Number(initialParams.get("stake"))) ? Number(initialParams.get("stake")) : null;
+let playerBalance = Number(initialParams.get("balance")) || (() => {
+  try { return Number(localStorage.getItem("mahjongPlayerBalance")) || 100000; } catch (error) { return 100000; }
+})();
+playerBalance = Math.max(0, Math.floor(playerBalance));
+
+function formatAgc(value) {
+  return new Intl.NumberFormat(language === "zh" ? "zh-CN" : language, { maximumFractionDigits: 0 }).format(value) + " AGC";
+}
+function isEligible() {
+  return playerBalance >= 100000 && selectedStake && selectedStake <= playerBalance;
+}
+function stakeQuery() {
+  return selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "?balance=" + playerBalance;
+}
+function updateUrl() {
+  const url = new URL(window.location.href);
+  if (selectedStake) url.searchParams.set("stake", String(selectedStake));
+  else url.searchParams.delete("stake");
+  url.searchParams.set("balance", String(playerBalance));
+  window.history.replaceState({}, "", url);
+}
+function renderStake() {
+  const copy = labels[language];
+  const eligible = isEligible();
+  const balanceInput = document.getElementById("playerBalance");
+  if (balanceInput && Number(balanceInput.value) !== playerBalance) balanceInput.value = String(playerBalance);
+  document.querySelectorAll("[data-stake]").forEach((button) => {
+    const value = Number(button.dataset.stake);
+    button.disabled = playerBalance < 100000 || value > playerBalance;
+    button.title = button.disabled ? copy.insufficientBalance : "";
+    button.setAttribute("aria-pressed", String(value === selectedStake));
+  });
+  const selected = document.getElementById("stakeSelected");
+  if (selected) {
+    selected.textContent = playerBalance < 100000
+      ? copy.balanceTooLow
+      : selectedStake && selectedStake > playerBalance
+        ? copy.insufficientBalance
+        : selectedStake
+          ? copy.selectedStake + ": " + formatAgc(selectedStake)
+          : copy.chooseStakeFirst;
+  }
+  document.querySelectorAll("[data-mode-link]").forEach((link) => {
+    link.href = link.dataset.modeLink + ".html" + stakeQuery();
+    link.setAttribute("aria-disabled", String(!eligible));
+  });
+  const grid = document.getElementById("tableGrid");
+  if (grid) grid.classList.toggle("is-locked", !eligible);
+  document.querySelectorAll(".table-card").forEach((card) => {
+    const stake = card.querySelector(".stake-text");
+    const enter = card.querySelector(".enter-table");
+    if (stake) stake.textContent = copy.minimumBet + " " + (selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
+    if (enter) {
+      const base = enter.getAttribute("href").split("?")[0];
+      enter.href = base + stakeQuery();
+      enter.setAttribute("aria-disabled", String(!eligible));
+    }
+  });
+  document.querySelectorAll("[data-preserve-stake]").forEach((link) => {
+    const base = link.getAttribute("href").split("?")[0];
+    link.href = base + stakeQuery();
+  });
+  if (pageType === "table") {
+    text("infoStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
+    text("infoBalance", formatAgc(playerBalance));
+    const note = document.getElementById("eligibilityNote");
+    if (note) {
+      note.className = "eligibility-note " + (eligible ? "eligible" : "blocked");
+      note.textContent = eligible ? copy.eligibleToSit : selectedStake ? copy.cannotSit : copy.chooseStakeToSit;
+    }
+    document.body.classList.toggle("cannot-sit", !eligible);
+  }
+}
 
 function text(id, value) {
   const node = document.getElementById(id);
@@ -119,12 +213,10 @@ function applyLanguage(next) {
       if (title) title.textContent = tableName(card);
       const players = card.querySelector(".players-text");
       const status = card.querySelector(".status-text");
-      const points = card.querySelector(".points-text");
       const pace = card.querySelector(".pace-text");
       const enter = card.querySelector(".enter-table");
       if (players) players.textContent = card.dataset.players + "/4 " + copy.players;
       if (status) status.textContent = copy[card.dataset.status];
-      if (points) points.textContent = card.dataset.points + " " + copy.points;
       if (pace) pace.textContent = copy[card.dataset.pace];
       if (enter) enter.textContent = card.dataset.status === "waiting" ? copy.enterTable : copy.watchTable;
     });
@@ -141,7 +233,6 @@ function applyLanguage(next) {
     text("infoTable", name);
     if (info) {
       text("infoPlayers", info.dataset.players + "/4 " + copy.players);
-      text("infoPoints", info.dataset.points + " " + copy.points);
       text("infoPace", copy[info.dataset.pace]);
       text("infoStatus", copy[info.dataset.status]);
     }
@@ -157,10 +248,43 @@ function applyLanguage(next) {
     });
     document.title = name + " · " + local.native;
   }
+  renderStake();
 }
 
 document.querySelectorAll("[data-lang]").forEach((button) => {
   button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+});
+
+const balanceInput = document.getElementById("playerBalance");
+if (balanceInput) {
+  balanceInput.addEventListener("input", (event) => {
+    playerBalance = Math.max(0, Math.floor(Number(event.target.value) || 0));
+    try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); } catch (error) {}
+    updateUrl();
+    renderStake();
+  });
+}
+document.querySelectorAll("[data-stake]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const value = Number(button.dataset.stake);
+    if (!stakeTiers.includes(value) || value > playerBalance || playerBalance < 100000) return;
+    selectedStake = value;
+    try {
+      localStorage.setItem("mahjongMinimumBet", String(value));
+      localStorage.setItem("mahjongPlayerBalance", String(playerBalance));
+    } catch (error) {}
+    updateUrl();
+    renderStake();
+  });
+});
+document.querySelectorAll("[data-mode-link], .enter-table").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!isEligible()) {
+      event.preventDefault();
+      const panel = document.getElementById("stakePanel");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
 });
 
 const initialLanguage = new URLSearchParams(window.location.search).get("lang") || (() => {

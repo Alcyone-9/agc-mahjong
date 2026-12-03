@@ -361,3 +361,121 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-10px); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Deposit balance and minimum bet */
+.stake-panel {
+  margin-top: 2rem;
+  padding: 1.1rem;
+  border: 1px solid rgba(214,168,75,.38);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(214,168,75,.12), rgba(255,255,255,.035));
+}
+.step-label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .55rem;
+  font-size: 1.25rem;
+}
+.step-label > span:first-child {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  color: white;
+  font-size: .95rem;
+}
+.mode-step { margin-top: 1.6rem; }
+.stake-panel p { margin: 0; color: #d7e2da; }
+.stake-panel p strong { color: #f2cf83; }
+.balance-row {
+  display: grid;
+  grid-template-columns: 1fr minmax(180px, .55fr);
+  align-items: center;
+  gap: .8rem;
+  margin-top: 1rem;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(4,25,19,.48);
+}
+.balance-row label { font-weight: 900; }
+.balance-row small { display: block; margin-top: .15rem; color: var(--muted); font-weight: 700; }
+.balance-input {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .7rem;
+  border: 1px solid rgba(214,168,75,.45);
+  border-radius: 13px;
+  background: rgba(255,248,232,.08);
+}
+.balance-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-weight: 900;
+  text-align: right;
+}
+.balance-input span { color: #f2cf83; font-weight: 900; }
+.stake-options {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: 1rem;
+}
+.stake-option {
+  min-height: 52px;
+  padding: .55rem .35rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(4,25,19,.52);
+  color: var(--ivory);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.stake-option small { display: block; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
+.stake-option:hover { transform: translateY(-2px); border-color: rgba(214,168,75,.65); }
+.stake-option[aria-pressed="true"] {
+  border-color: var(--brass);
+  background: linear-gradient(145deg, rgba(201,59,46,.34), rgba(214,168,75,.24));
+  box-shadow: 0 12px 28px rgba(0,0,0,.24);
+}
+.stake-option:disabled { opacity: .34; cursor: not-allowed; transform: none; }
+.stake-selected { margin-top: .85rem !important; color: var(--muted) !important; font-size: .94rem; }
+.mode-tabs a[aria-disabled="true"] { opacity: .48; cursor: not-allowed; }
+.table-grid.is-locked { opacity: .46; }
+.table-grid.is-locked .enter-table { pointer-events: none; filter: grayscale(.35); }
+.pill.stake-text { color: #f2cf83; border-color: rgba(214,168,75,.55); }
+.eligibility-note {
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border-radius: 18px;
+  font-weight: 900;
+}
+.eligibility-note.eligible {
+  border: 1px solid rgba(88,176,140,.55);
+  background: rgba(17,97,73,.28);
+  color: #b9f0d0;
+}
+.eligibility-note.blocked {
+  border: 1px solid rgba(201,59,46,.65);
+  background: rgba(201,59,46,.18);
+  color: #ffc4ba;
+}
+body.cannot-sit .big-table { filter: saturate(.55) brightness(.72); }
+body.cannot-sit .actions,
+body.cannot-sit .hand { pointer-events: none; opacity: .45; }
+@media (max-width: 900px) {
+  .stake-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .balance-row { grid-template-columns: 1fr; }
+  .stake-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

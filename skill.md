@@ -22,3 +22,12 @@ Real humans play Mahjong. The agent must not:
 ## Safety
 
 Before any deposit or withdrawal, confirm the player, amount, asset, and destination. Preview the transaction when the wallet supports preview. Do not move funds without the player's explicit confirmation.
+
+## Deposit and table eligibility
+
+- Minimum deposit is 100,000 AGC.
+- There is no maximum deposit.
+- The deposited balance is the player's wagering balance.
+- Minimum bet choices run from 10,000 to 10,000,000 AGC.
+- Before a player sits, verify that the deposit balance is at least the table minimum bet.
+- A player with 100,000 AGC must not be seated at a table whose minimum bet is above 100,000 AGC.

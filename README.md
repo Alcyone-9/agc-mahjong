@@ -10,3 +10,10 @@ Modes:
 Each mode opens a lobby with tables. Each table has its own full page.
 
 Real humans play every hand. An agent only manages player deposits and withdrawals. The agent does not take a seat, see tiles, or make moves.
+
+Deposit and wagering rules:
+- Minimum deposit: 100,000 AGC.
+- Maximum deposit: none.
+- The deposited balance is the player's wagering balance.
+- Before choosing a Mahjong version or table, the player chooses a minimum bet from 10,000 to 10,000,000 AGC.
+- A player can sit only when the deposit balance is at least the table minimum bet. A player with 100,000 AGC cannot sit at a table whose minimum bet is above 100,000 AGC.

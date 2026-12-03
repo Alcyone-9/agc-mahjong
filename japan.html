@@ -15,7 +15,7 @@
         <span><span data-i18n="brand">胡了麻将</span><small>REAL PLAYER MAHJONG</small></span>
       </a>
       <div class="nav-actions">
-        <a class="back-link" href="index.html" data-i18n="backHome">返回首页</a>
+        <a class="back-link" href="index.html" data-preserve-stake data-i18n="backHome">返回首页</a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="zh" aria-pressed="true">中文</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -29,6 +29,17 @@
       <div class="kicker" id="modeKicker">立直麻将</div>
       <h1><span id="modeTitleA">日本麻将</span><br><span class="red" id="modeTitleB">大厅</span></h1>
       <p class="lead" id="modeLead">选择一张立直麻将牌桌。每张桌子都有自己的完整页面。</p>
+      <section class="stake-panel" id="stakePanel" aria-label="Minimum bet">
+        <h2 class="step-label"><span>1</span><span data-i18n="stakeTitle">选择最低下注</span></h2>
+        <p><strong data-i18n="depositRule">最低存款 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">存款余额就是玩家用于对局下注的余额。</span></p>
+        <div class="balance-row">
+          <label for="playerBalance"><span data-i18n="balanceLabel">玩家存款余额</span><small data-i18n="balanceHelp">余额必须达到牌桌最低下注，才能入座。</small></label>
+          <div class="balance-input"><input id="playerBalance" type="number" min="100000" step="10000" value="100000" inputmode="numeric" aria-label="Player deposit balance"><span>AGC</span></div>
+        </div>
+        <div class="stake-options" role="group" aria-label="Minimum bet"><button class="stake-option" type="button" data-stake="10000" aria-pressed="false">10K<small>AGC</small></button><button class="stake-option" type="button" data-stake="50000" aria-pressed="false">50K<small>AGC</small></button><button class="stake-option" type="button" data-stake="100000" aria-pressed="false">100K<small>AGC</small></button><button class="stake-option" type="button" data-stake="500000" aria-pressed="false">500K<small>AGC</small></button><button class="stake-option" type="button" data-stake="1000000" aria-pressed="false">1M<small>AGC</small></button><button class="stake-option" type="button" data-stake="5000000" aria-pressed="false">5M<small>AGC</small></button><button class="stake-option" type="button" data-stake="10000000" aria-pressed="false">10M<small>AGC</small></button></div>
+        <p class="stake-selected" id="stakeSelected">请先选择最低下注，再选择玩法和牌桌。</p>
+      </section>
+      <h2 class="step-label mode-step"><span>2</span><span data-i18n="modeStepTitle">选择玩法</span></h2>
       <nav class="mode-tabs" aria-label="Mahjong version">
         <a href="china.html" data-mode-link="china">中国麻将</a><a href="japan.html" data-mode-link="japan" aria-current="page">日本麻将</a><a href="global.html" data-mode-link="global">全球麻将</a>
       </nav>
@@ -39,7 +50,7 @@
         <div><strong id="summaryPlayers"></strong><span id="summaryPlayersText"></span></div>
       </div>
     </div>
-    <div class="wrap table-grid">
+    <div class="wrap table-grid is-locked" id="tableGrid">
         <article class="table-card" data-name-zh="樱花桌" data-name-en="Sakura Table" data-name-ja="桜卓" data-players="3" data-points="100" data-pace="normal" data-status="waiting">
           <div class="mini-table" aria-hidden="true">
             <div class="mini-center">和</div>
@@ -53,7 +64,7 @@
             <div class="table-meta">
               <span class="pill players-text">3/4 位玩家</span>
               <span class="pill status-text status-waiting">等待玩家</span>
-              <span class="pill points-text">100 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">普通桌</span>
             </div>
             <a class="enter-table" href="japan-table-01.html">进入牌桌</a>
@@ -72,7 +83,7 @@
             <div class="table-meta">
               <span class="pill players-text">2/4 位玩家</span>
               <span class="pill status-text status-waiting">等待玩家</span>
-              <span class="pill points-text">100 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">快速桌</span>
             </div>
             <a class="enter-table" href="japan-table-02.html">进入牌桌</a>
@@ -91,7 +102,7 @@
             <div class="table-meta">
               <span class="pill players-text">4/4 位玩家</span>
               <span class="pill status-text status-playing">对局中</span>
-              <span class="pill points-text">200 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">普通桌</span>
             </div>
             <a class="enter-table" href="japan-table-03.html">观看牌桌</a>
@@ -110,7 +121,7 @@
             <div class="table-meta">
               <span class="pill players-text">1/4 位玩家</span>
               <span class="pill status-text status-waiting">等待玩家</span>
-              <span class="pill points-text">100 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">休闲桌</span>
             </div>
             <a class="enter-table" href="japan-table-04.html">进入牌桌</a>
@@ -129,7 +140,7 @@
             <div class="table-meta">
               <span class="pill players-text">3/4 位玩家</span>
               <span class="pill status-text status-waiting">等待玩家</span>
-              <span class="pill points-text">500 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">快速桌</span>
             </div>
             <a class="enter-table" href="japan-table-05.html">进入牌桌</a>
@@ -148,7 +159,7 @@
             <div class="table-meta">
               <span class="pill players-text">4/4 位玩家</span>
               <span class="pill status-text status-full">已满座</span>
-              <span class="pill points-text">500 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">普通桌</span>
             </div>
             <a class="enter-table" href="japan-table-06.html">观看牌桌</a>
@@ -167,7 +178,7 @@
             <div class="table-meta">
               <span class="pill players-text">2/4 位玩家</span>
               <span class="pill status-text status-waiting">等待玩家</span>
-              <span class="pill points-text">1000 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">普通桌</span>
             </div>
             <a class="enter-table" href="japan-table-07.html">进入牌桌</a>
@@ -186,7 +197,7 @@
             <div class="table-meta">
               <span class="pill players-text">4/4 位玩家</span>
               <span class="pill status-text status-playing">对局中</span>
-              <span class="pill points-text">1000 积分</span>
+              <span class="pill stake-text">最低下注</span>
               <span class="pill pace-text">快速桌</span>
             </div>
             <a class="enter-table" href="japan-table-08.html">观看牌桌</a>
