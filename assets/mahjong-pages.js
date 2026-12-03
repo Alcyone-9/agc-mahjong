@@ -180,7 +180,7 @@ function renderPrestige() {
   const copy = prestige[language] || prestige.zh;
   document.body.dataset.prestige = prestige.level;
   document.body.dataset.prestigeTitle = copy[0];
-  const tableMatch = window.location.pathname.match(/-table-(\d+)\.html$/);
+  const tableMatch = window.location.pathname.match(/-table-(\d+)(?:\.html)?$/);
   if (tableMatch) document.body.dataset.tableTheme = pageMode + "-" + Number(tableMatch[1]);
   const info = document.getElementById("tableInfo");
   const stage = document.querySelector(".table-stage");
@@ -337,7 +337,13 @@ function applyLanguage(next) {
     text("agentNote", copy.agentNote);
     text("prototypeNote", copy.prototypeNote);
     text("handDetail", local.handDetail);
-    text("centerMark", mode.center);
+    const tableMarks = {
+      china: ["青", "江", "熊", "茶", "锅", "巴", "天", "巷"],
+      japan: ["桜", "富", "戸", "京", "阪", "雪", "月", "星"],
+      global: ["陆", "线", "和", "光", "太", "大", "峰", "际"]
+    };
+    const tableMatch = window.location.pathname.match(/-table-(\d+)(?:\.html)?$/);
+    text("centerMark", tableMatch ? tableMarks[pageMode][Number(tableMatch[1]) - 1] : mode.center);
     document.querySelectorAll("[data-action]").forEach((button, index) => {
       button.textContent = mode.actions[index];
       button.setAttribute("aria-label", mode.actions[index]);
