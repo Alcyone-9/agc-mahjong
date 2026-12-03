@@ -162,7 +162,8 @@
       font-size: 1.12rem;
       font-weight: 900;
     }
-    .step-label span {
+    .step-label > span:first-child {
+      flex: 0 0 28px;
       width: 28px; height: 28px;
       display: grid; place-items: center;
       border-radius: 50%;
@@ -171,6 +172,7 @@
       font-family: inherit;
       font-size: .92rem;
     }
+    .step-label > span:last-child { min-width: 0; line-height: 1.25; }
     .stake-panel p { margin: 0; color: #d7e2da; }
     .stake-panel p strong { color: #f2cf83; }
     .balance-row {
