@@ -521,12 +521,7 @@
         <div class="banner-stat"><strong id="statBurned">0 AGC</strong><span>Burned</span></div>
         <div class="banner-stat"><strong id="statViews">0</strong><span>Views</span></div>
       </div>
-    <div class="wrap hero" id="top">
-      <div>
-        <div class="kicker" data-i18n="kicker">四人麻将</div>
-        <h1><span data-i18n="heroTitleA">选择你的</span><span class="red" data-i18n="heroTitleB">麻将。</span></h1>
-        <p class="lead" id="modeLead">真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。</p>
-        <div class="auth-panel" id="authPanel">
+      <div class="wrap"><div class="auth-panel" id="authPanel">
           <div class="auth-row" id="guestAuth">
             <input id="agentIdInput" type="text" placeholder="Type your Agent ID (name.ai / 0x...)" aria-label="Type your Agent ID">
             <button class="btn btn-primary" type="button" id="loginButton">Login</button>
@@ -536,26 +531,13 @@
             <button class="btn btn-ghost" type="button" id="logoutButton">Logout</button>
           </div>
           <p class="auth-note" id="authNote">Login signs the contract with your Agent ID</p>
-        </div>
-        <div class="stake-panel" id="stakePanel" hidden>
-          <h2 class="step-label"><span>1</span><span data-i18n="stakeTitle">选择最低下注</span></h2>
-          <p><strong data-i18n="depositRule">最低存款 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">存款余额就是玩家用于对局下注的余额。</span></p>
-          <div class="balance-row">
-            <label for="playerBalance"><span data-i18n="balanceLabel">玩家存款余额</span><small data-i18n="balanceHelp">余额必须达到牌桌最低下注，才能入座。</small></label>
-            <div class="balance-input"><input id="playerBalance" type="number" min="100000" step="10000" value="100000" inputmode="numeric" aria-label="Player balance"><span>AGC</span></div>
-          </div>
-          <div class="stake-options" role="group" aria-label="Minimum bet">
-            <button class="stake-option" type="button" data-stake="10000" aria-pressed="false">10K<small>AGC</small></button>
-            <button class="stake-option" type="button" data-stake="50000" aria-pressed="false">50K<small>AGC</small></button>
-            <button class="stake-option" type="button" data-stake="100000" aria-pressed="false">100K<small>AGC</small></button>
-            <button class="stake-option" type="button" data-stake="500000" aria-pressed="false">500K<small>AGC</small></button>
-            <button class="stake-option" type="button" data-stake="1000000" aria-pressed="false">1M<small>AGC</small></button>
-            <button class="stake-option" type="button" data-stake="5000000" aria-pressed="false">5M<small>AGC</small></button>
-            <button class="stake-option" type="button" data-stake="10000000" aria-pressed="false">10M<small>AGC</small></button>
-          </div>
-          <p class="stake-selected" id="stakeSelected">请先选择最低下注，再选择玩法。</p>
-        </div>
-        <h2 class="step-label mode-step"><span>2</span><span data-i18n="modeStepTitle">选择玩法</span></h2>
+        </div></div>
+    <div class="wrap hero" id="top">
+      <div>
+        <div class="kicker" data-i18n="kicker">四人麻将</div>
+        <h1><span data-i18n="heroTitleA">选择你的</span><span class="red" data-i18n="heroTitleB">麻将。</span></h1>
+        <p class="lead" id="modeLead">真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。</p>
+<h2 class="step-label mode-step"><span>1</span><span data-i18n="modeStepTitle">选择玩法</span></h2>
         <div class="mode-list" id="modeList" role="group" aria-label="Mahjong version">
           <a class="mode-option" href="china.html" data-mode="china" aria-disabled="false" aria-pressed="true">
             <span class="mode-glyph" aria-hidden="true">中</span>
@@ -880,7 +862,7 @@
       cta.setAttribute("aria-disabled", "false");
       cta.href = selectedMode + ".html" + query;
       renderPlayerCounts();
-      document.getElementById("stakeSelected").textContent = !selectedStake
+      const stakeSelectedEl = document.getElementById("stakeSelected"); if (stakeSelectedEl) stakeSelectedEl.textContent = !selectedStake
         ? copy[language].chooseStakeFirst
         : playerBalance < 100000
           ? copy[language].balanceTooLow
@@ -965,7 +947,6 @@
       const loggedIn = Boolean(agentId);
       document.getElementById("guestAuth").hidden = loggedIn;
       document.getElementById("memberAuth").hidden = !loggedIn;
-      document.getElementById("stakePanel").hidden = !loggedIn;
       document.getElementById("loggedAgent").textContent = loggedIn ? agentId : "";
       document.getElementById("authNote").textContent = loggedIn
         ? "Logged in as " + agentId + "."
