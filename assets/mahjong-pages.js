@@ -577,8 +577,8 @@ if (pageType === "table") {
   simPanel.className = "table-panel simulator-panel";
   simPanel.innerHTML = '<h2 id="simulatorTitle"></h2><ol class="simulator-log" id="simulatorLog"></ol>';
   if (simControls) {
-    simControls.appendChild(simButton);
-    simControls.after(simPanel);
+    simControls.prepend(simButton);
+    simControls.before(simPanel);
   }
   let simRunning = false;
   let simTimers = [];
@@ -722,6 +722,9 @@ if (pageType === "table") {
     runSimulatorRound(1);
   });
   refreshSimulatorLabels();
+  window.setTimeout(() => {
+    if (!simRunning) simButton.click();
+  }, 500);
   renderHand();
   renderTableControls();
 }
