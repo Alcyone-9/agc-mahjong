@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将中国麻将大厅，选择一张真人牌桌。">
   <title>中国麻将 · 四川血战到底</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room9">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room10">
   <link rel="icon" type="image/webp" href="assets/mahjong-logo.webp">
 </head>
 <body data-page="lobby" data-mode="china">
@@ -17,6 +17,9 @@
       </a>
       <div class="nav-actions">
         <a class="back-link" href="index.html" data-preserve-stake data-i18n="backHome">返回首页</a>
+        <nav class="mode-tabs" aria-label="Mahjong version">
+        <a href="china.html" data-mode-link="china" aria-current="page">中国麻将</a><a href="japan.html" data-mode-link="japan">日本麻将</a><a href="global.html" data-mode-link="global">全球麻将</a>
+      </nav>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="zh" aria-pressed="true">中文</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -40,10 +43,7 @@
         <div class="stake-options" role="group" aria-label="Minimum bet"><button class="stake-option" type="button" data-stake="10000" aria-pressed="false">Room 10K<small>AGC</small></button><button class="stake-option" type="button" data-stake="50000" aria-pressed="false">Room 50K<small>AGC</small></button><button class="stake-option" type="button" data-stake="100000" aria-pressed="false">Room 100K<small>AGC</small></button><button class="stake-option" type="button" data-stake="500000" aria-pressed="false">Room 500K<small>AGC</small></button><button class="stake-option" type="button" data-stake="1000000" aria-pressed="false">Room 1M<small>AGC</small></button><button class="stake-option" type="button" data-stake="5000000" aria-pressed="false">Room 5M<small>AGC</small></button><button class="stake-option" type="button" data-stake="10000000" aria-pressed="false">Room 10M<small>AGC</small></button></div>
         <p class="stake-selected" id="stakeSelected">请先选择最低下注，再选择玩法和牌桌。</p>
       </section>
-      <h2 class="step-label mode-step"><span>2</span><span data-i18n="modeStepTitle">选择玩法</span></h2>
-      <nav class="mode-tabs" aria-label="Mahjong version">
-        <a href="china.html" data-mode-link="china" aria-current="page">中国麻将</a><a href="japan.html" data-mode-link="japan">日本麻将</a><a href="global.html" data-mode-link="global">全球麻将</a>
-      </nav>
+
       <div class="lobby-summary" aria-label="Lobby summary">
         <div><strong id="summaryTiles">108</strong><span id="summaryTilesText"></span></div>
         <div><strong id="summaryFeature"></strong><span id="summaryFeatureText"></span></div>

@@ -844,3 +844,6 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 
 .ready-overlay { position: absolute; left: 50%; top: -54px; transform: translateX(-50%); z-index: 8; border: 1px solid var(--brass); border-radius: 999px; padding: .55rem 1.6rem; background: linear-gradient(135deg, #7a1f2b, #b8860b); color: #fff7e0; font: inherit; font-weight: 900; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 .ready-overlay:hover { filter: brightness(1.15); }
+
+.nav-actions .mode-tabs { display:flex; gap:.35rem; margin:0; }
+.nav-actions .mode-tabs a { padding:.45rem .7rem; font-size:.85rem; }
