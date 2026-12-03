@@ -180,8 +180,11 @@ function renderPrestige() {
   const copy = prestige[language] || prestige.zh;
   document.body.dataset.prestige = prestige.level;
   document.body.dataset.prestigeTitle = copy[0];
+  const tableMatch = window.location.pathname.match(/-table-(\d+)\.html$/);
+  if (tableMatch) document.body.dataset.tableTheme = pageMode + "-" + Number(tableMatch[1]);
+  const info = document.getElementById("tableInfo");
   const stage = document.querySelector(".table-stage");
-  if (stage) stage.dataset.prestigeTitle = copy[0];
+  if (stage) stage.dataset.prestigeTitle = (info ? tableName(info) + " · " : "") + copy[0];
 }
 function stakeQuery() {
   return selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "?balance=" + playerBalance;
@@ -301,7 +304,8 @@ function applyLanguage(next) {
     text("summaryTablesText", copy.lobbyTablesText);
     text("summaryPlayers", playerTotal + " " + copy.players);
     text("summaryPlayersText", copy.lobbyPlayersText);
-    cards.forEach((card) => {
+    cards.forEach((card, index) => {
+      card.dataset.tableTheme = pageMode + "-" + (index + 1);
       const title = card.querySelector(".table-name");
       if (title) title.textContent = tableName(card);
       const players = card.querySelector(".players-text");
