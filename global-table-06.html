@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="胡了麻将大西洋桌，国际竞赛规则真人牌桌。">
+  <title>大西洋桌 · 国际竞赛规则</title>
+  <link rel="stylesheet" href="assets/mahjong-pages.css">
+</head>
+<body class="table-page" data-page="table" data-mode="global">
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="胡了麻将">
+        <span class="brand-tile" aria-hidden="true">胡</span>
+        <span><span data-i18n="brand">胡了麻将</span><small>REAL PLAYER MAHJONG</small></span>
+      </a>
+      <div class="nav-actions">
+        <a class="back-link" href="global.html" data-i18n="backLobby">返回大厅</a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="table-layout">
+    <section class="table-stage" aria-label="大西洋桌">
+      <div class="big-table">
+        <div class="table-status" id="tableStatus" role="status" aria-live="polite"></div>
+        <div class="seat seat-top"><span class="avatar">北</span><span><span data-i18n="seatNorth">北方玩家</span><small data-i18n="thinking">思考中</small></span></div>
+        <div class="seat seat-left"><span class="avatar">西</span><span><span data-i18n="seatWest">西方玩家</span><small>12,000</small></span></div>
+        <div class="seat seat-right"><span class="avatar">东</span><span><span data-i18n="seatEast">东方玩家</span><small>12,000</small></span></div>
+        <div class="seat seat-bottom active"><span class="avatar">南</span><span><span data-i18n="seatSouth">你</span><small data-i18n="yourTurn">轮到你出牌</small></span></div>
+        <div class="wall wall-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="wall wall-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="wall wall-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="center-mark" id="centerMark" aria-hidden="true">和</div>
+        <div class="discards" id="discards" aria-label="Discards"><span class="tile red">三<small>万</small></span><span class="tile green">六<small>条</small></span><span class="tile blue">二<small>筒</small></span><span class="tile red">九<small>万</small></span><span class="tile green">四<small>条</small></span><span class="tile blue">八<small>筒</small></span><span class="tile green">一<small>条</small></span><span class="tile blue">五<small>筒</small></span><span class="tile red">七<small>万</small></span><span class="tile blue">三<small>筒</small></span><span class="tile green">八<small>条</small></span><span class="tile red">二<small>万</small></span></div>
+        <div class="actions" aria-label="Mahjong actions">
+          <button class="action" type="button" data-action="peng">碰</button>
+          <button class="action" type="button" data-action="gang">杠</button>
+          <button class="action hu" type="button" data-action="hu">胡</button>
+        </div>
+        <div class="hand-zone">
+          <div class="hand-label">
+            <span data-i18n="handLabel">你的手牌</span>
+            <span id="handDetail"></span>
+          </div>
+          <div class="hand" id="hand" aria-label="Your 13 tiles"></div>
+        </div>
+      </div>
+    </section>
+    <aside class="table-info" id="tableInfo" data-name-zh="大西洋桌" data-name-en="Atlantic Table" data-name-ja="大西洋卓" data-players="4" data-points="500" data-pace="normal" data-status="full">
+      <div class="kicker" id="tableKicker">全球麻将 · 国际竞赛规则</div>
+      <h1 id="tableTitle">大西洋桌</h1>
+      <p id="tableLead"></p>
+      <div class="info-list">
+        <div class="info-row"><span data-i18n="infoMode">玩法</span><strong id="infoMode"></strong></div>
+        <div class="info-row"><span data-i18n="infoTable">牌桌</span><strong id="infoTable"></strong></div>
+        <div class="info-row"><span data-i18n="infoPlayers">玩家</span><strong id="infoPlayers"></strong></div>
+        <div class="info-row"><span data-i18n="infoPoints">积分</span><strong id="infoPoints"></strong></div>
+        <div class="info-row"><span data-i18n="infoPace">节奏</span><strong id="infoPace"></strong></div>
+        <div class="info-row"><span data-i18n="infoStatus">状态</span><strong id="infoStatus"></strong></div>
+      </div>
+      <p id="ruleNote"></p>
+      <div class="prototype-note" id="agentNote"></div>
+      <div class="prototype-note" id="prototypeNote"></div>
+      <div class="info-actions">
+        <a class="btn btn-primary" href="global.html" data-i18n="backLobby">返回大厅</a>
+        <a class="btn btn-ghost" href="index.html" data-i18n="changeMode">更换玩法</a>
+      </div>
+    </aside>
+  </main>
+  <script src="assets/mahjong-pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# 胡了麻将
+
+胡了麻将 is a prototype website for real-player four-player Mahjong.
+
+Modes:
+- China: Sichuan Bloody Battle, /china.html
+- Japan: Riichi Mahjong, /japan.html
+- Global: Mahjong Competition Rules, /global.html
+
+Each lobby lists tables. Each table has its own full page.
+
+Important role boundary:
+- Real humans play every hand.
+- An agent only manages player deposits and withdrawals.
+- The agent does not take a seat.
+- The agent cannot see player tiles.
+- The agent cannot draw, discard, pung, kong, chow, riichi, ron, or hu for a player.
+
+Prototype status:
+- Real-money play is not open on this prototype website.
+- No return is promised.
