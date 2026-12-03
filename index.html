@@ -112,11 +112,8 @@
     }
     .lang button[aria-pressed="true"] { background: var(--ivory); color: var(--ink); }
     .hero {
-      display: grid;
-      grid-template-columns: minmax(320px, .9fr) minmax(420px, 1.1fr);
-      gap: clamp(2rem, 5vw, 5rem);
-      align-items: center;
-      padding: clamp(3.5rem, 7vw, 7rem) 0 4.5rem;
+      max-width: 980px;
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0 4.5rem;
     }
     .kicker {
       display: inline-flex;
@@ -296,25 +293,25 @@
       font-weight: 900;
     }
     .mode-option[aria-pressed="true"] .mode-check { background: var(--brass); border-color: var(--brass); color: #271806; }
-    .hero-poster {
+    .hero-banner {
       position: relative;
       margin: 0;
       overflow: hidden;
-      aspect-ratio: 4 / 5;
-      max-height: 760px;
+      aspect-ratio: 21 / 9;
+      max-height: 520px;
       border: 1px solid rgba(214, 168, 75, .42);
       border-radius: 34px;
       background: #071a14;
       box-shadow: var(--shadow);
     }
-    .hero-poster img {
+    .hero-banner img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
+      object-position: center 38%;
     }
-    .hero-poster figcaption {
+    .hero-banner figcaption {
       position: absolute;
       left: 1.1rem;
       right: 1.1rem;
@@ -324,7 +321,7 @@
       gap: .55rem;
       flex-wrap: wrap;
     }
-    .hero-poster figcaption span {
+    .hero-banner figcaption span {
       padding: .48rem .9rem;
       border: 1px solid rgba(255,248,232,.28);
       border-radius: 999px;
@@ -424,8 +421,7 @@
     footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); }
     .footer-row { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
     @media (max-width: 980px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-poster { max-height: 680px; }
+      .hero-banner { aspect-ratio: 16 / 9; max-height: 520px; }
       .section-head, .split, .prototype { grid-template-columns: 1fr; }
       .prototype .btn-primary { justify-self: start; }
       .strip { grid-template-columns: repeat(2, 1fr); }
@@ -437,14 +433,14 @@
       .nav { align-items: flex-start; padding-block: .8rem; }
       .nav-links > a { display: none; }
       .brand small { display: none; }
-      .hero { padding-top: 3rem; }
+      .hero { padding-top: 2.2rem; }
       h1 { font-size: clamp(3.2rem, 17vw, 5rem); }
       .mode-option { grid-template-columns: 46px 1fr auto; gap: .75rem; padding: .75rem; }
       .mode-glyph { width: 44px; height: 56px; font-size: 1.4rem; }
       .mode-name { font-size: 1.12rem; }
       .stake-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .balance-row { grid-template-columns: 1fr; }
-      .hero-poster { border-radius: 24px; }
+      .hero-banner { border-radius: 24px; }
       .rule-flow { grid-template-columns: 1fr; }
       .rule, .rule + .rule { padding: 1.6rem 0; border-left: 0; }
     }
@@ -452,7 +448,7 @@
       .lang button { padding-inline: .52rem; }
       .strip { grid-template-columns: 1fr; }
       .strip div { border-left: 0; }
-      .hero-poster figcaption { left: .75rem; right: .75rem; bottom: .75rem; }
+      .hero-banner figcaption { left: .75rem; right: .75rem; bottom: .75rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -482,6 +478,14 @@
   </header>
 
   <main id="main">
+      <figure class="wrap hero-banner">
+        <img src="assets/mahjong-poster.jpg" alt="胡了麻将海报，红色中牌与中国、日本、全球麻将元素" width="1120" height="1540" fetchpriority="high">
+        <figcaption aria-label="Mahjong versions">
+          <span>中国麻将</span>
+          <span>日本麻将</span>
+          <span>全球麻将</span>
+        </figcaption>
+      </figure>
     <div class="wrap hero" id="top">
       <div>
         <div class="kicker" data-i18n="kicker">四人麻将</div>
@@ -542,14 +546,6 @@
         <p class="status-note"><strong data-i18n="statusStrong">原型开发中。</strong> <span data-i18n="statusText">选择中国、日本或全球麻将进入大厅。当前不开放真钱对局。</span></p>
       </div>
 
-      <figure class="hero-poster">
-        <img src="assets/mahjong-poster.jpg" alt="胡了麻将海报，红色中牌与中国、日本、全球麻将元素" width="1120" height="1540" fetchpriority="high">
-        <figcaption aria-label="Mahjong versions">
-          <span>中国麻将</span>
-          <span>日本麻将</span>
-          <span>全球麻将</span>
-        </figcaption>
-      </figure>
     </div>
 
     <div class="wrap strip" aria-label="Game summary">

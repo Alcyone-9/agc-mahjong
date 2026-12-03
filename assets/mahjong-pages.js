@@ -25,7 +25,8 @@ const labels = {
     cashierHelp: "Agent 只管理存款和取款。最低存款 100,000 AGC，无最高上限。", amount: "金额", deposit: "存款", withdraw: "取款",
     depositTooLow: "存款金额至少为 100,000 AGC。", withdrawInvalid: "取款金额必须大于 0 且不能超过余额。", withdrawWhileSeated: "请先站起，再取款。",
     depositDone: "存款已记录到余额。", withdrawDone: "取款已记录，余额已更新。",
-    prestigeHost: "私人牌桌礼宾", prestigePriority: "余额、历史与出入款优先服务", prestigeConcierge: "专属存款 / 取款管家"
+    prestigeHost: "私人牌桌礼宾", prestigePriority: "余额、历史与出入款优先服务", prestigeConcierge: "专属存款 / 取款管家",
+    minimumPlayers: "最低开局人数", twoPlayers: "2 位真人玩家", ready: "可以开局", waitingOneMore: "等待第 2 位玩家"
   },
   en: {
     brand: "Hu Mahjong", backHome: "Back home", backLobby: "Back to lobby",
@@ -53,7 +54,8 @@ const labels = {
     cashierHelp: "The agent only manages deposits and withdrawals. Minimum deposit 100,000 AGC, with no maximum.", amount: "Amount", deposit: "Deposit", withdraw: "Withdraw",
     depositTooLow: "Deposit amount must be at least 100,000 AGC.", withdrawInvalid: "Withdrawal must be above 0 and cannot exceed your balance.", withdrawWhileSeated: "Stand up before withdrawing.",
     depositDone: "Deposit recorded in your balance.", withdrawDone: "Withdrawal recorded and balance updated.",
-    prestigeHost: "Private table host", prestigePriority: "Priority balance, history, and cashier service", prestigeConcierge: "Personal deposit / withdraw concierge"
+    prestigeHost: "Private table host", prestigePriority: "Priority balance, history, and cashier service", prestigeConcierge: "Personal deposit / withdraw concierge",
+    minimumPlayers: "Minimum to start", twoPlayers: "2 real players", ready: "Ready to start", waitingOneMore: "Waiting for a second player"
   },
   ja: {
     brand: "胡了麻将", backHome: "ホームへ戻る", backLobby: "ロビーへ戻る",
@@ -81,7 +83,8 @@ const labels = {
     cashierHelp: "Agentは入金と出金を管理するだけです。最低入金額は100,000 AGCで上限はありません。", amount: "金額", deposit: "入金", withdraw: "出金",
     depositTooLow: "入金額は100,000 AGC以上にしてください。", withdrawInvalid: "出金額は0より大きく、残高以下にしてください。", withdrawWhileSeated: "出金する前に立ってください。",
     depositDone: "入金を残高に記録しました。", withdrawDone: "出金を記録し、残高を更新しました。",
-    prestigeHost: "専属テーブルホスト", prestigePriority: "残高、履歴、入出金の優先サービス", prestigeConcierge: "専属の入金 / 出金コンシェルジュ"
+    prestigeHost: "専属テーブルホスト", prestigePriority: "残高、履歴、入出金の優先サービス", prestigeConcierge: "専属の入金 / 出金コンシェルジュ",
+    minimumPlayers: "最低開始人数", twoPlayers: "真人プレイヤー2人", ready: "開始できます", waitingOneMore: "2人目を待っています"
   }
 };
 
@@ -240,6 +243,12 @@ function text(id, value) {
 function tableName(node) {
   return node.dataset["name" + language.charAt(0).toUpperCase() + language.slice(1)] || node.dataset.nameZh || "";
 }
+function tableStatusText(players, status) {
+  const copy = labels[language];
+  if (Number(players) < 2) return copy.waitingOneMore;
+  if (Number(players) < 4) return copy.ready;
+  return copy[status] || copy.playing;
+}
 
 function applyLanguage(next) {
   language = ["zh", "en", "ja"].includes(next) ? next : "zh";
@@ -283,7 +292,7 @@ function applyLanguage(next) {
       const pace = card.querySelector(".pace-text");
       const enter = card.querySelector(".enter-table");
       if (players) players.textContent = card.dataset.players + "/4 " + copy.players;
-      if (status) status.textContent = copy[card.dataset.status];
+      if (status) status.textContent = tableStatusText(card.dataset.players, card.dataset.status);
       if (pace) pace.textContent = copy[card.dataset.pace];
       if (enter) enter.textContent = card.dataset.status === "waiting" ? copy.enterTable : copy.watchTable;
     });
@@ -301,7 +310,7 @@ function applyLanguage(next) {
     if (info) {
       text("infoPlayers", info.dataset.players + "/4 " + copy.players);
       text("infoPace", copy[info.dataset.pace]);
-      text("infoStatus", copy[info.dataset.status]);
+      text("infoStatus", tableStatusText(info.dataset.players, info.dataset.status));
     }
     text("ruleNote", local.rule);
     text("agentNote", copy.agentNote);

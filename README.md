@@ -26,3 +26,5 @@ Table page options:
 - Deposit / Withdraw
 
 Every table carries VIP royal service styling and prestige by minimum bet: VIP Guest, Gold VIP, Royal VIP, Imperial VIP, Phoenix VIP, Dragon VIP, and Sultan VIP at the highest tier. Table service includes a private table host, priority balance/history/cashier service, and a personal deposit/withdraw concierge.
+
+A table needs a minimum of 2 real players to start. With only 1 player seated, the table waits for a second player.
