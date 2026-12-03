@@ -531,8 +531,8 @@
           <p class="stake-selected" id="stakeSelected">请先选择最低下注，再选择玩法。</p>
         </div>
         <h2 class="step-label mode-step"><span>2</span><span data-i18n="modeStepTitle">选择玩法</span></h2>
-        <div class="mode-list is-locked" id="modeList" role="group" aria-label="Mahjong version">
-          <a class="mode-option" href="china.html" data-mode="china" aria-disabled="true" aria-pressed="true">
+        <div class="mode-list" id="modeList" role="group" aria-label="Mahjong version">
+          <a class="mode-option" href="china.html" data-mode="china" aria-disabled="false" aria-pressed="true">
             <span class="mode-glyph" aria-hidden="true">中</span>
             <span>
               <span class="mode-name" data-mode-text="chinaName">中国麻将</span>
@@ -541,7 +541,7 @@
             </span>
             <span class="mode-check" aria-hidden="true">✓</span>
           </a>
-          <a class="mode-option" href="japan.html" data-mode="japan" aria-disabled="true" aria-pressed="false">
+          <a class="mode-option" href="japan.html" data-mode="japan" aria-disabled="false" aria-pressed="false">
             <span class="mode-glyph" aria-hidden="true">日</span>
             <span>
               <span class="mode-name" data-mode-text="japanName">日本麻将</span>
@@ -550,7 +550,7 @@
             </span>
             <span class="mode-check" aria-hidden="true">✓</span>
           </a>
-          <a class="mode-option" href="global.html" data-mode="global" aria-disabled="true" aria-pressed="false">
+          <a class="mode-option" href="global.html" data-mode="global" aria-disabled="false" aria-pressed="false">
             <span class="mode-glyph" aria-hidden="true">世</span>
             <span>
               <span class="mode-name" data-mode-text="globalName">全球麻将</span>
@@ -561,7 +561,7 @@
           </a>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="china.html" id="modeCta" aria-disabled="true">进入中国麻将大厅</a>
+          <a class="btn btn-primary" href="china.html" id="modeCta" aria-disabled="false">进入中国麻将大厅</a>
           <a class="btn btn-ghost" href="#rules" data-i18n="ctaRules">了解规则</a>
         </div>
         <p class="status-note"><strong data-i18n="statusStrong">原型开发中。</strong> <span data-i18n="statusText">选择中国、日本或全球麻将进入大厅。当前不开放真钱对局。</span></p>
@@ -657,7 +657,7 @@
         skip: "跳到主要内容", brand: "胡了麻将", navRules: "玩法", navAgent: "存取款", navPrototype: "原型进度",
         kicker: "四人麻将", heroTitleA: "选择你的", heroTitleB: "麻将。",
         lead: "真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。",
-        ctaTable: "看看牌桌", ctaRules: "了解规则", statusStrong: "原型开发中。", statusText: "先选择最低下注，再选择中国、日本或全球麻将进入大厅。", stakeTitle: "选择最低下注", depositRule: "最低存款 100,000 AGC，无最高上限。", depositRuleText: "存款余额就是玩家用于对局下注的余额。", modeStepTitle: "选择玩法", chooseStakeFirst: "请先选择最低下注，再选择玩法。", selectedStake: "已选择最低下注", balanceLabel: "玩家存款余额", balanceHelp: "余额必须达到牌桌最低下注，才能入座。", balanceTooLow: "存款余额低于最低存款 100,000 AGC。", insufficientBalance: "余额不足，不能选择这个最低下注。", totalPlayers: "总玩家人数", totalPlayersText: "三种玩法与全部最低下注合计", players: "位玩家",
+        ctaTable: "看看牌桌", ctaRules: "了解规则", statusStrong: "原型开发中。", statusText: "可以先自由进入大厅和牌桌观看。存款与最低下注只在入座时需要。", stakeTitle: "选择最低下注", depositRule: "最低存款 100,000 AGC，无最高上限。", depositRuleText: "存款余额就是玩家用于对局下注的余额。", modeStepTitle: "选择玩法", chooseStakeFirst: "可以先自由观看。入座前再选择最低下注。", selectedStake: "已选择最低下注", balanceLabel: "玩家存款余额", balanceHelp: "观看不需要存款。入座时余额必须达到最低下注。", balanceTooLow: "可以继续观看。入座需要至少存款 100,000 AGC。", insufficientBalance: "余额不足以在这个最低下注入座，但可以先观看。", totalPlayers: "总玩家人数", totalPlayersText: "三种玩法与全部最低下注合计", players: "位玩家",
         strip1Title: "4 人", strip1Text: "四位真人玩家同桌", strip2Text: "万、条、筒三门牌", strip3Title: "三家胡", strip3Text: "第一位胡牌后牌局继续", strip4Text: "为不同玩家准备的牌桌",
         rulesTitle: "熟悉的四川打法", rulesLead: "不把麻将改成抽奖，也不把五张牌包装成麻将。这里保留定缺、碰杠和血战到底的核心节奏。",
         rule1Title: "先定缺", rule1Text: "开局选择一门不要的牌。胡牌前必须把这一门全部打掉。",
@@ -673,7 +673,7 @@
         skip: "Skip to main content", brand: "Hu Mahjong", navRules: "How to play", navAgent: "Deposit and withdraw", navPrototype: "Prototype",
         kicker: "Four-player Mahjong", heroTitleA: "Choose your ", heroTitleB: "Mahjong.",
         lead: "Real four-player Mahjong with Ding Que, pung, kong, and hu. Three players can win the same hand. The table comes first.",
-        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "Choose a minimum bet first, then choose Chinese, Japanese, or global Mahjong to enter a lobby.", stakeTitle: "Choose your minimum bet", depositRule: "Minimum deposit 100,000 AGC, with no maximum.", depositRuleText: "The deposited balance is the balance players wager with.", modeStepTitle: "Choose a version", chooseStakeFirst: "Choose a minimum bet before choosing a version.", selectedStake: "Minimum bet selected", balanceLabel: "Player deposit balance", balanceHelp: "Your balance must cover the table minimum bet before you can sit.", balanceTooLow: "Deposit balance is below the 100,000 AGC minimum deposit.", insufficientBalance: "Insufficient balance for this minimum bet.", totalPlayers: "Total players", totalPlayersText: "Across all three versions and every minimum bet", players: "players",
+        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "Browse lobbies and tables freely first. Deposit and minimum bet are only needed when you sit.", stakeTitle: "Choose your minimum bet", depositRule: "Minimum deposit 100,000 AGC, with no maximum.", depositRuleText: "The deposited balance is the balance players wager with.", modeStepTitle: "Choose a version", chooseStakeFirst: "Browse freely first. Choose a minimum bet before sitting.", selectedStake: "Minimum bet selected", balanceLabel: "Player deposit balance", balanceHelp: "No deposit is needed to watch. Your balance must cover the minimum bet to sit.", balanceTooLow: "You can keep browsing. Sitting requires a deposit of at least 100,000 AGC.", insufficientBalance: "Insufficient balance to sit at this minimum bet, but you can watch first.", totalPlayers: "Total players", totalPlayersText: "Across all three versions and every minimum bet", players: "players",
         strip1Title: "4 players", strip1Text: "Four real players at one table", strip2Text: "Characters, bamboo, and dots", strip3Title: "Three winners", strip3Text: "Play continues after the first hu", strip4Text: "A table for different players",
         rulesTitle: "The Sichuan game players know", rulesLead: "No lottery mechanics and no five-tile shortcut dressed as Mahjong. Ding Que, pung, kong, and Bloody Battle keep their real rhythm.",
         rule1Title: "Choose a missing suit", rule1Text: "Pick one suit to remove. Every tile from that suit must leave your hand before you can hu.",
@@ -689,7 +689,7 @@
         skip: "本文へ移動", brand: "胡了麻将", navRules: "遊び方", navAgent: "入出金", navPrototype: "試作状況",
         kicker: "四人麻雀", heroTitleA: "あなたの", heroTitleB: "麻雀を選ぶ。",
         lead: "本物の四人麻雀。定缺、ポン、カン、和了があり、一局で三人まで勝てます。まず卓をしっかり作ります。",
-        ctaTable: "卓を見る", ctaRules: "ルールを見る", statusStrong: "試作開発中。", statusText: "まず最低ベットを選び、次に中国、日本、世界麻雀から選んでロビーへ進みます。", stakeTitle: "最低ベットを選ぶ", depositRule: "最低入金額は100,000 AGC、上限はありません。", depositRuleText: "入金残高が対局で賭ける残高になります。", modeStepTitle: "ルールを選ぶ", chooseStakeFirst: "ルールを選ぶ前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", balanceLabel: "プレイヤーの入金残高", balanceHelp: "席に座るには、卓の最低ベット以上の残高が必要です。", balanceTooLow: "入金残高が最低入金額100,000 AGC未満です。", insufficientBalance: "この最低ベットには残高が不足しています。", totalPlayers: "総プレイヤー数", totalPlayersText: "3つのルールと全ての最低ベットの合計", players: "人",
+        ctaTable: "卓を見る", ctaRules: "ルールを見る", statusStrong: "試作開発中。", statusText: "まずロビーと卓を自由に見学できます。入金と最低ベットは着席時にだけ必要です。", stakeTitle: "最低ベットを選ぶ", depositRule: "最低入金額は100,000 AGC、上限はありません。", depositRuleText: "入金残高が対局で賭ける残高になります。", modeStepTitle: "ルールを選ぶ", chooseStakeFirst: "まず自由に見学できます。着席前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", balanceLabel: "プレイヤーの入金残高", balanceHelp: "見学に入金は不要です。着席には最低ベット以上の残高が必要です。", balanceTooLow: "見学は続けられます。着席には最低100,000 AGCの入金が必要です。", insufficientBalance: "この最低ベットで着席するには残高不足ですが、先に見学できます。", totalPlayers: "総プレイヤー数", totalPlayersText: "3つのルールと全ての最低ベットの合計", players: "人",
         strip1Title: "4人", strip1Text: "本物のプレイヤー四人の卓", strip2Text: "萬子、索子、筒子", strip3Title: "三人和了", strip3Text: "一人目が和了しても対局は続く", strip4Text: "異なるプレイヤーのための卓",
         rulesTitle: "四川で親しまれた打ち方", rulesLead: "抽選のような仕組みや、五枚だけの簡略版を麻雀とは呼びません。定缺、ポン、カン、血戦到底の流れを保ちます。",
         rule1Title: "まず定缺", rule1Text: "不要な一色を選びます。和了する前に、その色をすべて切り終える必要があります。",
@@ -871,28 +871,29 @@
       return new Intl.NumberFormat(language === "zh" ? "zh-CN" : language, { maximumFractionDigits: 0 }).format(value) + " AGC";
     }
     function renderStake() {
-      if (selectedStake && selectedStake > playerBalance) selectedStake = null;
       document.querySelectorAll("[data-stake]").forEach((button) => {
         const value = Number(button.dataset.stake);
-        button.disabled = playerBalance < 100000 || value > playerBalance;
-        button.title = button.disabled ? copy[language].insufficientBalance : "";
+        button.disabled = false;
+        button.title = value > playerBalance ? copy[language].insufficientBalance : "";
         button.setAttribute("aria-pressed", String(value === selectedStake));
       });
-      const locked = !selectedStake;
-      document.getElementById("modeList").classList.toggle("is-locked", locked);
+      document.getElementById("modeList").classList.remove("is-locked");
+      const query = "?balance=" + playerBalance + (selectedStake ? "&stake=" + selectedStake : "");
       document.querySelectorAll("[data-mode]").forEach((link) => {
-        link.setAttribute("aria-disabled", String(locked));
-        link.href = link.dataset.mode + ".html" + (selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "");
+        link.setAttribute("aria-disabled", "false");
+        link.href = link.dataset.mode + ".html" + query;
       });
       const cta = document.getElementById("modeCta");
-      cta.setAttribute("aria-disabled", String(locked));
-      cta.href = selectedMode + ".html" + (selectedStake ? "?stake=" + selectedStake + "&balance=" + playerBalance : "");
+      cta.setAttribute("aria-disabled", "false");
+      cta.href = selectedMode + ".html" + query;
       renderPlayerCounts();
-      document.getElementById("stakeSelected").textContent = playerBalance < 100000
-        ? copy[language].balanceTooLow
-        : selectedStake
-          ? copy[language].selectedStake + ": " + formatStake(selectedStake)
-          : copy[language].chooseStakeFirst;
+      document.getElementById("stakeSelected").textContent = !selectedStake
+        ? copy[language].chooseStakeFirst
+        : playerBalance < 100000
+          ? copy[language].balanceTooLow
+          : selectedStake > playerBalance
+            ? copy[language].insufficientBalance
+            : copy[language].selectedStake + ": " + formatStake(selectedStake);
     }
     function renderMode() {
       const mode = modes[selectedMode];
@@ -944,33 +945,22 @@
     document.querySelectorAll("[data-stake]").forEach((button) => {
       button.addEventListener("click", () => {
         const value = Number(button.dataset.stake);
-        if (!stakeTiers.includes(value) || value > playerBalance || playerBalance < 100000) return;
+        if (!stakeTiers.includes(value)) return;
         selectedStake = value;
         try { localStorage.setItem("mahjongMinimumBet", String(value)); } catch (error) {}
         renderMode();
       });
     });
-    document.getElementById("modeCta").addEventListener("click", (event) => {
-      if (!selectedStake) {
-        event.preventDefault();
-        document.getElementById("stakePanel").scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
     document.querySelectorAll("[data-lang]").forEach((button) => {
       button.addEventListener("click", () => setLanguage(button.dataset.lang));
     });
     document.querySelectorAll("[data-mode]").forEach((button) => {
-      button.addEventListener("click", (event) => {
-        if (!selectedStake) {
-          event.preventDefault();
-          document.getElementById("stakePanel").scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
+      button.addEventListener("click", () => {
         selectedMode = button.dataset.mode;
         try {
           localStorage.setItem("mahjongMode", selectedMode);
           localStorage.setItem("mahjongLanguage", language);
-          localStorage.setItem("mahjongMinimumBet", String(selectedStake));
+          if (selectedStake) localStorage.setItem("mahjongMinimumBet", String(selectedStake));
           localStorage.setItem("mahjongPlayerBalance", String(playerBalance));
         } catch (error) {}
         renderMode();

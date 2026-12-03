@@ -469,7 +469,7 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-10px); }
   background: rgba(201,59,46,.18);
   color: #ffc4ba;
 }
-body.cannot-sit .big-table { filter: saturate(.55) brightness(.72); }
+body.cannot-sit .big-table { filter: none; }
 body.cannot-sit .actions,
 body.cannot-sit .hand,
 body.is-standing .actions,

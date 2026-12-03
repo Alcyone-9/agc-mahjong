@@ -6,10 +6,10 @@ const labels = {
     points: "积分", fast: "快速桌", normal: "普通桌", relaxed: "休闲桌",
     stakeTitle: "选择最低下注", depositRule: "最低存款 100,000 AGC，无最高上限。", depositRuleText: "存款余额就是玩家用于对局下注的余额。",
     balanceLabel: "玩家存款余额", balanceHelp: "余额必须达到牌桌最低下注，才能入座。", modeStepTitle: "选择玩法",
-    chooseStakeFirst: "请先选择最低下注，再选择玩法和牌桌。", selectedStake: "已选择最低下注", minimumBet: "最低下注",
+    chooseStakeFirst: "可以先自由观看。入座前再选择最低下注。", selectedStake: "已选择最低下注", minimumBet: "最低下注",
     balanceTooLow: "存款余额低于最低存款 100,000 AGC。", insufficientBalance: "余额不足，不能入座这个最低下注的牌桌。",
-    eligibleToSit: "余额足够，可以入座。", cannotSit: "余额不足，不能入座。请返回大厅选择更低的最低下注，或先增加存款。",
-    chooseStakeToSit: "请先在大厅选择最低下注。", infoStake: "最低下注", infoBalance: "存款余额",
+    eligibleToSit: "余额足够，可以入座。", cannotSit: "可以继续观看。入座需要余额达到所选最低下注。",
+    chooseStakeToSit: "正在观看。入座前请选择最低下注并存款。", infoStake: "最低下注", infoBalance: "存款余额",
     enterTable: "进入牌桌", watchTable: "观看牌桌",
     lobbyTables: "开放牌桌", lobbyTablesText: "选择一张桌子进入独立页面",
     lobbyPlayers: "大厅玩家", lobbyPlayersText: "原型示例人数",
@@ -35,10 +35,10 @@ const labels = {
     points: "points", fast: "Fast table", normal: "Normal table", relaxed: "Relaxed table",
     stakeTitle: "Choose your minimum bet", depositRule: "Minimum deposit 100,000 AGC, with no maximum.", depositRuleText: "The deposited balance is the balance players wager with.",
     balanceLabel: "Player deposit balance", balanceHelp: "Your balance must cover the table minimum bet before you can sit.", modeStepTitle: "Choose a version",
-    chooseStakeFirst: "Choose a minimum bet before choosing a version and table.", selectedStake: "Minimum bet selected", minimumBet: "Minimum bet",
+    chooseStakeFirst: "Browse freely first. Choose a minimum bet before sitting.", selectedStake: "Minimum bet selected", minimumBet: "Minimum bet",
     balanceTooLow: "Deposit balance is below the 100,000 AGC minimum deposit.", insufficientBalance: "Insufficient balance to sit at this minimum bet.",
-    eligibleToSit: "Your balance covers this table. You can sit.", cannotSit: "Insufficient balance. You cannot sit. Return to the lobby for a lower minimum bet or deposit more first.",
-    chooseStakeToSit: "Choose a minimum bet in the lobby first.", infoStake: "Minimum bet", infoBalance: "Deposit balance",
+    eligibleToSit: "Your balance covers this table. You can sit.", cannotSit: "You can keep watching. Sitting requires a balance that covers the selected minimum bet.",
+    chooseStakeToSit: "You are watching. Choose a minimum bet and deposit before sitting.", infoStake: "Minimum bet", infoBalance: "Deposit balance",
     enterTable: "Enter table", watchTable: "Watch table",
     lobbyTables: "Open tables", lobbyTablesText: "Choose a table to open its own page",
     lobbyPlayers: "Lobby players", lobbyPlayersText: "Prototype sample count",
@@ -64,10 +64,10 @@ const labels = {
     points: "点", fast: "早卓", normal: "通常卓", relaxed: "ゆったり卓",
     stakeTitle: "最低ベットを選ぶ", depositRule: "最低入金額は100,000 AGC、上限はありません。", depositRuleText: "入金残高が対局で賭ける残高になります。",
     balanceLabel: "プレイヤーの入金残高", balanceHelp: "席に座るには、卓の最低ベット以上の残高が必要です。", modeStepTitle: "ルールを選ぶ",
-    chooseStakeFirst: "ルールと卓を選ぶ前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", minimumBet: "最低ベット",
+    chooseStakeFirst: "まず自由に見学できます。着席前に最低ベットを選んでください。", selectedStake: "選択した最低ベット", minimumBet: "最低ベット",
     balanceTooLow: "入金残高が最低入金額100,000 AGC未満です。", insufficientBalance: "この最低ベットの卓には残高不足で座れません。",
-    eligibleToSit: "残高は十分です。席に座れます。", cannotSit: "残高不足のため座れません。ロビーでより低い最低ベットを選ぶか、先に入金してください。",
-    chooseStakeToSit: "まずロビーで最低ベットを選んでください。", infoStake: "最低ベット", infoBalance: "入金残高",
+    eligibleToSit: "残高は十分です。席に座れます。", cannotSit: "見学は続けられます。着席には選択した最低ベット以上の残高が必要です。",
+    chooseStakeToSit: "見学中です。着席前に最低ベットを選び、入金してください。", infoStake: "最低ベット", infoBalance: "入金残高",
     enterTable: "卓へ入る", watchTable: "卓を見る",
     lobbyTables: "開放中の卓", lobbyTablesText: "卓を選ぶと専用ページが開きます",
     lobbyPlayers: "ロビーの人数", lobbyPlayersText: "試作の表示人数",
@@ -198,28 +198,28 @@ function renderStake() {
   if (balanceInput && Number(balanceInput.value) !== playerBalance) balanceInput.value = String(playerBalance);
   document.querySelectorAll("[data-stake]").forEach((button) => {
     const value = Number(button.dataset.stake);
-    button.disabled = playerBalance < 100000 || value > playerBalance;
-    button.title = button.disabled ? copy.insufficientBalance : "";
+    button.disabled = false;
+    button.title = value > playerBalance ? copy.insufficientBalance : "";
     button.setAttribute("aria-pressed", String(value === selectedStake));
     const small = button.querySelector("small");
     if (small) small.textContent = "AGC · " + playerCounts[pageMode][stakeTiers.indexOf(value)] + " " + copy.players;
   });
   const selected = document.getElementById("stakeSelected");
   if (selected) {
-    selected.textContent = playerBalance < 100000
-      ? copy.balanceTooLow
-      : selectedStake && selectedStake > playerBalance
-        ? copy.insufficientBalance
-        : selectedStake
-          ? copy.selectedStake + ": " + formatAgc(selectedStake)
-          : copy.chooseStakeFirst;
+    selected.textContent = !selectedStake
+      ? copy.chooseStakeFirst
+      : playerBalance < 100000
+        ? copy.balanceTooLow
+        : selectedStake > playerBalance
+          ? copy.insufficientBalance
+          : copy.selectedStake + ": " + formatAgc(selectedStake);
   }
   document.querySelectorAll("[data-mode-link]").forEach((link) => {
     link.href = link.dataset.modeLink + ".html" + stakeQuery();
-    link.setAttribute("aria-disabled", String(!eligible));
+    link.setAttribute("aria-disabled", "false");
   });
   const grid = document.getElementById("tableGrid");
-  if (grid) grid.classList.toggle("is-locked", !eligible);
+  if (grid) grid.classList.remove("is-locked");
   document.querySelectorAll(".table-card").forEach((card) => {
     const stake = card.querySelector(".stake-text");
     const enter = card.querySelector(".enter-table");
@@ -227,7 +227,7 @@ function renderStake() {
     if (enter) {
       const base = enter.getAttribute("href").split("?")[0];
       enter.href = base + stakeQuery();
-      enter.setAttribute("aria-disabled", String(!eligible));
+      enter.setAttribute("aria-disabled", "false");
     }
   });
   document.querySelectorAll("[data-preserve-stake]").forEach((link) => {
@@ -358,7 +358,7 @@ if (balanceInput) {
 document.querySelectorAll("[data-stake]").forEach((button) => {
   button.addEventListener("click", () => {
     const value = Number(button.dataset.stake);
-    if (!stakeTiers.includes(value) || value > playerBalance || playerBalance < 100000) return;
+    if (!stakeTiers.includes(value)) return;
     selectedStake = value;
     try {
       localStorage.setItem("mahjongMinimumBet", String(value));
@@ -366,15 +366,6 @@ document.querySelectorAll("[data-stake]").forEach((button) => {
     } catch (error) {}
     updateUrl();
     renderStake();
-  });
-});
-document.querySelectorAll("[data-mode-link], .enter-table").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (!isEligible()) {
-      event.preventDefault();
-      const panel = document.getElementById("stakePanel");
-      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
   });
 });
 
