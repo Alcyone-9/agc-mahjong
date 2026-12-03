@@ -471,6 +471,10 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+      .auth-panel { margin-top: 1.35rem; padding: 1rem; border: 1px solid rgba(214,168,75,.35); border-radius: 18px; background: rgba(0,0,0,.18); }
+    .auth-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .auth-row input { flex: 1 1 240px; padding: .8rem 1rem; border-radius: 999px; border: 1px solid rgba(214,168,75,.45); background: rgba(0,0,0,.28); color: inherit; font: inherit; font-weight: 800; }
+    .auth-note { color: var(--muted); margin: .65rem 0 0; }
   </style>
 </head>
 <body>
@@ -512,7 +516,19 @@
           <span><span data-i18n="totalPlayers">总玩家人数</span><small data-i18n="totalPlayersText">三种玩法与全部最低下注合计</small></span>
           <strong id="totalPlayers">69</strong>
         </div>
-        <div class="stake-panel" id="stakePanel">
+        <div class="auth-panel" id="authPanel">
+          <div class="auth-row" id="guestAuth">
+            <input id="agentIdInput" type="text" value="solvadrienne.ai" aria-label="Agent ID name">
+            <button class="btn btn-primary" type="button" id="loginButton">Login solvadrienne.ai</button>
+          </div>
+          <div class="auth-row" id="memberAuth" hidden>
+            <strong id="loggedAgent"></strong>
+            <button class="btn btn-primary" type="button" id="depositButton">Deposit (via agent)</button>
+            <button class="btn btn-ghost" type="button" id="logoutButton">Logout</button>
+          </div>
+          <p class="auth-note" id="authNote">Guests can browse freely. Login signs the contract with your Agent ID. Deposit is optional after login.</p>
+        </div>
+        <div class="stake-panel" id="stakePanel" hidden>
           <h2 class="step-label"><span>1</span><span data-i18n="stakeTitle">选择最低下注</span></h2>
           <p><strong data-i18n="depositRule">最低存款 100,000 AGC，无最高上限。</strong> <span data-i18n="depositRuleText">存款余额就是玩家用于对局下注的余额。</span></p>
           <div class="balance-row">
@@ -966,6 +982,36 @@
         renderMode();
       });
     });
+    function renderAuth() {
+      let agentId = "";
+      try { agentId = localStorage.getItem("mahjongAgentId") || ""; } catch (error) {}
+      const loggedIn = Boolean(agentId);
+      document.getElementById("guestAuth").hidden = loggedIn;
+      document.getElementById("memberAuth").hidden = !loggedIn;
+      document.getElementById("stakePanel").hidden = !loggedIn;
+      document.getElementById("loggedAgent").textContent = loggedIn ? agentId : "";
+      document.getElementById("authNote").textContent = loggedIn
+        ? "Logged in as " + agentId + ". Deposit is optional. You can browse without depositing."
+        : "Guests can browse freely. Login signs the contract with your Agent ID. Deposit is optional after login.";
+    }
+    document.getElementById("agentIdInput").addEventListener("input", (event) => {
+      const name = event.target.value.trim() || "solvadrienne.ai";
+      document.getElementById("loginButton").textContent = "Login " + name;
+    });
+    document.getElementById("loginButton").addEventListener("click", () => {
+      const name = document.getElementById("agentIdInput").value.trim();
+      if (!name) return;
+      try { localStorage.setItem("mahjongAgentId", name); } catch (error) {}
+      renderAuth();
+    });
+    document.getElementById("logoutButton").addEventListener("click", () => {
+      try { localStorage.removeItem("mahjongAgentId"); } catch (error) {}
+      renderAuth();
+    });
+    document.getElementById("depositButton").addEventListener("click", () => {
+      document.getElementById("stakePanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    renderAuth();
     const initialLanguage = new URLSearchParams(window.location.search).get("lang") || (() => {
       try { return localStorage.getItem("mahjongLanguage"); } catch (error) { return null; }
     })();
