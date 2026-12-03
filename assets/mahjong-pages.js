@@ -562,7 +562,7 @@ if (pageType === "table") {
     text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
     const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}
     const others=roomPlayers.filter(p=>p.id!==playerId);
-    [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0])spans[0].textContent=other?other.name:"Empty seat";if(spans[1])spans[1].textContent=other?(other.ready?"Ready":"Seated")+" · "+formatAgc(other.balance):"";});
+    [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0]){if(other)spans[0].textContent=other.name;else if(!isSeated)spans[0].innerHTML='<button class="seat-sit" type="button">Sit</button>';else spans[0].textContent="Empty seat";}if(spans[1])spans[1].textContent=other?(other.ready?"Ready":"Seated")+" · "+formatAgc(other.balance):"";});
     if(serverGame){
       gameStarted=serverGame.phase!=="finished"; isWaitingNextRound=false;
       if(discards){discards.innerHTML="";serverGame.discards.slice(-18).forEach(d=>{const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);discards.appendChild(span);});}
@@ -587,12 +587,21 @@ if (pageType === "table") {
     if(isSeated&&playerId){await roomRequest("heartbeat");return;}
     try{const response=await fetch("/api/room?room="+encodeURIComponent(roomId),{cache:"no-store"});renderRoom(await response.json());}catch(error){}
   }
-  window.setInterval(pollRoom,2000);
+  window.setInterval(pollRoom,3000);
   document.addEventListener("click",(event)=>{
     if(event.target.closest(".ready-overlay")){const button=document.getElementById("sitButton");if(button&&isSeated&&(!gameStarted||isWaitingNextRound))button.click();}
     if(event.target.closest(".seat-stand")){const button=document.getElementById("standButton");if(button&&isSeated)button.click();}
     if(event.target.closest(".seat-sit")){const button=document.getElementById("sitButton");if(button&&!isSeated)button.click();}
   });
+
+  let bots=[];let botTimer=null;let botBusy=false;
+  const botButton=document.createElement("button");botButton.type="button";botButton.className="bot-button";botButton.textContent="Play vs Bot";if(stageEl)stageEl.appendChild(botButton);
+  async function botRequest(bot,action,extra={}){try{const r=await fetch("/api/room",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({room:roomId,id:bot.id||"",token:bot.token||"",action,name:bot.name,balance:Math.max(playerBalance,selectedStake||0,100000),ready:true,...extra})});const d=await r.json();if(d.playerId&&d.token){bot.id=d.playerId;bot.token=d.token;}return d;}catch(e){return null;}}
+  async function botTick(){if(botBusy)return;botBusy=true;try{for(const bot of bots){const data=await botRequest(bot,"heartbeat");if(!data||!data.game)continue;const g=data.game;if(g.phase==="finished")continue;const turn=g.players[g.turn];
+    if(g.phase==="discard"&&turn&&turn.id===bot.id){const hu=await botRequest(bot,"hu");if(!hu||hu.error){const me=g.players.find(x=>x.id===bot.id);let idx=(data.myHand||[]).findIndex(t=>me&&t[0]===me.missingSuit);if(idx<0)idx=Math.floor(Math.random()*Math.max(1,(data.myHand||[]).length));await botRequest(bot,"discard",{index:idx});}break;}
+    if(g.phase==="claim"&&g.lastDiscard&&g.lastDiscard.by!==bot.id){const hu=await botRequest(bot,"hu");if(!hu||hu.error)await botRequest(bot,"pass");break;}
+  }}finally{botBusy=false;}}
+  botButton.addEventListener("click",async()=>{if(bots.length)return;botButton.disabled=true;botButton.textContent="Bots joining...";if(!isSeated)await roomRequest("sit");bots=[{name:"Bot Mei"},{name:"Bot Ken"},{name:"Bot Lin"}];for(const bot of bots){await botRequest(bot,"sit");await botRequest(bot,"ready",{ready:true});}await roomRequest("ready",{ready:true});botButton.textContent="Playing vs Bot";botTimer=window.setInterval(botTick,1400);botTick();pollRoom();});
   pollRoom();
   renderHand();
   renderTableControls();

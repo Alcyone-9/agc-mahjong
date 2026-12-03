@@ -857,3 +857,5 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 .claim-controls{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:9;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .claim-controls button{border:1px solid #d8b45a;background:#123c2d;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
 @media (max-width:760px){.nav-actions{flex-wrap:wrap;justify-content:flex-end;gap:6px}.nav-actions .mode-tabs{order:3;width:100%;justify-content:flex-end}.brand-logo{width:40px;height:40px}}
+
+.bot-button{position:absolute;top:18px;right:18px;z-index:10;border:1px solid #d8b45a;background:linear-gradient(135deg,#7a1f2b,#b8860b);color:#fff7e0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}.bot-button:disabled{opacity:.75;cursor:default}
