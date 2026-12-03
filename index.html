@@ -488,7 +488,6 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#rules" data-i18n="navRules">玩法</a>
-        <a href="#agent" data-i18n="navAgent">存取款</a>
         <a href="#prototype" data-i18n="navPrototype">原型进度</a>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" data-lang="zh" aria-pressed="true">中文</button>
@@ -614,37 +613,6 @@
             <h3 id="rule3Title">血战到底</h3>
             <p id="rule3Text">一位玩家胡牌后，其余三家继续。直到三家胡牌或牌墙摸完。</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="agent">
-      <div class="wrap split">
-        <div>
-          <div class="kicker" data-i18n="agentKicker">Agent 只管理存取款</div>
-          <h2 data-i18n="agentTitle">真人上桌，Agent 不打牌。</h2>
-          <p class="lead" data-i18n="agentLead">Agent 只负责管理玩家的存款和取款。最低存款 100,000 AGC，无最高上限。摸牌、出牌、碰、杠和胡，全部由真人玩家自己决定。</p>
-          <ul class="check-list">
-            <li data-i18n="agentPoint1">Agent 不占座位，也不参加对局</li>
-            <li data-i18n="agentPoint2">Agent 看不到任何玩家的手牌</li>
-            <li data-i18n="agentPoint3">Agent 不能出牌、碰、杠或胡牌</li>
-          </ul>
-        </div>
-        <div class="agent-panel" aria-label="Agent deposit and withdrawal example">
-          <strong data-i18n="agentPanelTitle">Agent 的存取款任务</strong>
-          <div class="code" id="agentCode">{
-  "task": "manage_deposit_withdraw",
-  "mode": "china_sichuan",
-  "player": "player_id",
-  "amount": 100000,
-  "minimumDeposit": 100000,
-  "maximumDeposit": null,
-  "minimumBet": 10000,
-  "asset": "AGC",
-  "allowedActions": ["deposit", "withdraw"],
-  "canPlay": false
-}</div>
-          <p data-i18n="agentPanelText">示例只展示存取款结构。正式接口会在原型规则稳定后公布。</p>
         </div>
       </div>
     </section>
