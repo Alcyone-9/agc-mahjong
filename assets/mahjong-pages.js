@@ -124,6 +124,7 @@ let selectedStake = stakeTiers.includes(Number(initialParams.get("stake"))) ? Nu
 let playerBalance = Number(initialParams.get("balance")) || (() => {
   try { return Number(localStorage.getItem("mahjongPlayerBalance")) || 100000; } catch (error) { return 100000; }
 })();
+if (initialParams.get("balance")) { try { localStorage.setItem("mahjongPlayerBalance", String(playerBalance)); } catch (error) {} }
 playerBalance = Math.max(0, Math.floor(playerBalance));
 let isSeated = false;
 let isReady = false;
@@ -286,7 +287,21 @@ function renderStake() {
     text("infoStake", selectedStake ? formatAgc(selectedStake) : "10K-10M AGC");
     text("infoBalance", formatAgc(playerBalance));
     const info = document.getElementById("tableInfo");
-    const hasEmptySeat = !info || Number(info.dataset.players || 0) < 4;
+    if (info) info.dataset.players = isSeated ? "1" : "0";
+    text("infoPlayers", (isSeated ? 1 : 0) + "/4 " + copy.players);
+    text("infoStatus", tableStatusText(isSeated ? 1 : 0, "waiting"));
+    [".seat-top", ".seat-left", ".seat-right"].forEach((selector) => {
+      const seat = document.querySelector(selector);
+      if (!seat) return;
+      seat.classList.add("bot-empty");
+      const labelsInSeat = seat.querySelectorAll("span span, small");
+      if (labelsInSeat[0]) labelsInSeat[0].textContent = language === "ja" ? "空席" : language === "zh" ? "空座" : "Empty seat";
+      if (labelsInSeat[1]) labelsInSeat[1].textContent = "";
+    });
+    const discardsNode = document.getElementById("discards");
+    if (discardsNode) discardsNode.innerHTML = "";
+    document.querySelectorAll(".wall, .actions, .hand-zone").forEach((node) => { node.style.display = "none"; });
+    const hasEmptySeat = true;
     const note = document.getElementById("eligibilityNote");
     if (note) {
       note.className = "eligibility-note " + (eligible && hasEmptySeat ? "eligible" : "blocked");
@@ -577,8 +592,7 @@ if (pageType === "table") {
   simPanel.className = "table-panel simulator-panel";
   simPanel.innerHTML = '<h2 id="simulatorTitle"></h2><ol class="simulator-log" id="simulatorLog"></ol>';
   if (simControls) {
-    simControls.prepend(simButton);
-    simControls.before(simPanel);
+    // Simulator UI removed: tables start empty for real players.
   }
   const winnerPopup = document.createElement("div");
   winnerPopup.className = "winner-popup";
