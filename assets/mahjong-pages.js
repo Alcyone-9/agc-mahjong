@@ -35,7 +35,7 @@ const labels = {
     points: "points", fast: "Fast table", normal: "Normal table", relaxed: "Relaxed table",
     stakeTitle: "Choose your minimum bet", depositRule: "Minimum balance 100,000 AGC.", depositRuleText: "",
     balanceLabel: "Player balance", balanceHelp: "Your balance must cover the table minimum bet before you can sit.", modeStepTitle: "Choose a version",
-    chooseStakeFirst: "Browse freely first. Choose a minimum bet before sitting.", selectedStake: "Minimum bet selected", minimumBet: "Minimum bet",
+    chooseStakeFirst: "Choose a minimum bet before sitting.", selectedStake: "Minimum bet selected", minimumBet: "Minimum bet",
     balanceTooLow: "Deposit balance is below the 100,000 AGC minimum deposit.", insufficientBalance: "Insufficient balance to sit at this minimum bet.",
     eligibleToSit: "Your balance covers this table. You can sit.", cannotSit: "You can keep watching. Sitting requires a balance that covers the selected minimum bet.",
     chooseStakeToSit: "You are watching. Choose a minimum bet and deposit before sitting.", infoStake: "Minimum bet", infoBalance: "Player balance",
