@@ -172,7 +172,7 @@ def lobby_page(mode, data):
       <span>{data["native"]} · 四位真人玩家</span>
     </div>
   </footer>
-  <script src="assets/mahjong-pages.js?v=room17"></script>
+  <script src="assets/mahjong-pages.js?v=room18"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
@@ -261,15 +261,13 @@ def table_page(mode, data, index, table):
         <ul class="history-list" id="historyList"></ul>
       </section>
       <p id="ruleNote"></p>
-      <div class="prototype-note" id="agentNote"></div>
-      <div class="prototype-note" id="prototypeNote"></div>
       <div class="info-actions">
         <a class="btn btn-primary" href="{mode}.html" data-preserve-stake data-i18n="backLobby">返回大厅</a>
         <a class="btn btn-ghost" href="index.html" data-i18n="changeMode">更换玩法</a>
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room17"></script>
+  <script src="assets/mahjong-pages.js?v=room18"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
