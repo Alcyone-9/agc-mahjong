@@ -113,7 +113,7 @@
     .lang button[aria-pressed="true"] { background: var(--ivory); color: var(--ink); }
     .hero {
       display: grid;
-      grid-template-columns: minmax(320px, .82fr) minmax(520px, 1.18fr);
+      grid-template-columns: minmax(320px, .9fr) minmax(420px, 1.1fr);
       gap: clamp(2rem, 5vw, 5rem);
       align-items: center;
       padding: clamp(3.5rem, 7vw, 7rem) 0 4.5rem;
@@ -200,179 +200,44 @@
       font-weight: 900;
     }
     .mode-option[aria-pressed="true"] .mode-check { background: var(--brass); border-color: var(--brass); color: #271806; }
-    .table-shell {
+    .hero-poster {
       position: relative;
-      padding: clamp(.8rem, 2vw, 1.4rem);
-      border: 1px solid rgba(214, 168, 75, .35);
+      margin: 0;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      max-height: 760px;
+      border: 1px solid rgba(214, 168, 75, .42);
       border-radius: 34px;
-      background: linear-gradient(145deg, #3b2418, #170d09 58%, #2b190f);
+      background: #071a14;
       box-shadow: var(--shadow);
     }
-    .table {
-      position: relative;
-      min-height: 620px;
-      overflow: hidden;
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at center, rgba(255,255,255,.09), transparent 42%),
-        repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 2px, transparent 2px 7px),
-        linear-gradient(145deg, #17745a, var(--felt-dark));
-      box-shadow: inset 0 0 0 2px rgba(255,248,232,.12), inset 0 0 80px rgba(0,0,0,.34);
-    }
-    .seat {
-      position: absolute;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-      padding: .45rem .7rem .45rem .45rem;
-      border: 1px solid rgba(255,248,232,.18);
-      border-radius: 999px;
-      background: rgba(4, 25, 19, .72);
-      font-size: .86rem;
-      font-weight: 800;
-      backdrop-filter: blur(8px);
-    }
-    .avatar {
-      width: 34px; height: 34px;
-      display: grid; place-items: center;
-      border-radius: 50%;
-      background: var(--brass);
-      color: #271806;
-      font-family: "Noto Serif SC", serif;
-      font-weight: 900;
-    }
-    .seat small { display: block; color: var(--muted); font-size: .68rem; line-height: 1.1; }
-    .seat-top { top: 18px; left: 50%; transform: translateX(-50%); }
-    .seat-left { left: 18px; top: 42%; transform: translateY(-50%); }
-    .seat-right { right: 18px; top: 42%; transform: translateY(-50%); }
-    .seat-bottom { left: 24px; bottom: 112px; }
-    .seat.active { border-color: var(--brass); box-shadow: 0 0 0 3px rgba(214,168,75,.18); }
-    .wall { position: absolute; display: flex; gap: 3px; z-index: 1; }
-    .wall i {
+    .hero-poster img {
       display: block;
-      width: 18px; height: 27px;
-      border-radius: 4px;
-      background: linear-gradient(145deg, #2e9a72, #146149);
-      box-shadow: inset 0 -4px 0 rgba(0,0,0,.22), 0 3px 5px rgba(0,0,0,.2);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
     }
-    .wall-top { top: 82px; left: 50%; transform: translateX(-50%); }
-    .wall-left { left: 92px; top: 50%; transform: translateY(-50%) rotate(90deg); }
-    .wall-right { right: 92px; top: 50%; transform: translateY(-50%) rotate(90deg); }
-    .center-mark {
+    .hero-poster figcaption {
       position: absolute;
-      left: 50%; top: 43%;
-      transform: translate(-50%, -50%);
-      width: 150px; height: 150px;
-      display: grid; place-items: center;
-      border: 1px solid rgba(255,248,232,.18);
-      border-radius: 50%;
-      color: rgba(255,248,232,.2);
-      font-family: "Noto Serif SC", serif;
-      font-size: 5.5rem;
-      font-weight: 900;
-    }
-    .discards {
-      position: absolute;
-      left: 50%; top: 43%;
-      transform: translate(-50%, -50%);
-      width: min(330px, 58%);
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-      z-index: 2;
-    }
-    .tile {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: .72;
-      border-radius: 6px 6px 8px 8px;
-      background: linear-gradient(160deg, #fffdf6, #eadfc4);
-      color: var(--ink);
-      box-shadow: inset 0 -5px 0 #cfbd94, 0 5px 9px rgba(0,0,0,.24);
-      font-family: "Noto Serif SC", "Songti SC", serif;
-      font-weight: 900;
-      line-height: 1;
-    }
-    .tile small { font-size: .58em; }
-    .tile.red { color: var(--cinnabar); }
-    .tile.green { color: #16704f; }
-    .tile.blue { color: #245c9c; }
-    .discards .tile { font-size: clamp(.95rem, 2vw, 1.35rem); }
-    .hand-zone {
-      position: absolute;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      width: min(660px, calc(100% - 32px));
-      z-index: 4;
-    }
-    .hand-label {
+      left: 1.1rem;
+      right: 1.1rem;
+      bottom: 1.1rem;
       display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 1rem;
-      margin-bottom: .55rem;
-      color: #e8f0e9;
-      font-size: .88rem;
-      font-weight: 800;
-    }
-    .hand-label span:last-child { color: #f2cf83; }
-    .hand {
-      display: grid;
-      grid-template-columns: repeat(13, 1fr);
-      gap: clamp(3px, .7vw, 7px);
-    }
-    button.tile {
-      border: 0;
-      padding: .35rem .1rem .55rem;
-      font-size: clamp(1rem, 2.5vw, 1.65rem);
-      cursor: pointer;
-      transition: transform .18s ease, box-shadow .18s ease;
-    }
-    button.tile:hover, button.tile:focus-visible { transform: translateY(-9px); }
-    button.tile.selected { transform: translateY(-13px); box-shadow: inset 0 -5px 0 #cfbd94, 0 0 0 3px var(--brass), 0 12px 18px rgba(0,0,0,.3); }
-    .actions {
-      position: absolute;
-      right: 24px;
-      bottom: 112px;
-      z-index: 5;
-      display: flex;
+      justify-content: center;
       gap: .55rem;
+      flex-wrap: wrap;
     }
-    .action {
-      width: 58px; height: 58px;
-      border: 1px solid rgba(255,255,255,.28);
-      border-radius: 50%;
-      background: rgba(5, 31, 24, .82);
-      color: var(--ivory);
-      font: 900 1.35rem "Noto Serif SC", serif;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(0,0,0,.28);
-    }
-    .action.hu { background: var(--cinnabar); }
-    .action.compact { font-size: .92rem; letter-spacing: -.04em; }
-    .action:hover { transform: translateY(-2px); }
-    .table-status {
-      position: absolute;
-      left: 50%;
-      top: 18px;
-      transform: translateX(-50%);
-      z-index: 6;
-      width: max-content;
-      max-width: calc(100% - 32px);
-      padding: .45rem .8rem;
+    .hero-poster figcaption span {
+      padding: .48rem .9rem;
+      border: 1px solid rgba(255,248,232,.28);
       border-radius: 999px;
-      background: rgba(4, 25, 19, .78);
-      color: #f2cf83;
-      font-size: .84rem;
-      font-weight: 800;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s ease;
+      background: rgba(3, 16, 12, .68);
+      color: var(--ivory);
+      font-family: "Noto Serif SC", "Hiragino Mincho ProN", serif;
+      font-weight: 900;
+      backdrop-filter: blur(10px);
     }
-    .table-status.show { opacity: 1; }
     .strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -464,7 +329,7 @@
     .footer-row { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; }
-      .table { min-height: 580px; }
+      .hero-poster { max-height: 680px; }
       .section-head, .split, .prototype { grid-template-columns: 1fr; }
       .prototype .btn-primary { justify-self: start; }
       .strip { grid-template-columns: repeat(2, 1fr); }
@@ -481,21 +346,7 @@
       .mode-option { grid-template-columns: 46px 1fr auto; gap: .75rem; padding: .75rem; }
       .mode-glyph { width: 44px; height: 56px; font-size: 1.4rem; }
       .mode-name { font-size: 1.12rem; }
-      .table { min-height: 560px; border-radius: 20px; }
-      .seat-left { left: 10px; }
-      .seat-right { right: 10px; }
-      .seat { font-size: .76rem; padding-right: .55rem; }
-      .avatar { width: 29px; height: 29px; }
-      .wall-left { left: 58px; }
-      .wall-right { right: 58px; }
-      .wall i { width: 13px; height: 20px; }
-      .discards { width: 62%; top: 42%; }
-      .center-mark { width: 110px; height: 110px; font-size: 4rem; top: 42%; }
-      .seat-bottom { left: 14px; bottom: 126px; }
-      .actions { right: 14px; bottom: 126px; }
-      .action { width: 48px; height: 48px; font-size: 1.12rem; }
-      .hand { gap: 2px; }
-      button.tile { font-size: clamp(.82rem, 4.4vw, 1.2rem); padding-inline: 0; }
+      .hero-poster { border-radius: 24px; }
       .rule-flow { grid-template-columns: 1fr; }
       .rule, .rule + .rule { padding: 1.6rem 0; border-left: 0; }
     }
@@ -503,12 +354,7 @@
       .lang button { padding-inline: .52rem; }
       .strip { grid-template-columns: 1fr; }
       .strip div { border-left: 0; }
-      .table { min-height: 530px; }
-      .seat-top { top: 12px; }
-      .wall-top { top: 72px; }
-      .discards { grid-template-columns: repeat(5, 1fr); width: 58%; }
-      .seat-bottom { bottom: 118px; }
-      .actions { bottom: 118px; }
+      .hero-poster figcaption { left: .75rem; right: .75rem; bottom: .75rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -576,43 +422,17 @@
           <a class="btn btn-primary" href="china.html" id="modeCta">进入中国麻将大厅</a>
           <a class="btn btn-ghost" href="#rules" data-i18n="ctaRules">了解规则</a>
         </div>
-        <p class="status-note"><strong data-i18n="statusStrong">原型开发中。</strong> <span data-i18n="statusText">当前页面只展示牌桌方向，不开放真钱对局。</span></p>
+        <p class="status-note"><strong data-i18n="statusStrong">原型开发中。</strong> <span data-i18n="statusText">选择中国、日本或全球麻将进入大厅。当前不开放真钱对局。</span></p>
       </div>
 
-      <div class="table-shell" id="table" aria-label="Mahjong table preview">
-        <div class="table">
-          <div class="table-status" id="tableStatus" role="status" aria-live="polite"></div>
-          <div class="seat seat-top"><span class="avatar">北</span><span><span data-i18n="seatNorth">北方玩家</span><small data-i18n="thinking">思考中</small></span></div>
-          <div class="seat seat-left"><span class="avatar">西</span><span><span data-i18n="seatWest">西方玩家</span><small>12,000</small></span></div>
-          <div class="seat seat-right"><span class="avatar">东</span><span><span data-i18n="seatEast">东方玩家</span><small>12,000</small></span></div>
-          <div class="seat seat-bottom active"><span class="avatar">南</span><span><span data-i18n="seatSouth">你</span><small data-i18n="yourTurn">轮到你出牌</small></span></div>
-
-          <div class="wall wall-top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="wall wall-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="wall wall-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="center-mark" id="centerMark" aria-hidden="true">胡</div>
-
-          <div class="discards" id="discards" aria-label="Discards">
-            <span class="tile red">三<small>万</small></span><span class="tile green">六<small>条</small></span><span class="tile blue">二<small>筒</small></span><span class="tile red">九<small>万</small></span><span class="tile green">四<small>条</small></span><span class="tile blue">八<small>筒</small></span>
-            <span class="tile green">一<small>条</small></span><span class="tile blue">五<small>筒</small></span><span class="tile red">七<small>万</small></span><span class="tile blue">三<small>筒</small></span><span class="tile green">八<small>条</small></span><span class="tile red">二<small>万</small></span>
-          </div>
-
-          <div class="actions" aria-label="Mahjong actions">
-            <button class="action" type="button" data-action="peng" aria-label="碰">碰</button>
-            <button class="action" type="button" data-action="gang" aria-label="杠">杠</button>
-            <button class="action hu" type="button" data-action="hu" aria-label="胡">胡</button>
-            <!-- Action labels change with the selected Mahjong version. -->
-          </div>
-
-          <div class="hand-zone">
-            <div class="hand-label">
-              <span data-i18n="handLabel">你的手牌</span>
-              <span id="handDetail">定缺：筒</span>
-            </div>
-            <div class="hand" id="hand" aria-label="Your 13 tiles"></div>
-          </div>
-        </div>
-      </div>
+      <figure class="hero-poster">
+        <img src="assets/mahjong-poster.jpg" alt="胡了麻将海报，红色中牌与中国、日本、全球麻将元素" width="1120" height="1540" fetchpriority="high">
+        <figcaption aria-label="Mahjong versions">
+          <span>中国麻将</span>
+          <span>日本麻将</span>
+          <span>全球麻将</span>
+        </figcaption>
+      </figure>
     </div>
 
     <div class="wrap strip" aria-label="Game summary">
@@ -682,7 +502,7 @@
           <h2 data-i18n="prototypeTitle">先把游戏做好。</h2>
           <p data-i18n="prototypeText">当前阶段专注四位真人玩家的牌桌、规则引擎和复盘。没有开放 AGC 下注，也没有承诺收益。</p>
         </div>
-        <a class="btn btn-primary" href="#top" data-i18n="prototypeCta">回到牌桌</a>
+        <a class="btn btn-primary" href="#top" data-i18n="prototypeCta">选择玩法</a>
       </section>
     </div>
   </main>
@@ -700,9 +520,7 @@
         skip: "跳到主要内容", brand: "胡了麻将", navRules: "玩法", navAgent: "存取款", navPrototype: "原型进度",
         kicker: "四人麻将", heroTitleA: "选择你的", heroTitleB: "麻将。",
         lead: "真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。",
-        ctaTable: "看看牌桌", ctaRules: "了解规则", statusStrong: "原型开发中。", statusText: "当前页面只展示牌桌方向，不开放真钱对局。",
-        seatNorth: "北方玩家", thinking: "思考中", seatWest: "西方玩家", seatEast: "东方玩家", seatSouth: "你", yourTurn: "轮到你出牌",
-        handLabel: "你的手牌", missingSuit: "定缺：筒",
+        ctaTable: "看看牌桌", ctaRules: "了解规则", statusStrong: "原型开发中。", statusText: "选择中国、日本或全球麻将进入大厅。当前不开放真钱对局。",
         strip1Title: "4 人", strip1Text: "四位真人玩家同桌", strip2Text: "万、条、筒三门牌", strip3Title: "三家胡", strip3Text: "第一位胡牌后牌局继续", strip4Text: "为不同玩家准备的牌桌",
         rulesTitle: "熟悉的四川打法", rulesLead: "不把麻将改成抽奖，也不把五张牌包装成麻将。这里保留定缺、碰杠和血战到底的核心节奏。",
         rule1Title: "先定缺", rule1Text: "开局选择一门不要的牌。胡牌前必须把这一门全部打掉。",
@@ -711,17 +529,14 @@
         agentKicker: "Agent 只管理存取款", agentTitle: "真人上桌，Agent 不打牌。", agentLead: "Agent 只负责管理玩家的存款和取款。摸牌、出牌、碰、杠和胡，全部由真人玩家自己决定。",
         agentPoint1: "Agent 不占座位，也不参加对局", agentPoint2: "Agent 看不到任何玩家的手牌", agentPoint3: "Agent 不能出牌、碰、杠或胡牌",
         agentPanelTitle: "Agent 的存取款任务", agentPanelText: "示例只展示存取款结构。正式接口会在原型规则稳定后公布。",
-        prototypeTitle: "先把游戏做好。", prototypeText: "当前阶段专注四位真人玩家的牌桌、规则引擎和复盘。没有开放 AGC 下注，也没有承诺收益。", prototypeCta: "回到牌桌",
-        footerBrand: "胡了麻将 · 原型", footerText: "四川血战到底 · 四人对局",
-        discard: "已打出", draw: "摸到新牌", peng: "碰牌演示", gang: "杠牌演示", hu: "胡牌演示"
+        prototypeTitle: "先把游戏做好。", prototypeText: "当前阶段专注四位真人玩家的牌桌、规则引擎和复盘。没有开放 AGC 下注，也没有承诺收益。", prototypeCta: "选择玩法",
+        footerBrand: "胡了麻将 · 原型", footerText: "四川血战到底 · 四人对局"
       },
       en: {
         skip: "Skip to main content", brand: "Hu Mahjong", navRules: "How to play", navAgent: "Deposit and withdraw", navPrototype: "Prototype",
         kicker: "Four-player Mahjong", heroTitleA: "Choose your", heroTitleB: "Mahjong.",
         lead: "Real four-player Mahjong with Ding Que, pung, kong, and hu. Three players can win the same hand. The table comes first.",
-        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "This page shows the table direction. Real-money play is not open.",
-        seatNorth: "North player", thinking: "Thinking", seatWest: "West player", seatEast: "East player", seatSouth: "You", yourTurn: "Your discard",
-        handLabel: "Your hand", missingSuit: "Missing suit: dots",
+        ctaTable: "See the table", ctaRules: "Read the rules", statusStrong: "Prototype in development.", statusText: "Choose Chinese, Japanese, or global Mahjong to enter a lobby. Real-money play is not open.",
         strip1Title: "4 players", strip1Text: "Four real players at one table", strip2Text: "Characters, bamboo, and dots", strip3Title: "Three winners", strip3Text: "Play continues after the first hu", strip4Text: "A table for different players",
         rulesTitle: "The Sichuan game players know", rulesLead: "No lottery mechanics and no five-tile shortcut dressed as Mahjong. Ding Que, pung, kong, and Bloody Battle keep their real rhythm.",
         rule1Title: "Choose a missing suit", rule1Text: "Pick one suit to remove. Every tile from that suit must leave your hand before you can hu.",
@@ -730,17 +545,14 @@
         agentKicker: "Agents only manage deposits and withdrawals", agentTitle: "Real players play. Agents do not.", agentLead: "An agent only manages player deposits and withdrawals. Every draw, discard, pung, kong, and hu is decided by the real player.",
         agentPoint1: "The agent takes no seat and joins no hand", agentPoint2: "The agent cannot see any player hand", agentPoint3: "The agent cannot discard, pung, kong, or hu",
         agentPanelTitle: "The agent deposit and withdrawal task", agentPanelText: "This example shows the deposit and withdrawal structure only. The public interface will follow once the prototype rules settle.",
-        prototypeTitle: "Make the game good first.", prototypeText: "This stage focuses on tables for four real players, the rules engine, and replay. AGC wagering is not open and no return is promised.", prototypeCta: "Back to the table",
-        footerBrand: "Hu Mahjong · Prototype", footerText: "Sichuan Bloody Battle · Four players",
-        discard: "Discarded", draw: "Drew a new tile", peng: "Pung preview", gang: "Kong preview", hu: "Hu preview"
+        prototypeTitle: "Make the game good first.", prototypeText: "This stage focuses on tables for four real players, the rules engine, and replay. AGC wagering is not open and no return is promised.", prototypeCta: "Choose a version",
+        footerBrand: "Hu Mahjong · Prototype", footerText: "Sichuan Bloody Battle · Four players"
       },
       ja: {
         skip: "本文へ移動", brand: "胡了麻将", navRules: "遊び方", navAgent: "入出金", navPrototype: "試作状況",
         kicker: "四人麻雀", heroTitleA: "あなたの", heroTitleB: "麻雀を選ぶ。",
         lead: "本物の四人麻雀。定缺、ポン、カン、和了があり、一局で三人まで勝てます。まず卓をしっかり作ります。",
-        ctaTable: "卓を見る", ctaRules: "ルールを見る", statusStrong: "試作開発中。", statusText: "このページは卓の方向性を示すもので、金銭を賭ける対局は開いていません。",
-        seatNorth: "北のプレイヤー", thinking: "考え中", seatWest: "西のプレイヤー", seatEast: "東のプレイヤー", seatSouth: "あなた", yourTurn: "あなたの打牌",
-        handLabel: "あなたの手牌", missingSuit: "定缺：筒子",
+        ctaTable: "卓を見る", ctaRules: "ルールを見る", statusStrong: "試作開発中。", statusText: "中国、日本、世界麻雀から選んでロビーへ進めます。金銭を賭ける対局は開いていません。",
         strip1Title: "4人", strip1Text: "本物のプレイヤー四人の卓", strip2Text: "萬子、索子、筒子", strip3Title: "三人和了", strip3Text: "一人目が和了しても対局は続く", strip4Text: "異なるプレイヤーのための卓",
         rulesTitle: "四川で親しまれた打ち方", rulesLead: "抽選のような仕組みや、五枚だけの簡略版を麻雀とは呼びません。定缺、ポン、カン、血戦到底の流れを保ちます。",
         rule1Title: "まず定缺", rule1Text: "不要な一色を選びます。和了する前に、その色をすべて切り終える必要があります。",
@@ -749,9 +561,8 @@
         agentKicker: "Agentは入出金だけ", agentTitle: "打つのは本物のプレイヤー。Agentは打ちません。", agentLead: "Agentの仕事はプレイヤーの入金と出金を管理することだけです。ツモ、打牌、ポン、カン、和了はすべて本物のプレイヤーが決めます。",
         agentPoint1: "Agentは席に座らず、対局にも参加しません", agentPoint2: "Agentはどのプレイヤーの手牌も見られません", agentPoint3: "Agentは打牌、ポン、カン、和了ができません",
         agentPanelTitle: "Agentの入出金作業", agentPanelText: "これは入出金構造の例です。公開インターフェースは試作ルールが固まってから案内します。",
-        prototypeTitle: "まずゲームを良くする。", prototypeText: "現在は本物のプレイヤー四人の卓、ルールエンジン、牌譜に集中しています。AGCを賭ける対局は開いておらず、収益の約束もありません。", prototypeCta: "卓へ戻る",
-        footerBrand: "胡了麻将 · 試作", footerText: "四川血戦到底 · 四人対局",
-        discard: "打牌しました", draw: "新しい牌をツモりました", peng: "ポンの表示", gang: "カンの表示", hu: "和了の表示"
+        prototypeTitle: "まずゲームを良くする。", prototypeText: "現在は本物のプレイヤー四人の卓、ルールエンジン、牌譜に集中しています。AGCを賭ける対局は開いておらず、収益の約束もありません。", prototypeCta: "ルールを選ぶ",
+        footerBrand: "胡了麻将 · 試作", footerText: "四川血戦到底 · 四人対局"
       }
     };
 
@@ -775,7 +586,7 @@
 
     const modes = {
       china: {
-        tileCount: "108", center: "胡", actions: ["碰", "杠", "胡"],
+        tileCount: "108",
         code: `{
   "task": "manage_deposit_withdraw",
   "mode": "china_sichuan",
@@ -787,31 +598,31 @@
 }`,
         zh: {
           lead: "真正的四人麻将。定缺、碰、杠、胡，一局可以有三位赢家。先把牌桌做好，再谈其他。",
-          cta: "进入中国麻将大厅", handDetail: "定缺：筒", tileText: "万、条、筒三门牌",
+          cta: "进入中国麻将大厅", tileText: "万、条、筒三门牌",
           featureTitle: "三家胡", featureText: "第一位胡牌后牌局继续",
           rulesTitle: "熟悉的四川打法", rulesLead: "不把麻将改成抽奖，也不把五张牌包装成麻将。这里保留定缺、碰杠和血战到底的核心节奏。",
           rules: [["缺", "先定缺", "开局选择一门不要的牌。胡牌前必须把这一门全部打掉。"], ["碰", "碰杠抢节奏", "没有吃牌。碰和杠会改变出牌顺序，也会立刻影响分数。"], ["胡", "血战到底", "一位玩家胡牌后，其余三家继续。直到三家胡牌或牌墙摸完。"]],
-          footer: "四川血战到底 · 四人对局", actionStatus: ["碰牌演示", "杠牌演示", "胡牌演示"]
+          footer: "四川血战到底 · 四人对局"
         },
         en: {
           lead: "Real four-player Mahjong with Ding Que, pung, kong, and hu. Three players can win the same hand. The table comes first.",
-          cta: "Enter the Chinese lobby", handDetail: "Missing suit: dots", tileText: "Characters, bamboo, and dots",
+          cta: "Enter the Chinese lobby", tileText: "Characters, bamboo, and dots",
           featureTitle: "Three winners", featureText: "Play continues after the first hu",
           rulesTitle: "The Sichuan game players know", rulesLead: "No lottery mechanics and no five-tile shortcut dressed as Mahjong. Ding Que, pung, kong, and Bloody Battle keep their real rhythm.",
           rules: [["缺", "Choose a missing suit", "Pick one suit to remove. Every tile from that suit must leave your hand before you can hu."], ["碰", "Pung and kong set the pace", "There is no chow. Pung and kong change the turn order and affect the score at once."], ["胡", "Bloody Battle", "After one player wins, the other three keep playing until three have won or the wall runs out."]],
-          footer: "Sichuan Bloody Battle · Four players", actionStatus: ["Pung preview", "Kong preview", "Hu preview"]
+          footer: "Sichuan Bloody Battle · Four players"
         },
         ja: {
           lead: "本物の四人麻雀。定缺、ポン、カン、和了があり、一局で三人まで勝てます。まず卓をしっかり作ります。",
-          cta: "中国麻雀のロビーへ", handDetail: "定缺：筒子", tileText: "萬子、索子、筒子",
+          cta: "中国麻雀のロビーへ", tileText: "萬子、索子、筒子",
           featureTitle: "三人和了", featureText: "一人目が和了しても対局は続く",
           rulesTitle: "四川で親しまれた打ち方", rulesLead: "抽選のような仕組みや、五枚だけの簡略版を麻雀とは呼びません。定缺、ポン、カン、血戦到底の流れを保ちます。",
           rules: [["缺", "まず定缺", "不要な一色を選びます。和了する前に、その色をすべて切り終える必要があります。"], ["碰", "ポンとカンで流れを変える", "チーはありません。ポンとカンは手番を変え、点数にもすぐ影響します。"], ["胡", "血戦到底", "一人が和了しても残りの三人は続けます。三人が和了するか、山が尽きるまで戦います。"]],
-          footer: "四川血戦到底 · 四人対局", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"]
+          footer: "四川血戦到底 · 四人対局"
         }
       },
       japan: {
-        tileCount: "136", center: "和", actions: ["ポン", "カン", "ロン"],
+        tileCount: "136",
         code: `{
   "task": "manage_deposit_withdraw",
   "mode": "japan_riichi",
@@ -823,31 +634,31 @@
 }`,
         zh: {
           lead: "日本立直麻将保留役种、宝牌、振听和防守。读牌与取舍，决定一局的走向。",
-          cta: "进入日本麻将大厅", handDetail: "立直：未宣言", tileText: "数牌、风牌与三元牌",
+          cta: "进入日本麻将大厅", tileText: "数牌、风牌与三元牌",
           featureTitle: "立直", featureText: "听牌后宣言，换取更高收益与风险",
           rulesTitle: "立直麻将的攻守", rulesLead: "和牌必须有役。宝牌提高打点，振听限制荣和，弃牌顺序会暴露每一家的危险程度。",
           rules: [["立", "立直宣言", "门清听牌时可以宣言立直。之后手牌锁定，但和牌价值提高。"], ["宝", "宝牌与役种", "宝牌只加番，不构成役。没有役就不能和牌。"], ["守", "振听与防守", "自己打过的听牌不能荣和。面对立直时，安全牌选择同样重要。"]],
-          footer: "日本立直麻将 · 四人对局", actionStatus: ["碰牌演示", "杠牌演示", "荣和演示"]
+          footer: "日本立直麻将 · 四人对局"
         },
         en: {
           lead: "Japanese Riichi Mahjong keeps yaku, dora, furiten, and defence at the centre. Reading discards decides the hand.",
-          cta: "Enter the Japanese lobby", handDetail: "Riichi: not declared", tileText: "Suits, winds, and dragons",
+          cta: "Enter the Japanese lobby", tileText: "Suits, winds, and dragons",
           featureTitle: "Riichi", featureText: "Declare tenpai for more value and more risk",
           rulesTitle: "Attack and defence in Riichi", rulesLead: "A winning hand needs a yaku. Dora raise value, furiten limits ron, and every discard tells a story.",
           rules: [["立", "Declare riichi", "A closed tenpai hand can declare riichi. The hand locks, but its value rises."], ["宝", "Dora and yaku", "Dora add han but do not form a yaku. Without a yaku, the hand cannot win."], ["守", "Furiten and defence", "You cannot ron a tile you discarded. Against riichi, safe tiles matter as much as speed."]],
-          footer: "Japanese Riichi Mahjong · Four players", actionStatus: ["Pon preview", "Kan preview", "Ron preview"]
+          footer: "Japanese Riichi Mahjong · Four players"
         },
         ja: {
           lead: "リーチ、役、ドラ、フリテン、守備を中心にした日本麻雀。捨て牌の読みが一局を決めます。",
-          cta: "日本麻雀のロビーへ", handDetail: "リーチ：未宣言", tileText: "数牌、風牌、三元牌",
+          cta: "日本麻雀のロビーへ", tileText: "数牌、風牌、三元牌",
           featureTitle: "リーチ", featureText: "聴牌を宣言し、打点と危険を引き受ける",
           rulesTitle: "リーチ麻雀の攻守", rulesLead: "和了には役が必要です。ドラは打点を上げ、フリテンはロンを制限し、捨て牌は各家の危険度を示します。",
           rules: [["立", "リーチ宣言", "門前聴牌でリーチできます。手牌は固定されますが、和了の価値が上がります。"], ["宝", "ドラと役", "ドラは翻を増やしますが役にはなりません。役がなければ和了できません。"], ["守", "フリテンと守備", "自分が捨てた待ち牌ではロンできません。リーチに対しては安全牌の選択も重要です。"]],
-          footer: "リーチ麻雀 · 四人対局", actionStatus: ["ポンの表示", "カンの表示", "ロンの表示"]
+          footer: "リーチ麻雀 · 四人対局"
         }
       },
       global: {
-        tileCount: "144", center: "和", actions: ["碰", "杠", "和"],
+        tileCount: "144",
         code: `{
   "task": "manage_deposit_withdraw",
   "mode": "global_mcr",
@@ -859,83 +670,31 @@
 }`,
         zh: {
           lead: "全球版采用国际竞赛规则。144 张牌包含花牌，番种丰富，和牌至少需要 8 番。",
-          cta: "进入全球麻将大厅", handDetail: "起和：8 番", tileText: "数牌、字牌与花牌",
+          cta: "进入全球麻将大厅", tileText: "数牌、字牌与花牌",
           featureTitle: "8 番起和", featureText: "先凑够番数，再完成和牌",
           rulesTitle: "为世界玩家统一规则", rulesLead: "国际竞赛规则保留吃、碰、杠与丰富番种。不同地区的玩家坐到同一张桌上时，判定标准保持一致。",
           rules: [["花", "144 张牌", "三门数牌、风牌、三元牌，再加春夏秋冬与梅兰竹菊。"], ["吃", "吃碰杠齐全", "可以吃上家的牌，也可以碰和杠。副露会改变番种组合。"], ["番", "至少 8 番", "和牌牌型需要达到 8 番。花牌番不计入起和番数。"]],
-          footer: "全球麻将 · 国际竞赛规则", actionStatus: ["碰牌演示", "杠牌演示", "和牌演示"]
+          footer: "全球麻将 · 国际竞赛规则"
         },
         en: {
           lead: "The global table uses Mahjong Competition Rules. All 144 tiles are in play, including flowers, and a win needs at least 8 fan.",
-          cta: "Enter the global lobby", handDetail: "Minimum: 8 fan", tileText: "Suits, honours, and flowers",
+          cta: "Enter the global lobby", tileText: "Suits, honours, and flowers",
           featureTitle: "8 fan minimum", featureText: "Build enough fan before winning",
           rulesTitle: "One rule set for the world", rulesLead: "Mahjong Competition Rules keep chow, pung, kong, and a wide range of scoring patterns, so players from different regions share one standard.",
           rules: [["花", "144 tiles", "Three suits, winds, dragons, four seasons, and four flowers."], ["吃", "Chow, pung, and kong", "Claim chow from the player before you, or pung and kong from any discard. Open melds change the scoring path."], ["番", "At least 8 fan", "The winning pattern must reach 8 fan. Flower fan does not count toward the minimum."]],
-          footer: "Global Mahjong · Competition Rules", actionStatus: ["Pung preview", "Kong preview", "Hu preview"]
+          footer: "Global Mahjong · Competition Rules"
         },
         ja: {
           lead: "世界版は国際競技ルールを採用します。花牌を含む144枚を使い、和了には最低8翻が必要です。",
-          cta: "世界麻雀のロビーへ", handDetail: "和了条件：8翻", tileText: "数牌、字牌、花牌",
+          cta: "世界麻雀のロビーへ", tileText: "数牌、字牌、花牌",
           featureTitle: "8翻から和了", featureText: "翻数を満たしてから和了する",
           rulesTitle: "世界のプレイヤーに一つのルール", rulesLead: "国際競技ルールではチー、ポン、カンと多くの役を使います。地域が違っても、同じ基準で対局できます。",
           rules: [["花", "144枚", "三色の数牌、風牌、三元牌に、季節牌と花牌が加わります。"], ["吃", "チー、ポン、カン", "上家からチーでき、捨て牌からポンやカンもできます。副露で役の組み立てが変わります。"], ["番", "最低8翻", "和了形は8翻以上が必要です。花牌の翻は最低条件に数えません。"]],
-          footer: "世界麻雀 · 国際競技ルール", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"]
+          footer: "世界麻雀 · 国際競技ルール"
         }
       }
     };
 
-    const tiles = [
-      ["二", "万", "red"], ["三", "万", "red"], ["四", "万", "red"],
-      ["五", "万", "red"], ["六", "万", "red"], ["七", "万", "red"],
-      ["三", "条", "green"], ["四", "条", "green"], ["五", "条", "green"],
-      ["六", "条", "green"], ["七", "条", "green"], ["八", "条", "green"],
-      ["九", "条", "green"]
-    ];
-    const draws = [
-      ["八", "万", "red"], ["二", "条", "green"], ["九", "万", "red"],
-      ["一", "万", "red"], ["九", "条", "green"], ["五", "条", "green"]
-    ];
-    let language = "zh";
-    let selectedMode = "china";
-    let drawIndex = 0;
-    const hand = document.getElementById("hand");
-    const discards = document.getElementById("discards");
-    const status = document.getElementById("tableStatus");
-    let statusTimer;
-
-    function tileMarkup(tile) {
-      return tile[0] + "<small>" + tile[1] + "</small>";
-    }
-    function renderHand() {
-      hand.innerHTML = "";
-      tiles.forEach((tile, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "tile " + tile[2];
-        button.innerHTML = tileMarkup(tile);
-        button.setAttribute("aria-label", tile[0] + tile[1]);
-        button.addEventListener("click", () => discardTile(index));
-        hand.appendChild(button);
-      });
-    }
-    function showStatus(message) {
-      status.textContent = message;
-      status.classList.add("show");
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(() => status.classList.remove("show"), 2200);
-    }
-    function discardTile(index) {
-      const discarded = tiles[index];
-      const span = document.createElement("span");
-      span.className = "tile " + discarded[2];
-      span.innerHTML = tileMarkup(discarded);
-      discards.appendChild(span);
-      while (discards.children.length > 12) discards.removeChild(discards.firstElementChild);
-      tiles[index] = draws[drawIndex % draws.length];
-      drawIndex += 1;
-      renderHand();
-      showStatus(copy[language].discard + " " + discarded[0] + discarded[1] + " · " + copy[language].draw);
-    }
     function renderMode() {
       const mode = modes[selectedMode];
       const local = mode[language];
@@ -949,8 +708,6 @@
       document.getElementById("modeLead").textContent = local.lead;
       document.getElementById("modeCta").textContent = local.cta;
       document.getElementById("modeCta").href = selectedMode + ".html";
-      document.getElementById("centerMark").textContent = mode.center;
-      document.getElementById("handDetail").textContent = local.handDetail;
       document.getElementById("tileCount").textContent = mode.tileCount;
       document.getElementById("tileText").textContent = local.tileText;
       document.getElementById("featureTitle").textContent = local.featureTitle;
@@ -964,11 +721,6 @@
       });
       document.getElementById("agentCode").textContent = mode.code;
       document.getElementById("footerText").textContent = local.footer;
-      document.querySelectorAll("[data-action]").forEach((button, index) => {
-        button.textContent = mode.actions[index];
-        button.setAttribute("aria-label", mode.actions[index]);
-        button.classList.toggle("compact", mode.actions[index].length > 1);
-      });
       const nativeName = modeLabels[language][selectedMode + "Native"];
       document.title = language === "en" ? "Hu Mahjong · " + nativeName : "胡了麻将 · " + nativeName;
     }
@@ -996,13 +748,8 @@
           localStorage.setItem("mahjongLanguage", language);
         } catch (error) {}
         renderMode();
-        showStatus(modeLabels[language][selectedMode + "Name"] + " · " + modeLabels[language][selectedMode + "Native"]);
       });
     });
-    document.querySelectorAll("[data-action]").forEach((button, index) => {
-      button.addEventListener("click", () => showStatus(modes[selectedMode][language].actionStatus[index]));
-    });
-    renderHand();
     const initialLanguage = new URLSearchParams(window.location.search).get("lang") || (() => {
       try { return localStorage.getItem("mahjongLanguage"); } catch (error) { return null; }
     })();
