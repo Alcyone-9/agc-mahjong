@@ -805,3 +805,12 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
   .balance-row { grid-template-columns: 1fr; }
   .stake-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Bot simulator */
+.seat.bot-ready { border-color: #7ee2a8; box-shadow: 0 0 0 3px rgba(126,226,168,.22), 0 0 28px rgba(126,226,168,.28); }
+.seat.bot-empty { opacity: .48; filter: grayscale(.5); }
+.simulator-panel { display: block; }
+.simulator-log { margin: .6rem 0 0; padding-left: 1.2rem; max-height: 240px; overflow: auto; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+.simulator-log li:first-child { color: #f2cf83; font-weight: 800; }
+.discard-pop { animation: discard-pop .35s ease both; }
+@keyframes discard-pop { from { transform: translateY(-14px) scale(.82); opacity: 0; } to { transform: none; opacity: 1; } }
