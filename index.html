@@ -471,7 +471,8 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
-      .auth-panel { margin-top: 1.35rem; padding: 1rem; border: 1px solid rgba(214,168,75,.35); border-radius: 18px; background: rgba(0,0,0,.18); }
+      .auth-panel [hidden] { display: none !important; }
+    .auth-panel { margin-top: 1.35rem; padding: 1rem; border: 1px solid rgba(214,168,75,.35); border-radius: 18px; background: rgba(0,0,0,.18); }
     .auth-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
     .auth-row input { flex: 1 1 240px; padding: .8rem 1rem; border-radius: 999px; border: 1px solid rgba(214,168,75,.45); background: rgba(0,0,0,.28); color: inherit; font: inherit; font-weight: 800; }
     .auth-note { color: var(--muted); margin: .65rem 0 0; }
@@ -518,8 +519,8 @@
         </div>
         <div class="auth-panel" id="authPanel">
           <div class="auth-row" id="guestAuth">
-            <input id="agentIdInput" type="text" value="solvadrienne.ai" aria-label="Agent ID name">
-            <button class="btn btn-primary" type="button" id="loginButton">Login solvadrienne.ai</button>
+            <input id="agentIdInput" type="text" placeholder="Type your Agent ID (name.ai / 0x...)" aria-label="Type your Agent ID">
+            <button class="btn btn-primary" type="button" id="loginButton">Login</button>
           </div>
           <div class="auth-row" id="memberAuth" hidden>
             <strong id="loggedAgent"></strong>
@@ -995,8 +996,8 @@
         : "Guests can browse freely. Login signs the contract with your Agent ID. Deposit is optional after login.";
     }
     document.getElementById("agentIdInput").addEventListener("input", (event) => {
-      const name = event.target.value.trim() || "solvadrienne.ai";
-      document.getElementById("loginButton").textContent = "Login " + name;
+      const name = event.target.value.trim();
+      document.getElementById("loginButton").textContent = name ? "Login " + name : "Login";
     });
     document.getElementById("loginButton").addEventListener("click", () => {
       const name = document.getElementById("agentIdInput").value.trim();
