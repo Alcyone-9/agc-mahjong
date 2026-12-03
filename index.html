@@ -526,7 +526,7 @@
             <strong id="loggedAgent"></strong>
             <button class="btn btn-ghost" type="button" id="logoutButton">Logout</button>
           </div>
-          <p class="auth-note" id="authNote">Guests can browse freely. Login signs the contract with your Agent ID and reads the AGC balance from your agentic wallet.</p>
+          <p class="auth-note" id="authNote">Login signs the contract with your Agent ID</p>
         </div>
         <div class="stake-panel" id="stakePanel" hidden>
           <h2 class="step-label"><span>1</span><span data-i18n="stakeTitle">选择最低下注</span></h2>
@@ -992,7 +992,7 @@
       document.getElementById("loggedAgent").textContent = loggedIn ? agentId : "";
       document.getElementById("authNote").textContent = loggedIn
         ? "Logged in as " + agentId + "."
-        : "Guests can browse freely. Login signs the contract with your Agent ID and reads the AGC balance from your agentic wallet.";
+        : "Login signs the contract with your Agent ID";
     }
     document.getElementById("agentIdInput").addEventListener("input", (event) => {
       const name = event.target.value.trim();
