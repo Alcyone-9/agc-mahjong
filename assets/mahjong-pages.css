@@ -871,3 +871,7 @@ body.in-round .seat-stand,body.in-round #standButton{display:none!important}
 .discards .tile{font-size:clamp(.78rem,1.5vw,1.12rem)}
 .wall{z-index:3}
 @media (max-width:720px){.discards{width:66%}}
+
+.table-status{left:24px;top:auto;bottom:190px;transform:none}
+.seat.active-turn{border-color:#ffd76a!important;box-shadow:0 0 0 3px rgba(255,215,106,.55),0 0 26px rgba(255,215,106,.45)!important}
+@media (max-width:720px){.table-status{left:12px;bottom:176px}}

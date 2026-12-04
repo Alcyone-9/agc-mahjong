@@ -547,6 +547,23 @@ if (pageType === "table") {
   let playerId = ""; let playerToken = "";
   try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
   let roomPlayers = [];
+  function updateTurnStatus(){
+    if(!status||!serverGame)return;
+    const turnPlayer=serverGame.players[serverGame.turn];
+    const secs=(until)=>Math.max(0,Math.ceil((until-Date.now())/1000));
+    let label="Round finished";
+    if(serverGame.phase==="claim")label="Claim window · "+secs(serverGame.claimUntil)+"s";
+    else if(serverGame.phase==="discard")label=turnPlayer&&turnPlayer.id===playerId?"Your turn · "+secs(serverGame.turnUntil||Date.now())+"s":(turnPlayer?turnPlayer.name:"Player")+" turn";
+    status.textContent=label;status.classList.add("show");clearTimeout(statusTimer);
+    document.querySelectorAll(".seat").forEach(seat=>seat.classList.remove("active-turn"));
+    if(serverGame.phase!=="finished"&&turnPlayer){
+      const others=serverPlayers.filter(p=>p.id!==playerId);
+      let sel=".seat-bottom";
+      if(turnPlayer.id!==playerId)sel=[".seat-right",".seat-top",".seat-left"][others.findIndex(p=>p.id===turnPlayer.id)]||sel;
+      const seat=document.querySelector(sel);if(seat)seat.classList.add("active-turn");
+    }
+  }
+  window.setInterval(()=>{if(serverGame&&serverGame.phase!=="finished")updateTurnStatus();},500);
   function renderRoom(data){
     if(!data)return;
     if(serverGame&&serverGame.phase!=="finished"&&(!data.game||data.game.discards.length<serverGame.discards.length))return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
@@ -559,7 +576,7 @@ if (pageType === "table") {
       gameStarted=serverGame.phase!=="finished"; isWaitingNextRound=false;
       if(discards){discards.innerHTML="";serverGame.discards.slice(-27).forEach(d=>{const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);discards.appendChild(span);});}
       const turnPlayer=serverGame.players[serverGame.turn];
-      showStatus(serverGame.phase==="finished"?"Round finished":serverGame.phase==="claim"?"Claim window":turnPlayer&&turnPlayer.id===playerId?"Your turn":"Waiting for "+(turnPlayer?turnPlayer.name:"player"));
+      updateTurnStatus();
       claimControls.hidden=!(serverGame.phase==="claim"&&serverGame.lastDiscard&&serverGame.lastDiscard.by!==playerId)&&!(pageMode==="japan"&&serverGame.phase==="discard"&&turnPlayer&&turnPlayer.id===playerId);
       if(serverGame.phase==="finished"&&serverGame.results){winnerPopup.innerHTML="<strong>Result</strong>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}
       renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&meGame.missingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};text("handDetail",(language==="en"?"Missing suit: ":language==="ja"?"欠色：":"定缺：")+suitNames[language][meGame.missingSuit]);}
