@@ -1054,3 +1054,5 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .result-hand{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px}.result-hand .tile{width:26px;height:36px;font-size:.78rem}
 .pond-top{top:29%}
 .meld-top{top:168px}
+.seat-left,.seat-right{width:92px;flex-direction:column;gap:4px;padding:8px 6px;text-align:center;border-radius:16px}
+.seat-left .avatar,.seat-right .avatar{width:32px;height:32px}
