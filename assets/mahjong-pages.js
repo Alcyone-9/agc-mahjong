@@ -546,7 +546,7 @@ if (pageType === "table") {
   try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
   let roomPlayers = [];
   function renderRoom(data){
-    if(!data)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished");
+    if(!data)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
     const info=document.getElementById("tableInfo"); if(info){info.dataset.players=String(roomPlayers.length); info.dataset.status=serverGame&&serverGame.phase!=="finished"?"playing":roomPlayers.length>=4?"full":"waiting";}
     text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
     const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}
@@ -561,7 +561,7 @@ if (pageType === "table") {
       if(serverGame.phase==="finished"&&serverGame.results){winnerPopup.innerHTML="<strong>Result</strong>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}
       renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&meGame.missingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};text("handDetail",(language==="en"?"Missing suit: ":language==="ja"?"欠色：":"定缺：")+suitNames[language][meGame.missingSuit]);}
     } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
-    renderStake(); if(serverGame&&serverGame.phase!=="finished"){text("infoStatus","Playing");text("panelSeatStatus","Playing");}
+    renderStake(); if(serverGame&&serverGame.phase!=="finished"){text("infoStatus","Playing");text("panelSeatStatus","Playing"); if(document.body.classList.contains("in-round"))text("seatSouthStatus","Playing");}
   }
   async function roomRequest(action,extra={}){
     try{

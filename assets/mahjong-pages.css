@@ -863,3 +863,5 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 /* No tiles before a round starts; hand stays clickable while playing */
 body:not(.has-game) .hand,body:not(.has-game) .hand-label,body:not(.has-game) .discards,body:not(.has-game) .actions,body:not(.has-game) .wall{display:none!important}
 body.is-playing .hand,body.is-playing .actions,body.is-playing .claim-controls{pointer-events:auto!important;opacity:1!important}
+
+body.in-round .seat-stand,body.in-round #standButton{display:none!important}
