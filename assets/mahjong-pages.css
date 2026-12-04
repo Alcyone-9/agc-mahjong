@@ -1056,3 +1056,6 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .meld-top{top:168px}
 .seat-left,.seat-right{width:92px;flex-direction:column;gap:4px;padding:8px 6px;text-align:center;border-radius:16px}
 .seat-left .avatar,.seat-right .avatar{width:32px;height:32px}
+.seat-left,.seat-right{width:auto;flex-direction:row;gap:.55rem;padding:.45rem .75rem .45rem .45rem;text-align:left;border-radius:999px}
+.seat-left{transform:translateY(-50%) rotate(-90deg)}
+.seat-right{transform:translateY(-50%) rotate(90deg)}
