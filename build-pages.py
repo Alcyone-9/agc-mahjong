@@ -141,7 +141,7 @@ def lobby_page(mode, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{data["name"]}大厅，选择一张真人牌桌。">
   <title>{data["title"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room36">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room37">
 </head>
 <body data-page="lobby" data-mode="{mode}">
 {header("index.html", "backHome", "返回首页")}
@@ -172,7 +172,7 @@ def lobby_page(mode, data):
       <span>{data["native"]} · 四位真人玩家</span>
     </div>
   </footer>
-  <script src="assets/mahjong-pages.js?v=room41"></script>
+  <script src="assets/mahjong-pages.js?v=room42"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
@@ -198,7 +198,7 @@ def table_page(mode, data, index, table):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{zh}，{data["native"]}真人牌桌。">
   <title>{zh} · {data["native"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room36">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room37">
 </head>
 <body class="table-page" data-page="table" data-mode="{mode}">
 {header(f"{mode}.html", "backLobby", "返回大厅")}
@@ -219,6 +219,7 @@ def table_page(mode, data, index, table):
           <button class="action" type="button" data-action="peng">碰</button>
           <button class="action" type="button" data-action="gang">杠</button>
           <button class="action hu" type="button" data-action="hu">胡</button>
+          <button class="action pass" type="button" data-action="pass">过</button>
         </div>
         <div class="hand-zone">
           <div class="hand-label">
@@ -267,7 +268,7 @@ def table_page(mode, data, index, table):
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room41"></script>
+  <script src="assets/mahjong-pages.js?v=room42"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>

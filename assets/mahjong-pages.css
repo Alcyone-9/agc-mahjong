@@ -1009,3 +1009,11 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 
 .action[hidden]{display:none!important}
 .action:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.55)}
+
+.actions{right:16px;bottom:150px;gap:10px;z-index:30}
+.action{width:62px;height:62px;font-size:1.25rem}
+.action.pass{background:#7a1f2b}
+.action:disabled{opacity:.28;background:rgba(10,35,28,.35);color:rgba(255,255,255,.72);filter:none;box-shadow:none}
+.action.legal{opacity:1;box-shadow:0 0 0 2px rgba(255,215,106,.9),0 0 24px rgba(255,215,106,.75);animation:actionGlow 1s ease-in-out infinite alternate}
+@keyframes actionGlow{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (max-width:720px){.action{width:52px;height:52px;font-size:1rem}.actions{right:8px;bottom:132px;gap:7px}}

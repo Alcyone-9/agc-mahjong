@@ -350,7 +350,7 @@ function applyLanguage(next) {
   document.querySelectorAll("[data-mode-link]").forEach((link) => {
     link.textContent = copy[link.dataset.modeLink];
   });
-  const actionLabels={zh:{peng:"碰",gang:"杠",hu:"胡"},en:{peng:"Pung",gang:"Kong",hu:"Hu"},ja:{peng:"ポン",gang:"カン",hu:"和了"}}[language];
+  const actionLabels={zh:{peng:"碰",gang:"杠",hu:"胡",pass:"过"},en:{peng:"Pung",gang:"Kong",hu:"Hu",pass:"Pass"},ja:{peng:"ポン",gang:"カン",hu:"和了",pass:"パス"}}[language];
   document.querySelectorAll("[data-action]").forEach((button)=>{if(actionLabels[button.dataset.action])button.textContent=actionLabels[button.dataset.action];});
 
   if (pageType === "lobby") {
@@ -417,18 +417,7 @@ function applyLanguage(next) {
     };
     const tableMatch = window.location.pathname.match(/-table-(\d+)(?:\.html)?$/);
     text("centerMark", tableMatch ? tableMarks[pageMode][Number(tableMatch[1]) - 1] : mode.center);
-    function updateActionButtons(){
-    document.querySelectorAll("[data-action]").forEach((button)=>{
-      const act=button.dataset.action;
-      button.hidden=act==="peng"||!serverGame||serverGame.phase==="claim";
-      button.disabled=act==="gang"?!mySelfActions.includes("kong"):act==="hu"?!mySelfActions.includes("hu"):true;
-    });
-  }
-  document.querySelectorAll("[data-action]").forEach((button, index) => {
-      button.textContent = mode.actions[index];
-      button.setAttribute("aria-label", mode.actions[index]);
-      button.classList.toggle("compact", mode.actions[index].length > 1);
-    });
+
     document.title = name + " · " + local.native;
   }
   renderStake();
@@ -516,12 +505,21 @@ if (pageType === "table") {
   function updateActionButtons(){
     document.querySelectorAll("[data-action]").forEach((button)=>{
       const act=button.dataset.action;
-      button.hidden=act==="peng"||!serverGame||serverGame.phase==="claim";
-      button.disabled=act==="gang"?!mySelfActions.includes("kong"):act==="hu"?!mySelfActions.includes("hu"):true;
+      button.hidden=!serverGame||serverGame.phase==="finished";
+      let legal=false;
+      if(serverGame&&serverGame.phase==="claim")legal=myClaimActions.includes(act==="peng"?"pung":act==="gang"?"claimKong":act);
+      else if(serverGame&&serverGame.phase==="discard")legal=(act==="gang"&&mySelfActions.includes("kong"))||(act==="hu"&&mySelfActions.includes("hu"));
+      button.disabled=!legal;
+      button.classList.toggle("legal",legal);
     });
   }
-  document.querySelectorAll("[data-action]").forEach((button, index) => {
-    button.addEventListener("click", () => { if(!serverGame){showStatus(modes[pageMode][language].actionStatus[index]);return;} const acts=pageMode==="china"?["pung","claimKong","hu"]:["pung","claimKong","hu"]; roomRequest(serverGame.phase==="discard"&&index===1?"kong":acts[index]); });
+  document.querySelectorAll("[data-action]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if(!serverGame||button.disabled)return;
+      const act=button.dataset.action;
+      const request=serverGame.phase==="claim"?(act==="peng"?"pung":act==="gang"?"claimKong":act):(act==="gang"?"kong":act);
+      roomRequest(request);
+    });
   });
   const prizePanel=document.createElement("div");prizePanel.className="prize-panel";prizePanel.innerHTML='<span class="prize-coin">AGC</span><span class="prize-label"></span><strong class="prize-amount"></strong><small class="prize-detail"></small>';
   const prizeHost=document.querySelector(".big-table");if(prizeHost)prizeHost.appendChild(prizePanel);
@@ -538,6 +536,7 @@ if (pageType === "table") {
   (pageMode==="china"?[["pung","Pung"],["claimKong","Kong"],["hu","Hu"],["pass","Pass"]]:[["chow","Chow"],["pung","Pung"],["claimKong","Kong"],["hu","Hu"],["pass","Pass"]]).forEach(([act,label])=>{const b=document.createElement("button");b.type="button";b.dataset.claimAction=act;b.textContent=label;b.addEventListener("click",()=>roomRequest(act));claimButtons.appendChild(b);});
   const stageEl=document.querySelector(".table-stage");const bigTableForClaim=document.querySelector(".big-table");if(bigTableForClaim)bigTableForClaim.appendChild(claimControls);else if(stageEl)stageEl.appendChild(claimControls);
   function updateClaimPanel(){
+    claimControls.hidden=true;return;
     if(!serverGame||serverGame.phase!=="claim"||!serverGame.lastDiscard||serverGame.lastDiscard.by===playerId){claimControls.hidden=true;return;}
     const tile=serverGame.lastDiscard.tile,label=tileLabel(tile),discarder=serverGame.players.find(p=>p.id===serverGame.lastDiscard.by);
     const tileEl=claimControls.querySelector(".claim-tile");tileEl.className="claim-tile tile "+label[2];tileEl.innerHTML=tileMarkup(label);
