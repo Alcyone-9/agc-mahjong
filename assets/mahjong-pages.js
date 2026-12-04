@@ -1,6 +1,6 @@
 const labels = {
   zh: {
-    brand: "胡了麻将", backHome: "返回首页", backLobby: "返回大厅",
+    brand: "AGC麻将", backHome: "返回首页", backLobby: "返回大厅",
     china: "中国麻将", japan: "日本麻将", global: "全球麻将",
     tables: "张牌桌", players: "位玩家", waiting: "等待玩家", playing: "对局中", full: "已满座",
     points: "积分", fast: "快速桌", normal: "普通桌", relaxed: "休闲桌",
@@ -29,7 +29,7 @@ const labels = {
     minimumPlayers: "最低开局人数", twoPlayers: "2 位真人玩家", ready: "可以开局", waitingOneMore: "等待第 2 位玩家", seatFull: "座位已满，不能入座。请等待空位。", waitingNextRound: "已入座，等待下一局开始。", historySatNextRound: "入座并等待下一局", readyButton: "准备", cancelReady: "取消准备", seatedNotReady: "已入座，尚未准备", readyWaitingOpponent: "已准备，等待对手准备", betPlaced: "最低下注已锁定。按下准备后等待对手。", historyReady: "已准备", historyCancelReady: "取消准备", waitingReady: "等待玩家准备", countdownJoin: "已有 2 位玩家准备。第三、第四位玩家可在倒计时内准备加入", seconds: "秒", roundStarting: "倒计时结束，准备好的玩家开始本局。下一局需要重新准备。", autoStood: "倒计时结束时尚未准备，已自动站起并释放座位。", historyAutoStood: "未准备，自动站起"
   },
   en: {
-    brand: "Hu Mahjong", backHome: "Back home", backLobby: "Back to lobby",
+    brand: "AGC Mahjong", backHome: "Back home", backLobby: "Back to lobby",
     china: "Chinese Mahjong", japan: "Japanese Mahjong", global: "American Mahjong",
     tables: "tables", players: "players", waiting: "Waiting", playing: "Playing", full: "Full",
     points: "points", fast: "Fast table", normal: "Normal table", relaxed: "Relaxed table",
@@ -58,7 +58,7 @@ const labels = {
     minimumPlayers: "Minimum to start", twoPlayers: "2 real players", ready: "Ready to start", waitingOneMore: "Waiting for a second player", seatFull: "All seats are full. You can sit only when a seat opens.", waitingNextRound: "Seated. You will play when the next round starts.", historySatNextRound: "Sat down for the next round", readyButton: "Ready", cancelReady: "Cancel Ready", seatedNotReady: "Seated, not ready", readyWaitingOpponent: "Ready, waiting for opponent", betPlaced: "Minimum bet placed. Press Ready and wait for an opponent.", historyReady: "Ready", historyCancelReady: "Cancelled Ready", waitingReady: "Waiting for players to ready", countdownJoin: "2 players are ready. Players 3 and 4 may ready during the countdown", seconds: "seconds", roundStarting: "Countdown finished. Ready players start this round. Everyone must ready again next round.", autoStood: "Not ready when the countdown ended. You stood automatically and released the seat.", historyAutoStood: "Auto-stood for not readying"
   },
   ja: {
-    brand: "胡了麻将", backHome: "ホームへ戻る", backLobby: "ロビーへ戻る",
+    brand: "AGC麻将", backHome: "ホームへ戻る", backLobby: "ロビーへ戻る",
     china: "中国麻雀", japan: "日本麻雀", global: "世界麻雀",
     tables: "卓", players: "人", waiting: "対局待ち", playing: "対局中", full: "満席",
     points: "点", fast: "早卓", normal: "通常卓", relaxed: "ゆったり卓",

@@ -85,9 +85,9 @@ def stake_panel():
 def header(back_href, back_key, back_text):
     return f'''  <header>
     <div class="wrap nav">
-      <a class="brand" href="index.html" aria-label="胡了麻将">
-        <img class="brand-logo" src="assets/mahjong-logo.webp" alt="Hu Mahjong logo" width="48" height="48">
-        <span><span data-i18n="brand">胡了麻将</span><small>PLAY REAL. WIN AGC.</small></span>
+      <a class="brand" href="index.html" aria-label="AGC麻将">
+        <img class="brand-logo" src="assets/mahjong-logo.webp" alt="AGC Mahjong logo" width="48" height="48">
+        <span><span data-i18n="brand">AGC麻将</span><small>PLAY REAL. WIN AGC.</small></span>
       </a>
       <div class="nav-actions">
         <a class="back-link" href="{back_href}" data-preserve-stake data-i18n="{back_key}">{back_text}</a>
@@ -139,7 +139,7 @@ def lobby_page(mode, data):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="胡了麻将{data["name"]}大厅，选择一张真人牌桌。">
+  <meta name="description" content="AGC麻将{data["name"]}大厅，选择一张真人牌桌。">
   <title>{data["title"]}</title>
   <link rel="stylesheet" href="assets/mahjong-pages.css?v=room49">
 </head>
@@ -168,11 +168,11 @@ def lobby_page(mode, data):
   </main>
   <footer>
     <div class="wrap footer-row">
-      <span data-i18n="brand">胡了麻将</span>
+      <span data-i18n="brand">AGC麻将</span>
       <span>{data["native"]} · 四位真人玩家</span>
     </div>
   </footer>
-  <script src="assets/mahjong-pages.js?v=room52"></script>
+  <script src="assets/mahjong-pages.js?v=room53"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
@@ -196,7 +196,7 @@ def table_page(mode, data, index, table):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="胡了麻将{zh}，{data["native"]}真人牌桌。">
+  <meta name="description" content="AGC麻将{zh}，{data["native"]}真人牌桌。">
   <title>{zh} · {data["native"]}</title>
   <link rel="stylesheet" href="assets/mahjong-pages.css?v=room49">
 </head>
@@ -268,7 +268,7 @@ def table_page(mode, data, index, table):
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room52"></script>
+  <script src="assets/mahjong-pages.js?v=room53"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
