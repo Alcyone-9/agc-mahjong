@@ -554,6 +554,20 @@ if (pageType === "table") {
     const claimLabels={zh:{pung:"碰",claimKong:"杠",hu:"胡",pass:"过",chow:"吃"},en:{pung:"Pung",claimKong:"Kong",hu:"Hu",pass:"Pass",chow:"Chow"},ja:{pung:"ポン",claimKong:"カン",hu:"和了",pass:"パス",chow:"チー"}}[language];claimButtons.querySelectorAll("button").forEach(b=>{const act=b.dataset.claimAction;b.textContent=claimLabels[act]||act;b.disabled=!myClaimActions.includes(act);b.title=b.disabled?"Not enough matching tiles in your hand":"";});
     claimControls.hidden=false;
   }
+  const meldZones={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="meld-zone meld-"+pos;const host=document.querySelector(".big-table");if(host)host.appendChild(div);meldZones[pos]=div;});
+  function renderMelds(){
+    Object.values(meldZones).forEach(div=>div.innerHTML="");
+    if(!serverGame)return;
+    const others=serverPlayers.filter(p=>p.id!==playerId);const posById={};posById[playerId]="south";others.forEach((p,i)=>posById[p.id]=["right","top","left"][i]);
+    serverGame.players.forEach(pl=>{
+      const zone=meldZones[posById[pl.id]];if(!zone)return;
+      (pl.melds||[]).forEach(m=>{
+        const group=document.createElement("span");group.className="meld-group";group.title=m.type;
+        m.tiles.forEach(t=>{const label=tileLabel(t);const span=document.createElement("span");span.className="tile "+label[2];span.innerHTML=tileMarkup(label);group.appendChild(span);});
+        zone.appendChild(group);
+      });
+    });
+  }
   const ponds={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="pond pond-"+pos;if(stageEl)stageEl.appendChild(div);ponds[pos]=div;});
   function renderPonds(){Object.values(ponds).forEach(div=>div.innerHTML="");if(!serverGame)return;const others=serverPlayers.filter(p=>p.id!==playerId);const posById={};posById[playerId]="south";others.forEach((p,i)=>posById[p.id]=["right","top","left"][i]);serverGame.discards.forEach((d,i)=>{const pond=ponds[posById[d.by]];if(!pond)return;const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2]+(i===serverGame.discards.length-1?" last-discard":"");span.innerHTML=tileMarkup(tile);pond.appendChild(span);});}
   function applyGuest() { if (!guestName) guestName = "Guest"; return true; }
@@ -624,13 +638,13 @@ if (pageType === "table") {
     [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0]){if(other)spans[0].textContent=other.name;else if(!isSeated)spans[0].innerHTML='<button class="seat-sit" type="button">Sit</button>';else spans[0].textContent="Empty seat";}if(spans[1])spans[1].textContent=other?(serverGame?formatAgc(other.balance):(other.ready?"Ready · ":"")+formatAgc(other.balance)):"";});
     if(serverGame){
       gameStarted=serverGame.phase!=="finished"; isWaitingNextRound=false;
-      renderPonds();renderPanels();
+      renderPonds();renderMelds();renderPanels();
       const turnPlayer=serverGame.players[serverGame.turn];
       updateTurnStatus();
       updateClaimPanel();
       if(serverGame.phase==="finished"&&serverGame.results){const reason=serverGame.winners&&serverGame.winners.length?serverGame.winners.map(w=>w.name+" Hu").join(", "):"Wall exhausted";winnerPopup.innerHTML="<strong>Result</strong><small>"+reason+"</small>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}else winnerPopup.hidden=true;
       renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&meGame.missingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};text("handDetail",(language==="en"?"Missing suit: ":language==="ja"?"欠色：":"定缺：")+suitNames[language][meGame.missingSuit]);}
-    } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); renderPonds(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
+    } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); renderPonds(); renderMelds(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
     updatePrizePanel();updateActionButtons();renderStake(); if(serverGame){const st=serverGame.phase==="finished"?"Round finished":"Playing";text("infoStatus",st);text("panelSeatStatus",st); if(document.body.classList.contains("in-round"))text("seatSouthStatus",st);}
   }
   async function roomRequest(action,extra={}){
