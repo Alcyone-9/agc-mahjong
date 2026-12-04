@@ -1075,3 +1075,8 @@ body[data-prestige] .table-stage::before{left:18px;transform:none}
 .panel-stack{top:54px}
 .seat-top{top:4px}.wall-top{top:54px}.meld-top{top:98px}.pond-top{top:151px}
 .action-hu:disabled{background:transparent;color:rgba(255,255,255,.28)}
+
+.winner-popup{left:50%;top:50%;width:min(560px,88%);min-width:0;max-width:560px;max-height:82%;overflow:auto;transform:translate(-50%,-50%);animation:none}
+.seat-bottom{bottom:96px}
+.hand-zone{justify-content:center}
+.panel-stack{width:180px}

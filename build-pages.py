@@ -141,7 +141,7 @@ def lobby_page(mode, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AGC麻将{data["name"]}大厅，选择一张真人牌桌。">
   <title>{data["title"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room54">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room55">
 </head>
 <body data-page="lobby" data-mode="{mode}">
 {header("index.html", "backHome", "返回首页")}
