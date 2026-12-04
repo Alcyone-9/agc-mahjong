@@ -606,7 +606,7 @@ if (pageType === "table") {
   let roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
   let playerId = ""; let playerToken = "";
   try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
-  let roomPlayers = [];let myClaimActions=[];let mySelfActions=[];let myMissingSuit=null;
+  let roomPlayers = [];let resultClosedFor="";let myClaimActions=[];let mySelfActions=[];let myMissingSuit=null;
   function updateTurnStatus(){
     if(!status||!serverGame)return;
     const turnPlayer=serverGame.players[serverGame.turn];
@@ -642,7 +642,7 @@ if (pageType === "table") {
       const turnPlayer=serverGame.players[serverGame.turn];
       updateTurnStatus();
       updateClaimPanel();
-      if(serverGame.phase==="finished"&&serverGame.results){const reason=serverGame.winners&&serverGame.winners.length?serverGame.winners.map(w=>w.name+" Hu").join(", "):"Wall exhausted";winnerPopup.innerHTML="<strong>Result</strong><small>"+reason+"</small>"+serverGame.results.map(r=>"<span>"+r.name+" · "+(r.status||"")+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}else winnerPopup.hidden=true;
+      if(serverGame.phase==="finished"&&serverGame.results){const sig=serverGame.results.map(r=>r.id+r.delta).join("|");const reason=serverGame.winners&&serverGame.winners.length?serverGame.winners.map(w=>w.name+" Hu "+w.fan+" fan").join(", "):"Wall exhausted, no Hu";const suitNames=["characters","dots","bamboo"];winnerPopup.innerHTML='<button class="result-close" type="button" aria-label="Close result">×</button><strong>Result</strong><small>'+reason+'</small>'+serverGame.results.map(r=>{const tiles=(r.hand||[]).map(t=>{const l=tileLabel(t);return '<span class="tile '+l[2]+'">'+tileMarkup(l)+'</span>';}).join("");const melds=(r.melds||[]).map(m=>m.type+": "+m.tiles.map(t=>tileLabel(t).join("")).join(" ")).join(" · ");const detail=r.status&&r.status.includes("Hua zhu")?"Ding Que "+suitNames[r.missingSuit]+" still in hand":r.status==="Tenpai"?"One tile from Hu":r.status==="Noten"?"Not one tile from Hu":"Winning hand";return '<div class="result-player"><span>'+r.name+' · '+(r.status||"")+': '+(r.delta>0?"+":"")+formatAgc(r.delta)+'</span><small>'+detail+(melds?" · "+melds:"")+'</small><div class="result-hand">'+tiles+'</div></div>';}).join("");winnerPopup.querySelector(".result-close").addEventListener("click",()=>{resultClosedFor=sig;winnerPopup.hidden=true;});winnerPopup.hidden=resultClosedFor===sig;}else winnerPopup.hidden=true;
       renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&myMissingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};const left=serverHand.filter(t=>t[0]===myMissingSuit).length;text("handDetail",left?(language==="en"?"Ding Que: discard "+left+" ":language==="ja"?"定欠：あと"+left+"枚 ":"定缺：还剩"+left+"张")+suitNames[language][myMissingSuit]:(language==="en"?"Ding Que cleared: no ":language==="ja"?"定欠完了：":"定缺完成：无")+suitNames[language][myMissingSuit]);}
     } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); renderPonds(); renderMelds(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
     updatePrizePanel();updateActionButtons();renderStake(); if(serverGame){const st=serverGame.phase==="finished"?"Round finished":"Playing";text("infoStatus",st);text("panelSeatStatus",st); if(document.body.classList.contains("in-round"))text("seatSouthStatus",st);}
@@ -668,6 +668,7 @@ if (pageType === "table") {
   });
 
   let bots=[];let botTimer=null;let botBusy=false;
+  try{const savedBotRoom=sessionStorage.getItem("mahjongBotRoom");if(savedBotRoom){roomId=savedBotRoom;playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||playerId;playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||playerToken;bots=JSON.parse(sessionStorage.getItem("mahjongBots:"+roomId)||"[]");if(bots.length){isSeated=true;botButton.dataset.playing="1";botButton.textContent="Playing vs Bot";botTimer=window.setInterval(botTick,1600);}}}catch(error){}
 
   const panelStack=document.createElement("div");panelStack.className="panel-stack";if(stageEl)stageEl.appendChild(panelStack);const deadPanel=document.createElement("div");deadPanel.className="dead-panel";deadPanel.innerHTML="<button type=\"button\">Dead tiles</button><div class=\"dead-list\"></div>";panelStack.appendChild(deadPanel);
   deadPanel.querySelector("button").addEventListener("click",()=>{historyPanel.classList.remove("open");deadPanel.classList.toggle("open");});
@@ -690,7 +691,7 @@ if (pageType === "table") {
     if(g.phase==="discard"&&turn&&turn.id===bot.id){const hu=await botRequest(bot,"hu");if(!hu||hu.error){const me=g.players.find(x=>x.id===bot.id);let idx=(data.myHand||[]).findIndex(t=>me&&t[0]===me.missingSuit);if(idx<0)idx=Math.floor(Math.random()*Math.max(1,(data.myHand||[]).length));await botRequest(bot,"discard",{index:idx});}break;}
     if(g.phase==="claim"&&g.lastDiscard&&g.lastDiscard.by!==bot.id){if(g.claimUntil-Date.now()>3500)continue;const hu=await botRequest(bot,"hu");if(!hu||hu.error)await botRequest(bot,"pass");break;}
   }}finally{botBusy=false;}}
-  botButton.addEventListener("click",async()=>{if(bots.length)return;botButton.disabled=true;botButton.textContent="Bots joining...";roomId=roomId+"-bot-"+Math.random().toString(36).slice(2,10);playerId="";playerToken="";isSeated=false;isReady=false;const data=await roomRequest("botGame");if(!data||data.error||!data.bots){botButton.disabled=false;botButton.textContent="Play vs Bot";showStatus(data&&data.error?data.error:"Bot game failed");return;}bots=data.bots;isSeated=true;isReady=true;botButton.dataset.playing="1";botButton.textContent=language==="zh"?"与机器人对战中":language==="ja"?"ボット対戦中":"Playing vs Bot";botTimer=window.setInterval(botTick,1600);pollRoom();});
+  botButton.addEventListener("click",async()=>{if(bots.length)return;botButton.disabled=true;botButton.textContent="Bots joining...";roomId=roomId+"-bot-"+Math.random().toString(36).slice(2,10);playerId="";playerToken="";isSeated=false;isReady=false;const data=await roomRequest("botGame");if(!data||data.error||!data.bots){botButton.disabled=false;botButton.textContent="Play vs Bot";showStatus(data&&data.error?data.error:"Bot game failed");return;}bots=data.bots;try{sessionStorage.setItem("mahjongBotRoom",roomId);sessionStorage.setItem("mahjongBots:"+roomId,JSON.stringify(bots));}catch(error){}isSeated=true;isReady=true;botButton.dataset.playing="1";botButton.textContent=language==="zh"?"与机器人对战中":language==="ja"?"ボット対戦中":"Playing vs Bot";botTimer=window.setInterval(botTick,1600);pollRoom();});
   pollRoom();
   renderHand();
   renderTableControls();

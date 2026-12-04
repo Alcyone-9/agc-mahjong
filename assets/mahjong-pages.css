@@ -1047,3 +1047,8 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .seat-left,.seat-right{border-radius:14px;transform:translateY(-50%) rotate(0deg)}
 .wall{width:max-content;gap:1px;padding:3px}
 .seat-top{top:64px}
+
+.winner-popup{max-width:min(760px,92%);max-height:86%;overflow:auto;text-align:left}
+.result-close{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#fff;font-size:1.6rem;cursor:pointer}
+.result-player{margin:.55rem 0}.result-player span{display:block;font-weight:800}.result-player small{display:block;opacity:.85}
+.result-hand{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px}.result-hand .tile{width:26px;height:36px;font-size:.78rem}
