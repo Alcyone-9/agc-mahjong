@@ -554,7 +554,7 @@ if (pageType === "table") {
     [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0]){if(other)spans[0].textContent=other.name;else if(!isSeated)spans[0].innerHTML='<button class="seat-sit" type="button">Sit</button>';else spans[0].textContent="Empty seat";}if(spans[1])spans[1].textContent=other?(other.ready?"Ready":"Seated")+" · "+formatAgc(other.balance):"";});
     if(serverGame){
       gameStarted=serverGame.phase!=="finished"; isWaitingNextRound=false;
-      if(discards){discards.innerHTML="";serverGame.discards.slice(-18).forEach(d=>{const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);discards.appendChild(span);});}
+      if(discards){discards.innerHTML="";serverGame.discards.slice(-27).forEach(d=>{const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);discards.appendChild(span);});}
       const turnPlayer=serverGame.players[serverGame.turn];
       showStatus(serverGame.phase==="finished"?"Round finished":serverGame.phase==="claim"?"Claim window":turnPlayer&&turnPlayer.id===playerId?"Your turn":"Waiting for "+(turnPlayer?turnPlayer.name:"player"));
       claimControls.hidden=!(serverGame.phase==="claim"&&serverGame.lastDiscard&&serverGame.lastDiscard.by!==playerId)&&!(pageMode==="japan"&&serverGame.phase==="discard"&&turnPlayer&&turnPlayer.id===playerId);

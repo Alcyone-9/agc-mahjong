@@ -865,3 +865,9 @@ body:not(.has-game) .hand,body:not(.has-game) .hand-label,body:not(.has-game) .d
 body.is-playing .hand,body.is-playing .actions,body.is-playing .claim-controls{pointer-events:auto!important;opacity:1!important}
 
 body.in-round .seat-stand,body.in-round #standButton{display:none!important}
+
+/* Discard pool stays clear of the top player wall */
+.discards{top:46%;width:min(470px,56%);grid-template-columns:repeat(9,1fr);gap:4px}
+.discards .tile{font-size:clamp(.78rem,1.5vw,1.12rem)}
+.wall{z-index:3}
+@media (max-width:720px){.discards{width:66%}}
