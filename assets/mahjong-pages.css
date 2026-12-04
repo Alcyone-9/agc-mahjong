@@ -888,3 +888,6 @@ body.in-round .seat-stand,body.in-round #standButton{display:none!important}
 .pond-right{right:212px;top:50%;transform:translateY(-50%)}
 body:not(.has-game) .pond{display:none!important}
 @media (max-width:720px){.pond{grid-template-columns:repeat(7,19px)}.pond-left{left:128px}.pond-right{right:128px}.pond-top{top:150px}.pond-south{bottom:158px}}
+
+.pond{z-index:4}.pond-top{top:198px}.pond-left{left:234px}.pond-right{right:234px}
+@media (max-width:720px){.pond-top{top:168px}.pond-left{left:146px}.pond-right{right:146px}}
