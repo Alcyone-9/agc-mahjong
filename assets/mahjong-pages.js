@@ -606,7 +606,7 @@ if (pageType === "table") {
   let roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
   let playerId = ""; let playerToken = "";
   try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
-  let roomPlayers = [];let myClaimActions=[];let mySelfActions=[];
+  let roomPlayers = [];let myClaimActions=[];let mySelfActions=[];let myMissingSuit=null;
   function updateTurnStatus(){
     if(!status||!serverGame)return;
     const turnPlayer=serverGame.players[serverGame.turn];
@@ -630,7 +630,7 @@ if (pageType === "table") {
   window.setInterval(()=>{if(serverGame&&serverGame.phase!=="finished"){updateTurnStatus();updateClaimPanel();updatePrizePanel();updateActionButtons();}},500);
   function renderRoom(data){
     if(!data)return;
-    if(serverGame&&serverGame.phase!=="finished"&&!data.game)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[];myClaimActions=data.myClaimActions||[];mySelfActions=data.mySelfActions||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
+    if(serverGame&&serverGame.phase!=="finished"&&!data.game)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[];myClaimActions=data.myClaimActions||[];mySelfActions=data.mySelfActions||[];myMissingSuit=data.myMissingSuit; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
     const info=document.getElementById("tableInfo"); if(info){info.dataset.players=String(roomPlayers.length); info.dataset.status=serverGame&&serverGame.phase!=="finished"?"playing":roomPlayers.length>=4?"full":"waiting";}
     text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
     const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}
@@ -643,7 +643,7 @@ if (pageType === "table") {
       updateTurnStatus();
       updateClaimPanel();
       if(serverGame.phase==="finished"&&serverGame.results){const reason=serverGame.winners&&serverGame.winners.length?serverGame.winners.map(w=>w.name+" Hu").join(", "):"Wall exhausted";winnerPopup.innerHTML="<strong>Result</strong><small>"+reason+"</small>"+serverGame.results.map(r=>"<span>"+r.name+" · "+(r.status||"")+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}else winnerPopup.hidden=true;
-      renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&meGame.missingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};text("handDetail",(language==="en"?"Missing suit: ":language==="ja"?"欠色：":"定缺：")+suitNames[language][meGame.missingSuit]);}
+      renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&myMissingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};text("handDetail",(language==="en"?"Ding Que: discard all ":language==="ja"?"定欠：すべて捨てる ":"定缺：打完所有")+suitNames[language][myMissingSuit]);}
     } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); renderPonds(); renderMelds(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
     updatePrizePanel();updateActionButtons();renderStake(); if(serverGame){const st=serverGame.phase==="finished"?"Round finished":"Playing";text("infoStatus",st);text("panelSeatStatus",st); if(document.body.classList.contains("in-round"))text("seatSouthStatus",st);}
   }
