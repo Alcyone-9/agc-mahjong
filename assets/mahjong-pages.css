@@ -1034,12 +1034,16 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .meld-zone{position:absolute;z-index:12;display:flex;gap:8px;pointer-events:none}
 .meld-group{display:flex;gap:2px;padding:4px;background:rgba(5,35,27,.88);border:1px solid rgba(255,215,106,.75);border-radius:9px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .meld-group .tile{width:28px;height:39px;font-size:.92rem}
-.meld-south{left:0;bottom:calc(100% + 34px);flex-direction:row}
-.meld-right{right:18px;top:190px;flex-direction:column;align-items:flex-end}
-.meld-top{left:50%;top:104px;transform:translateX(150px)}
-.meld-left{left:18px;top:190px;flex-direction:column}
+.meld-south{left:76px;bottom:calc(100% + 34px);flex-direction:row}
+.meld-right{right:196px;top:238px;flex-direction:column;align-items:flex-end}
+.meld-top{left:50%;top:158px;transform:translateX(150px);flex-direction:row}
+.meld-left{left:196px;top:238px;flex-direction:column}
 @media (max-width:720px){.meld-group .tile{width:23px;height:32px;font-size:.78rem}.meld-south{bottom:calc(100% + 30px)}.meld-top{transform:translateX(105px)}}
 
 .winner-popup{min-width:min(300px,72%);padding:.9rem 1.1rem}
 .winner-popup strong{font-size:1.55rem}
 .winner-popup span{font-size:.98rem;margin:.32rem 0}
+
+.seat-left,.seat-right{border-radius:14px;transform:translateY(-50%) rotate(0deg)}
+.wall{width:max-content;gap:1px;padding:3px}
+.seat-top{top:64px}
