@@ -160,7 +160,7 @@ function renderTableControls() {
   if (sitButton) sitButton.hidden = true;
   const standButton = document.getElementById("standButton");
   if (sitButton) {
-    sitButton.disabled = !eligible || !hasEmptySeat;
+    sitButton.disabled = !eligible || (!isSeated && !hasEmptySeat);
     sitButton.textContent = isSeated ? (isReady ? copy.cancelReady : copy.readyButton) : copy.sitPlay;
   }
   if (standButton) { standButton.disabled = !isSeated; standButton.hidden = !isSeated; }
@@ -173,7 +173,7 @@ function renderTableControls() {
       readyOverlay.type = "button";
       handZone.appendChild(readyOverlay);
     }
-    readyOverlay.hidden = !isSeated || (gameStarted && !isWaitingNextRound);
+    readyOverlay.hidden = !isSeated || (gameStarted && !isWaitingNextRound) || Boolean(serverGame&&serverGame.phase!=="finished");
     readyOverlay.textContent = isWaitingNextRound ? (isReady ? "Ready for Next Round ✓" : "Ready for Next Round") : (isReady ? "Cancel Ready" : "Ready");
   }
   const seatSouthStatus = document.getElementById("seatSouthStatus");
@@ -309,7 +309,7 @@ function renderStake() {
     const note = document.getElementById("eligibilityNote");
     if (note) {
       note.className = "eligibility-note " + (eligible && hasEmptySeat ? "eligible" : "blocked");
-      note.textContent = !hasEmptySeat ? copy.seatFull : countdownSeconds > 0 ? copy.countdownJoin + ": " + countdownSeconds + " " + copy.seconds : isSeated ? (isReady ? copy.readyWaitingOpponent : copy.betPlaced + " " + formatAgc(lockedBet)) : eligible ? copy.eligibleToSit : selectedStake ? copy.cannotSit : copy.chooseStakeToSit;
+      note.textContent = serverGame ? (serverGame.phase==="finished"?"Round finished":"Playing") : !hasEmptySeat && !isSeated ? copy.seatFull : countdownSeconds > 0 ? copy.countdownJoin + ": " + countdownSeconds + " " + copy.seconds : isSeated ? (isReady ? copy.readyWaitingOpponent : copy.betPlaced + " " + formatAgc(lockedBet)) : eligible ? copy.eligibleToSit : selectedStake ? copy.cannotSit : copy.chooseStakeToSit;
     }
     document.body.classList.toggle("cannot-sit", !eligible || !hasEmptySeat);
     renderPrestige();
@@ -481,8 +481,13 @@ if (pageType === "table") {
     clearTimeout(statusTimer);
     statusTimer = setTimeout(() => status.classList.remove("show"), 2200);
   }
+  let handSignature="";
   function renderHand() {
     if (!hand) return;
+    const signature=serverGame?JSON.stringify(serverHand):"";
+    hand.setAttribute("aria-label","Your "+(serverGame?serverHand.length:0)+" tiles");
+    if(signature===handSignature)return;
+    handSignature=signature;
     hand.innerHTML = "";
     const shownTiles = serverGame ? serverHand.map(tileLabel) : [];
     shownTiles.forEach((tile, index) => {
@@ -549,7 +554,7 @@ if (pageType === "table") {
     claimControls.hidden=false;
   }
   const ponds={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="pond pond-"+pos;if(stageEl)stageEl.appendChild(div);ponds[pos]=div;});
-  function renderPonds(){Object.values(ponds).forEach(div=>div.innerHTML="");if(!serverGame)return;const others=serverPlayers.filter(p=>p.id!==playerId);const posById={};posById[playerId]="south";others.forEach((p,i)=>posById[p.id]=["right","top","left"][i]);serverGame.discards.forEach((d,i)=>{const pond=ponds[posById[d.by]];if(!pond)return;const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2]+(serverGame.phase==="claim"&&i===serverGame.discards.length-1?" last-discard":"");span.innerHTML=tileMarkup(tile);pond.appendChild(span);});}
+  function renderPonds(){Object.values(ponds).forEach(div=>div.innerHTML="");if(!serverGame)return;const others=serverPlayers.filter(p=>p.id!==playerId);const posById={};posById[playerId]="south";others.forEach((p,i)=>posById[p.id]=["right","top","left"][i]);serverGame.discards.forEach((d,i)=>{const pond=ponds[posById[d.by]];if(!pond)return;const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2]+(i===serverGame.discards.length-1?" last-discard":"");span.innerHTML=tileMarkup(tile);pond.appendChild(span);});}
   function applyGuest() { if (!guestName) guestName = "Guest"; return true; }
   const sitButton = document.getElementById("sitButton");
   if (sitButton) sitButton.hidden = true;
@@ -622,10 +627,10 @@ if (pageType === "table") {
       const turnPlayer=serverGame.players[serverGame.turn];
       updateTurnStatus();
       updateClaimPanel();
-      if(serverGame.phase==="finished"&&serverGame.results){winnerPopup.innerHTML="<strong>Result</strong>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}
+      if(serverGame.phase==="finished"&&serverGame.results){const reason=serverGame.winners&&serverGame.winners.length?serverGame.winners.map(w=>w.name+" Hu").join(", "):"Wall exhausted";winnerPopup.innerHTML="<strong>Result</strong><small>"+reason+"</small>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}else winnerPopup.hidden=true;
       renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&meGame.missingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};text("handDetail",(language==="en"?"Missing suit: ":language==="ja"?"欠色：":"定缺：")+suitNames[language][meGame.missingSuit]);}
     } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); renderPonds(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
-    updatePrizePanel();updateActionButtons();renderStake(); if(serverGame&&serverGame.phase!=="finished"){text("infoStatus","Playing");text("panelSeatStatus","Playing"); if(document.body.classList.contains("in-round"))text("seatSouthStatus","Playing");}
+    updatePrizePanel();updateActionButtons();renderStake(); if(serverGame){const st=serverGame.phase==="finished"?"Round finished":"Playing";text("infoStatus",st);text("panelSeatStatus",st); if(document.body.classList.contains("in-round"))text("seatSouthStatus",st);}
   }
   async function roomRequest(action,extra={}){
     try{
@@ -664,7 +669,7 @@ if (pageType === "table") {
   }
   const botButton=document.createElement("button");botButton.type="button";botButton.className="bot-button";botButton.textContent="Play vs Bot";if(stageEl)stageEl.appendChild(botButton);
   async function botRequest(bot,action,extra={}){try{const r=await fetch("/api/room",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({room:roomId,id:bot.id||"",token:bot.token||"",action,name:bot.name,balance:Math.max(playerBalance,selectedStake||0,100000),ready:true,...extra})});const d=await r.json();if(d.playerId&&d.token){bot.id=d.playerId;bot.token=d.token;}return d;}catch(e){return null;}}
-  async function botTick(){if(botBusy)return;botBusy=true;try{for(const bot of bots){const data=await botRequest(bot,"heartbeat");if(!data||!data.game)continue;const g=data.game;if(g.phase==="finished")continue;const turn=g.players[g.turn];
+  async function botTick(){if(botBusy)return;botBusy=true;try{for(const bot of bots){const data=await botRequest(bot,"heartbeat");if(!data||!data.game)continue;const g=data.game;if(g.phase==="finished"){const me=data.players.find(p=>p.id===bot.id);if(me&&!me.ready)await botRequest(bot,"ready",{ready:true});continue;}const turn=g.players[g.turn];
     if(g.phase==="discard"&&turn&&turn.id===bot.id){const hu=await botRequest(bot,"hu");if(!hu||hu.error){const me=g.players.find(x=>x.id===bot.id);let idx=(data.myHand||[]).findIndex(t=>me&&t[0]===me.missingSuit);if(idx<0)idx=Math.floor(Math.random()*Math.max(1,(data.myHand||[]).length));await botRequest(bot,"discard",{index:idx});}break;}
     if(g.phase==="claim"&&g.lastDiscard&&g.lastDiscard.by!==bot.id){if(g.claimUntil-Date.now()>3500)continue;const hu=await botRequest(bot,"hu");if(!hu||hu.error)await botRequest(bot,"pass");break;}
   }}finally{botBusy=false;}}

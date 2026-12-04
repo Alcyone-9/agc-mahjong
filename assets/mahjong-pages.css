@@ -1017,3 +1017,7 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .action.legal{opacity:1;box-shadow:0 0 0 2px rgba(255,215,106,.9),0 0 24px rgba(255,215,106,.75);animation:actionGlow 1s ease-in-out infinite alternate}
 @keyframes actionGlow{from{transform:scale(1)}to{transform:scale(1.07)}}
 @media (max-width:720px){.action{width:52px;height:52px;font-size:1rem}.actions{right:8px;bottom:132px;gap:7px}}
+
+.table-info{overflow-x:hidden}
+.table-info h1{white-space:normal;overflow-wrap:anywhere}
+.winner-popup{top:38%;min-width:min(320px,76%)}
