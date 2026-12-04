@@ -141,7 +141,7 @@ def lobby_page(mode, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{data["name"]}大厅，选择一张真人牌桌。">
   <title>{data["title"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room16">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room17">
 </head>
 <body data-page="lobby" data-mode="{mode}">
 {header("index.html", "backHome", "返回首页")}
@@ -172,7 +172,7 @@ def lobby_page(mode, data):
       <span>{data["native"]} · 四位真人玩家</span>
     </div>
   </footer>
-  <script src="assets/mahjong-pages.js?v=room23"></script>
+  <script src="assets/mahjong-pages.js?v=room24"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>
@@ -198,7 +198,7 @@ def table_page(mode, data, index, table):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{zh}，{data["native"]}真人牌桌。">
   <title>{zh} · {data["native"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room16">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room17">
 </head>
 <body class="table-page" data-page="table" data-mode="{mode}">
 {header(f"{mode}.html", "backLobby", "返回大厅")}
@@ -214,7 +214,7 @@ def table_page(mode, data, index, table):
         <div class="wall wall-left" aria-hidden="true">{'<i></i>' * 10}</div>
         <div class="wall wall-right" aria-hidden="true">{'<i></i>' * 10}</div>
         <div class="center-mark" id="centerMark" aria-hidden="true">{data["center"]}</div>
-        <div class="discards" id="discards" aria-label="Discards">{discard_html}</div>
+        <div class="discards" id="discards" aria-label="Discards"></div>
         <div class="actions" aria-label="Mahjong actions">
           <button class="action" type="button" data-action="peng">碰</button>
           <button class="action" type="button" data-action="gang">杠</button>
@@ -267,7 +267,7 @@ def table_page(mode, data, index, table):
       </div>
     </aside>
   </main>
-  <script src="assets/mahjong-pages.js?v=room23"></script>
+  <script src="assets/mahjong-pages.js?v=room24"></script>
   <script src="assets/mahjong-audio.js?v=audio3"></script>
 </body>
 </html>

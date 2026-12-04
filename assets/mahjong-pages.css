@@ -859,3 +859,7 @@ body[data-prestige] .table-card[data-table-theme] .enter-table {
 @media (max-width:760px){.nav-actions{flex-wrap:wrap;justify-content:flex-end;gap:6px}.nav-actions .mode-tabs{order:3;width:100%;justify-content:flex-end}.brand-logo{width:40px;height:40px}}
 
 .bot-button{position:absolute;top:18px;right:18px;z-index:10;border:1px solid #d8b45a;background:linear-gradient(135deg,#7a1f2b,#b8860b);color:#fff7e0;border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}.bot-button:disabled{opacity:.75;cursor:default}
+
+/* No tiles before a round starts; hand stays clickable while playing */
+body:not(.has-game) .hand,body:not(.has-game) .hand-label,body:not(.has-game) .discards,body:not(.has-game) .actions,body:not(.has-game) .wall{display:none!important}
+body.is-playing .hand,body.is-playing .actions,body.is-playing .claim-controls{pointer-events:auto!important;opacity:1!important}
