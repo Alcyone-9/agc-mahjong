@@ -612,9 +612,9 @@ if (pageType === "table") {
   let bots=[];let botTimer=null;let botBusy=false;
 
   const deadPanel=document.createElement("div");deadPanel.className="dead-panel";deadPanel.innerHTML="<button type=\"button\">Dead tiles</button><div class=\"dead-list\"></div>";if(stageEl)stageEl.appendChild(deadPanel);
-  deadPanel.querySelector("button").addEventListener("click",()=>deadPanel.classList.toggle("open"));
+  deadPanel.querySelector("button").addEventListener("click",()=>{historyPanel.classList.remove("open");deadPanel.classList.toggle("open");});
   const historyPanel=document.createElement("div");historyPanel.className="history-panel";historyPanel.innerHTML="<button type=\"button\">History</button><div class=\"history-log\"></div>";if(stageEl)stageEl.appendChild(historyPanel);
-  historyPanel.querySelector("button").addEventListener("click",()=>historyPanel.classList.toggle("open"));
+  historyPanel.querySelector("button").addEventListener("click",()=>{deadPanel.classList.remove("open");historyPanel.classList.toggle("open");});
   function renderPanels(){
     const deadList=deadPanel.querySelector(".dead-list");const log=historyPanel.querySelector(".history-log");
     if(!serverGame){deadList.innerHTML="";log.innerHTML="";return;}
@@ -624,9 +624,6 @@ if (pageType === "table") {
     deadList.innerHTML=Object.keys(counts).sort().map(k=>{const[suit,rank]=k.split(":").map(Number);const tile=tileLabel([suit,rank]);return "<span class=\"dead-item\"><span class=\"tile "+tile[2]+"\">"+tileMarkup(tile)+"</span>"+counts[k]+"/4</span>";}).join("");
     log.innerHTML=(serverGame.history||[]).slice().reverse().map(h=>{const tile=h.tile?tileLabel(h.tile):null;return "<div>"+h.name+" "+h.type+(tile?" "+tile[0]+tile[1]:"")+"</div>";}).join("");
   }
-  const quickButton=document.createElement("button");quickButton.type="button";quickButton.className="quick-button";quickButton.textContent="Quick Match";if(stageEl)stageEl.appendChild(quickButton);
-  quickButton.addEventListener("click",async()=>{const mode=roomId.split("-")[0];const stake=roomId.match(/-(\d+)(?:-bot-|$)/)[1];try{const r=await fetch("/api/room?matchmake="+mode+"&stake="+stake);const d=await r.json();if(d.room){sessionStorage.setItem("mahjongQuickSit",d.room);const page=d.room.replace(/-\d+$/,"");location.href="/"+page+"?stake="+stake;}}catch(e){showStatus("Matchmaking failed");}});
-  window.setTimeout(()=>{if(sessionStorage.getItem("mahjongQuickSit")===roomId&&!isSeated){sessionStorage.removeItem("mahjongQuickSit");const sit=document.getElementById("sitButton");if(sit)sit.click();window.setTimeout(()=>{if(isSeated&&!isReady){const ready=document.querySelector(".ready-overlay");if(ready)ready.click();}},1800);}},1200);
   const botButton=document.createElement("button");botButton.type="button";botButton.className="bot-button";botButton.textContent="Play vs Bot";if(stageEl)stageEl.appendChild(botButton);
   async function botRequest(bot,action,extra={}){try{const r=await fetch("/api/room",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({room:roomId,id:bot.id||"",token:bot.token||"",action,name:bot.name,balance:Math.max(playerBalance,selectedStake||0,100000),ready:true,...extra})});const d=await r.json();if(d.playerId&&d.token){bot.id=d.playerId;bot.token=d.token;}return d;}catch(e){return null;}}
   async function botTick(){if(botBusy)return;botBusy=true;try{for(const bot of bots){const data=await botRequest(bot,"heartbeat");if(!data||!data.game)continue;const g=data.game;if(g.phase==="finished")continue;const turn=g.players[g.turn];

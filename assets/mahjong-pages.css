@@ -972,3 +972,11 @@ body:not(.has-game) .dead-panel,body:not(.has-game) .history-panel{display:none}
   .pond-right{right:24%;top:calc(50% - 52px)}
   .pond-top{top:23%}.pond-south{bottom:20%}
 }
+
+/* One panel open at a time, no Quick Match */
+.quick-button{display:none!important}
+.dead-panel{top:18px}.history-panel{top:66px}
+.dead-panel,.history-panel{width:238px;max-width:calc(100% - 36px);z-index:12}
+.dead-panel.open .dead-list{display:grid;grid-template-columns:repeat(4,1fr);gap:7px 5px;max-height:252px}
+.dead-item{justify-content:flex-start}
+.history-panel.open .history-log{max-height:252px}
