@@ -891,3 +891,9 @@ body:not(.has-game) .pond{display:none!important}
 
 .pond{z-index:4}.pond-top{top:198px}.pond-left{left:234px}.pond-right{right:234px}
 @media (max-width:720px){.pond-top{top:168px}.pond-left{left:146px}.pond-right{right:146px}}
+
+.table-status.turn-south{left:24px;right:auto;top:auto;bottom:190px;transform:none}
+.table-status.turn-left{left:24px;right:auto;top:calc(42% - 92px);bottom:auto;transform:none}
+.table-status.turn-right{left:auto;right:24px;top:calc(42% - 92px);bottom:auto;transform:none}
+.table-status.turn-top{left:50%;right:auto;top:150px;bottom:auto;transform:translateX(-50%)}
+@media (max-width:720px){.table-status.turn-south{left:12px;bottom:176px}.table-status.turn-left{left:12px}.table-status.turn-right{right:12px}.table-status.turn-top{top:138px}}

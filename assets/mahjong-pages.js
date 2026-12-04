@@ -556,7 +556,11 @@ if (pageType === "table") {
     let label="Round finished";
     if(serverGame.phase==="claim")label="Claim window · "+secs(serverGame.claimUntil)+"s";
     else if(serverGame.phase==="discard")label=turnPlayer&&turnPlayer.id===playerId?"Your turn · "+secs(serverGame.turnUntil||Date.now())+"s":(turnPlayer?turnPlayer.name:"Player")+" turn";
-    status.textContent=label;status.classList.add("show");clearTimeout(statusTimer);
+    status.textContent=label;clearTimeout(statusTimer);
+    const others0=serverPlayers.filter(p=>p.id!==playerId);
+    let pos="south";
+    if(turnPlayer&&turnPlayer.id!==playerId)pos=["right","top","left"][others0.findIndex(p=>p.id===turnPlayer.id)]||"south";
+    status.className="table-status show turn-"+pos;
     document.querySelectorAll(".seat").forEach(seat=>seat.classList.remove("active-turn"));
     if(serverGame.phase!=="finished"&&turnPlayer){
       const others=serverPlayers.filter(p=>p.id!==playerId);
