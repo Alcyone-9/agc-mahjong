@@ -30,7 +30,7 @@ const labels = {
   },
   en: {
     brand: "Hu Mahjong", backHome: "Back home", backLobby: "Back to lobby",
-    china: "Chinese Mahjong", japan: "Japanese Mahjong", global: "Global Mahjong",
+    china: "Chinese Mahjong", japan: "Japanese Mahjong", global: "American Mahjong",
     tables: "tables", players: "players", waiting: "Waiting", playing: "Playing", full: "Full",
     points: "points", fast: "Fast table", normal: "Normal table", relaxed: "Relaxed table",
     stakeTitle: "Choose your minimum bet", depositRule: "Minimum balance 100,000 AGC.", depositRuleText: "",
@@ -92,7 +92,7 @@ const modes = {
   china: {
     tileCount: "108", center: "胡", actions: ["碰", "杠", "胡"],
     zh: { name: "中国麻将", native: "四川血战到底", lead: "先选择最低下注，再选择四川血战到底牌桌。每张桌子都有自己的完整页面。", tileText: "万、条、筒三门牌", feature: "三家胡", featureText: "第一位胡牌后牌局继续", handDetail: "定缺：筒", rule: "定缺后才能胡牌。没有吃牌，碰和杠决定节奏。", actionStatus: ["碰牌演示", "杠牌演示", "胡牌演示"] },
-    en: { name: "Chinese Mahjong", native: "Sichuan Bloody Battle", lead: "Choose a minimum bet first, then a Sichuan Bloody Battle table. Every table opens on its own full page.", tileText: "Characters, bamboo, and dots", feature: "Three winners", featureText: "Play continues after the first hu", handDetail: "Missing suit: dots", rule: "Clear your missing suit before hu. There is no chow, so pung and kong set the pace.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
+    en: { name: "Chinese Mahjong", native: "Xue Zhan Dao Di", lead: "Choose a minimum bet first, then a Xue Zhan Dao Di table. Every table opens on its own full page.", tileText: "Characters, bamboo, and dots", feature: "Three winners", featureText: "Play continues after the first hu", handDetail: "Missing suit: dots", rule: "Clear your missing suit before hu. There is no chow, so pung and kong set the pace.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
     ja: { name: "中国麻雀", native: "四川血戦到底", lead: "まず最低ベットを選び、次に四川血戦到底の卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "萬子、索子、筒子", feature: "三人和了", featureText: "一人目が和了しても対局は続く", handDetail: "定缺：筒子", rule: "定缺の色を切り終えてから和了できます。チーはなく、ポンとカンが流れを決めます。", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"] }
   },
   japan: {
@@ -104,7 +104,7 @@ const modes = {
   global: {
     tileCount: "144", center: "和", actions: ["碰", "杠", "和"],
     zh: { name: "全球麻将", native: "国际竞赛规则", lead: "先选择最低下注，再选择国际竞赛规则牌桌。每张桌子都有自己的完整页面。", tileText: "数牌、字牌与花牌", feature: "8 番起和", featureText: "先凑够番数，再完成和牌", handDetail: "起和：8 番", rule: "144 张牌包含花牌。和牌至少需要 8 番，花牌番不计入起和番数。", actionStatus: ["碰牌演示", "杠牌演示", "和牌演示"] },
-    en: { name: "Global Mahjong", native: "Mahjong Competition Rules", lead: "Choose a minimum bet first, then a Mahjong Competition Rules table. Every table opens on its own full page.", tileText: "Suits, honours, and flowers", feature: "8 fan minimum", featureText: "Build enough fan before winning", handDetail: "Minimum: 8 fan", rule: "All 144 tiles are in play. A win needs at least 8 fan, and flower fan does not count toward the minimum.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
+    en: { name: "American Mahjong", native: "Charleston and Jokers", lead: "Choose a minimum bet first, then an American Mahjong table. Every table opens on its own full page.", tileText: "Suits, honours, and flowers", feature: "Charleston", featureText: "Pass tiles before the first discard", handDetail: "Jokers are wild", rule: "American Mahjong uses Charleston passing, jokers, exposures, and card hands.", actionStatus: ["Pung preview", "Kong preview", "Hu preview"] },
     ja: { name: "世界麻雀", native: "国際競技ルール", lead: "まず最低ベットを選び、次に国際競技ルールの卓を選んでください。各卓は専用の全画面ページで開きます。", tileText: "数牌、字牌、花牌", feature: "8翻から和了", featureText: "翻数を満たしてから和了する", handDetail: "和了条件：8翻", rule: "花牌を含む144枚を使います。和了には最低8翻が必要で、花牌の翻は条件に数えません。", actionStatus: ["ポンの表示", "カンの表示", "和了の表示"] }
   }
 };
