@@ -918,3 +918,5 @@ body:not(.has-game) .pond{display:none!important}
 .dead-item .tile{width:24px;font-size:.72rem}
 body:not(.has-game) .dead-panel,body:not(.has-game) .history-panel{display:none}
 @media (max-width:900px){.table-layout{grid-template-columns:1fr!important}}
+
+.table-panel{min-width:0;overflow:hidden}.info-row{flex-wrap:wrap;gap:4px}
