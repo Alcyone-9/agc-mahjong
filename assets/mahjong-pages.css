@@ -984,3 +984,5 @@ body:not(.has-game) .dead-panel,body:not(.has-game) .history-panel{display:none}
 .panel-stack{position:absolute;left:18px;top:18px;z-index:12;display:flex;flex-direction:column;gap:8px;width:238px;max-width:calc(100% - 36px)}
 .panel-stack .dead-panel,.panel-stack .history-panel{position:static;width:100%;max-width:none}
 body:not(.has-game) .panel-stack{display:none}
+
+body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20;color:#ffe9a8;background:rgba(8,24,18,.94)}
