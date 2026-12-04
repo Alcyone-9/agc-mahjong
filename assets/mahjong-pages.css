@@ -1006,3 +1006,6 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .prize-amount{color:#fff;font-size:1.65rem;line-height:1.1}
 .prize-detail{color:#d8eadf;font-weight:800}
 @media (max-width:720px){.prize-panel{width:168px;padding:12px 10px}.prize-coin{width:46px;height:46px}.prize-amount{font-size:1.3rem}}
+
+.action[hidden]{display:none!important}
+.action:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.55)}
