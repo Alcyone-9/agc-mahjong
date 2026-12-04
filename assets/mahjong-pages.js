@@ -554,7 +554,7 @@ if (pageType === "table") {
     const claimLabels={zh:{pung:"碰",claimKong:"杠",hu:"胡",pass:"过",chow:"吃"},en:{pung:"Pung",claimKong:"Kong",hu:"Hu",pass:"Pass",chow:"Chow"},ja:{pung:"ポン",claimKong:"カン",hu:"和了",pass:"パス",chow:"チー"}}[language];claimButtons.querySelectorAll("button").forEach(b=>{const act=b.dataset.claimAction;b.textContent=claimLabels[act]||act;b.disabled=!myClaimActions.includes(act);b.title=b.disabled?"Not enough matching tiles in your hand":"";});
     claimControls.hidden=false;
   }
-  const meldZones={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="meld-zone meld-"+pos;const host=document.querySelector(".big-table");if(host)host.appendChild(div);meldZones[pos]=div;});
+  const meldZones={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="meld-zone meld-"+pos;const host=pos==="south"?document.querySelector(".hand-zone"):document.querySelector(".big-table");if(host)host.appendChild(div);meldZones[pos]=div;});
   function renderMelds(){
     Object.values(meldZones).forEach(div=>div.innerHTML="");
     if(!serverGame)return;
