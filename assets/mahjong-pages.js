@@ -521,7 +521,7 @@ if (pageType === "table") {
     const same=serverHand.filter(t=>t[0]===tile[0]&&t[1]===tile[1]).length;
     const has=(suit,rank)=>serverHand.some(t=>t[0]===suit&&t[1]===rank);
     const canChow=tile[0]<3&&((has(tile[0],tile[1]-2)&&has(tile[0],tile[1]-1))||(has(tile[0],tile[1]-1)&&has(tile[0],tile[1]+1))||(has(tile[0],tile[1]+1)&&has(tile[0],tile[1]+2)));
-    claimButtons.querySelectorAll("button").forEach(b=>{const act=b.dataset.claimAction;b.disabled=(act==="pung"&&same<2)||(act==="claimKong"&&same<3)||(act==="chow"&&!canChow);b.title=b.disabled?"Not enough matching tiles in your hand":"";});
+    claimButtons.querySelectorAll("button").forEach(b=>{const act=b.dataset.claimAction;b.disabled=!myClaimActions.includes(act);b.title=b.disabled?"Not enough matching tiles in your hand":"";});
     claimControls.hidden=false;
   }
   const ponds={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="pond pond-"+pos;if(stageEl)stageEl.appendChild(div);ponds[pos]=div;});
@@ -562,7 +562,7 @@ if (pageType === "table") {
   let roomId = window.location.pathname.replace(/^\//, "").replace(/\.html$/, "") + "-" + (selectedStake || 0);
   let playerId = ""; let playerToken = "";
   try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
-  let roomPlayers = [];
+  let roomPlayers = [];let myClaimActions=[];
   function updateTurnStatus(){
     if(!status||!serverGame)return;
     const turnPlayer=serverGame.players[serverGame.turn];
@@ -586,7 +586,7 @@ if (pageType === "table") {
   window.setInterval(()=>{if(serverGame&&serverGame.phase!=="finished"){updateTurnStatus();updateClaimPanel();}},500);
   function renderRoom(data){
     if(!data)return;
-    if(serverGame&&serverGame.phase!=="finished"&&!data.game)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
+    if(serverGame&&serverGame.phase!=="finished"&&!data.game)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[];myClaimActions=data.myClaimActions||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
     const info=document.getElementById("tableInfo"); if(info){info.dataset.players=String(roomPlayers.length); info.dataset.status=serverGame&&serverGame.phase!=="finished"?"playing":roomPlayers.length>=4?"full":"waiting";}
     text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
     const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}

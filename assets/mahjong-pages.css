@@ -996,3 +996,6 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .claim-controls button[data-claim-action="pass"]{background:#7a1f2b}
 .pond .tile.last-discard{outline:3px solid #ffd76a;outline-offset:2px;box-shadow:0 0 18px rgba(255,215,106,.9)}
 @media (max-width:720px){.claim-controls{bottom:132px;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center}.claim-text{white-space:normal;text-align:center}}
+
+.claim-controls{left:auto;right:18px;bottom:232px;transform:none;max-width:340px;flex-wrap:wrap}
+@media (max-width:720px){.claim-controls{right:8px;bottom:206px;max-width:calc(100% - 16px)}}
