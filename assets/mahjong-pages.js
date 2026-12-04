@@ -611,9 +611,9 @@ if (pageType === "table") {
 
   let bots=[];let botTimer=null;let botBusy=false;
 
-  const deadPanel=document.createElement("div");deadPanel.className="dead-panel";deadPanel.innerHTML="<button type=\"button\">Dead tiles</button><div class=\"dead-list\"></div>";if(stageEl)stageEl.appendChild(deadPanel);
+  const panelStack=document.createElement("div");panelStack.className="panel-stack";if(stageEl)stageEl.appendChild(panelStack);const deadPanel=document.createElement("div");deadPanel.className="dead-panel";deadPanel.innerHTML="<button type=\"button\">Dead tiles</button><div class=\"dead-list\"></div>";panelStack.appendChild(deadPanel);
   deadPanel.querySelector("button").addEventListener("click",()=>{historyPanel.classList.remove("open");deadPanel.classList.toggle("open");});
-  const historyPanel=document.createElement("div");historyPanel.className="history-panel";historyPanel.innerHTML="<button type=\"button\">History</button><div class=\"history-log\"></div>";if(stageEl)stageEl.appendChild(historyPanel);
+  const historyPanel=document.createElement("div");historyPanel.className="history-panel";historyPanel.innerHTML="<button type=\"button\">History</button><div class=\"history-log\"></div>";panelStack.appendChild(historyPanel);
   historyPanel.querySelector("button").addEventListener("click",()=>{deadPanel.classList.remove("open");historyPanel.classList.toggle("open");});
   function renderPanels(){
     const deadList=deadPanel.querySelector(".dead-list");const log=historyPanel.querySelector(".history-log");
