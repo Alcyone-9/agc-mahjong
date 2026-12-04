@@ -1080,3 +1080,6 @@ body[data-prestige] .table-stage::before{left:18px;transform:none}
 .seat-bottom{bottom:96px}
 .hand-zone{justify-content:center}
 .panel-stack{width:180px}
+.seat-bottom{bottom:112px}
+.panel-stack{width:220px}
+.dead-grid{flex-wrap:wrap;overflow-x:hidden}
