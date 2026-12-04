@@ -1059,3 +1059,5 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .seat-left,.seat-right{width:auto;flex-direction:row;gap:.55rem;padding:.45rem .75rem .45rem .45rem;text-align:left;border-radius:999px}
 .seat-left{transform:translateY(-50%) rotate(-90deg)}
 .seat-right{transform:translateY(-50%) rotate(90deg)}
+.seat-top{top:8px}
+.seat-bottom{left:50%;bottom:148px;transform:translateX(-50%)}

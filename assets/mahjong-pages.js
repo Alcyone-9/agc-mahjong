@@ -653,7 +653,7 @@ if (pageType === "table") {
       const data=await response.json();
       if(data.playerId&&data.token){playerId=data.playerId;playerToken=data.token;try{sessionStorage.setItem("mahjongPlayerId:"+roomId,playerId);sessionStorage.setItem("mahjongPlayerToken:"+roomId,playerToken);}catch(error){}}
       if(action==="stand"&&!data.error){playerId="";playerToken="";try{sessionStorage.removeItem("mahjongPlayerId:"+roomId);sessionStorage.removeItem("mahjongPlayerToken:"+roomId);}catch(error){}}
-      if(data.error)showStatus(data.error);renderRoom(data); return data;
+      if(data.error==="unauthorized"){playerId="";playerToken="";isSeated=false;isReady=false;try{sessionStorage.removeItem("mahjongPlayerId:"+roomId);sessionStorage.removeItem("mahjongPlayerToken:"+roomId);sessionStorage.removeItem("mahjongBotRoom");}catch(error){}showStatus("Session expired. Press Play vs Bot again.");renderStake();return data;}if(data.error)showStatus(data.error);renderRoom(data); return data;
     }catch(error){return null;}
   }
   async function pollRoom(){
