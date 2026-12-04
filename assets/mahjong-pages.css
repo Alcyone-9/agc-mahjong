@@ -1072,3 +1072,6 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 body[data-prestige] .table-stage::before{left:18px;transform:none}
 .seat-top{top:10px}
 .wall-top{top:62px}.meld-top{top:106px}.pond-top{top:159px}
+.panel-stack{top:54px}
+.seat-top{top:4px}.wall-top{top:54px}.meld-top{top:98px}.pond-top{top:151px}
+.action-hu:disabled{background:transparent;color:rgba(255,255,255,.28)}
