@@ -350,6 +350,8 @@ function applyLanguage(next) {
   document.querySelectorAll("[data-mode-link]").forEach((link) => {
     link.textContent = copy[link.dataset.modeLink];
   });
+  const actionLabels={zh:{peng:"碰",gang:"杠",hu:"胡"},en:{peng:"Pung",gang:"Kong",hu:"Hu"},ja:{peng:"ポン",gang:"カン",hu:"和了"}}[language];
+  document.querySelectorAll("[data-action]").forEach((button)=>{if(actionLabels[button.dataset.action])button.textContent=actionLabels[button.dataset.action];});
 
   if (pageType === "lobby") {
     text("modeKicker", local.native);
@@ -517,11 +519,11 @@ if (pageType === "table") {
     const tile=serverGame.lastDiscard.tile,label=tileLabel(tile),discarder=serverGame.players.find(p=>p.id===serverGame.lastDiscard.by);
     const tileEl=claimControls.querySelector(".claim-tile");tileEl.className="claim-tile tile "+label[2];tileEl.innerHTML=tileMarkup(label);
     const secs=Math.max(0,Math.ceil((serverGame.claimUntil-Date.now())/1000));
-    claimControls.querySelector(".claim-text").textContent=(discarder?discarder.name:"Player")+" discarded "+label[0]+label[1]+" · "+secs+"s";
+    claimControls.querySelector(".claim-text").textContent=(discarder?discarder.name:"Player")+(language==="zh"?" 打出了 ":language==="ja"?" の打牌 ":" discarded ")+label[0]+label[1]+" · "+secs+"s";
     const same=serverHand.filter(t=>t[0]===tile[0]&&t[1]===tile[1]).length;
     const has=(suit,rank)=>serverHand.some(t=>t[0]===suit&&t[1]===rank);
     const canChow=tile[0]<3&&((has(tile[0],tile[1]-2)&&has(tile[0],tile[1]-1))||(has(tile[0],tile[1]-1)&&has(tile[0],tile[1]+1))||(has(tile[0],tile[1]+1)&&has(tile[0],tile[1]+2)));
-    claimButtons.querySelectorAll("button").forEach(b=>{const act=b.dataset.claimAction;b.disabled=!myClaimActions.includes(act);b.title=b.disabled?"Not enough matching tiles in your hand":"";});
+    const claimLabels={zh:{pung:"碰",claimKong:"杠",hu:"胡",pass:"过",chow:"吃"},en:{pung:"Pung",claimKong:"Kong",hu:"Hu",pass:"Pass",chow:"Chow"},ja:{pung:"ポン",claimKong:"カン",hu:"和了",pass:"パス",chow:"チー"}}[language];claimButtons.querySelectorAll("button").forEach(b=>{const act=b.dataset.claimAction;b.textContent=claimLabels[act]||act;b.disabled=!myClaimActions.includes(act);b.title=b.disabled?"Not enough matching tiles in your hand":"";});
     claimControls.hidden=false;
   }
   const ponds={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="pond pond-"+pos;if(stageEl)stageEl.appendChild(div);ponds[pos]=div;});
