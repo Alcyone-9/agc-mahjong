@@ -500,6 +500,8 @@ if (pageType === "table") {
   function tileLabel(t){const ranks=["一","二","三","四","五","六","七","八","九"];const suits=[["万","red"],["筒","blue"],["条","green"]];if(t[0]<3)return[ranks[t[1]-1],suits[t[0]][0],suits[t[0]][1]];if(t[0]===3)return[["東","南","西","北","中","發","白"][t[1]-1],"字","blue"];return["花","牌","red"];}
   function discardTile(index) {
     if(!serverGame) return;
+    const turnPlayer=serverGame.players[serverGame.turn];
+    if(serverGame.phase!=="discard"||!turnPlayer||turnPlayer.id!==playerId){showStatus(serverGame.phase==="claim"?"Claim window":"Wait for your turn");return;}
     roomRequest("discard",{index});
   }
   document.querySelectorAll("[data-action]").forEach((button, index) => {
@@ -546,7 +548,8 @@ if (pageType === "table") {
   try { playerId=sessionStorage.getItem("mahjongPlayerId:"+roomId)||""; playerToken=sessionStorage.getItem("mahjongPlayerToken:"+roomId)||""; } catch(error) {}
   let roomPlayers = [];
   function renderRoom(data){
-    if(!data)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
+    if(!data)return;
+    if(serverGame&&serverGame.phase!=="finished"&&(!data.game||data.game.discards.length<serverGame.discards.length))return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
     const info=document.getElementById("tableInfo"); if(info){info.dataset.players=String(roomPlayers.length); info.dataset.status=serverGame&&serverGame.phase!=="finished"?"playing":roomPlayers.length>=4?"full":"waiting";}
     text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
     const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}
