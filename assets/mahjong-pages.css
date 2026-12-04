@@ -878,3 +878,13 @@ body.in-round .seat-stand,body.in-round #standButton{display:none!important}
 
 .wall-left{left:78px}.wall-right{right:78px}
 @media (max-width:720px){.wall-left{left:44px}.wall-right{right:44px}}
+
+.discards{display:none!important}
+.pond{position:absolute;z-index:2;display:grid;grid-template-columns:repeat(7,26px);gap:2px;pointer-events:none}
+.pond .tile{font-size:.72rem}
+.pond-south{left:50%;bottom:176px;transform:translateX(-50%)}
+.pond-top{left:50%;top:176px;transform:translateX(-50%)}
+.pond-left{left:212px;top:50%;transform:translateY(-50%)}
+.pond-right{right:212px;top:50%;transform:translateY(-50%)}
+body:not(.has-game) .pond{display:none!important}
+@media (max-width:720px){.pond{grid-template-columns:repeat(7,19px)}.pond-left{left:128px}.pond-right{right:128px}.pond-top{top:150px}.pond-south{bottom:158px}}

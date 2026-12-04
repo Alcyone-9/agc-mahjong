@@ -510,6 +510,8 @@ if (pageType === "table") {
   const claimControls=document.createElement("div");claimControls.className="claim-controls";claimControls.hidden=true;
   (pageMode==="china"?[["pass","Pass"]]:pageMode==="japan"?[["riichi","Riichi"],["pass","Pass"]]:[["chow","Chow"],["pass","Pass"]]).forEach(([act,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.addEventListener("click",()=>roomRequest(act));claimControls.appendChild(b);});
   const stageEl=document.querySelector(".table-stage");if(stageEl)stageEl.appendChild(claimControls);
+  const ponds={};["south","right","top","left"].forEach(pos=>{const div=document.createElement("div");div.className="pond pond-"+pos;if(stageEl)stageEl.appendChild(div);ponds[pos]=div;});
+  function renderPonds(){Object.values(ponds).forEach(div=>div.innerHTML="");if(!serverGame)return;const others=serverPlayers.filter(p=>p.id!==playerId);const posById={};posById[playerId]="south";others.forEach((p,i)=>posById[p.id]=["right","top","left"][i]);serverGame.discards.forEach(d=>{const pond=ponds[posById[d.by]];if(!pond)return;const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);pond.appendChild(span);});}
   function applyGuest() { if (!guestName) guestName = "Guest"; return true; }
   const sitButton = document.getElementById("sitButton");
   if (sitButton) sitButton.hidden = true;
@@ -566,7 +568,7 @@ if (pageType === "table") {
   window.setInterval(()=>{if(serverGame&&serverGame.phase!=="finished")updateTurnStatus();},500);
   function renderRoom(data){
     if(!data)return;
-    if(serverGame&&serverGame.phase!=="finished"&&(!data.game||data.game.discards.length<serverGame.discards.length))return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
+    if(serverGame&&serverGame.phase!=="finished"&&!data.game)return; roomPlayers=data.players||[]; serverPlayers=roomPlayers; serverGame=data.game||null; serverHand=data.myHand||[]; document.body.classList.toggle("has-game",!!serverGame); document.body.classList.toggle("is-playing",!!serverGame&&serverGame.phase!=="finished"); document.body.classList.toggle("in-round",!!serverGame&&serverGame.phase!=="finished"&&serverGame.players.some(p=>p.id===playerId));
     const info=document.getElementById("tableInfo"); if(info){info.dataset.players=String(roomPlayers.length); info.dataset.status=serverGame&&serverGame.phase!=="finished"?"playing":roomPlayers.length>=4?"full":"waiting";}
     text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
     const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}
@@ -574,13 +576,13 @@ if (pageType === "table") {
     [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0]){if(other)spans[0].textContent=other.name;else if(!isSeated)spans[0].innerHTML='<button class="seat-sit" type="button">Sit</button>';else spans[0].textContent="Empty seat";}if(spans[1])spans[1].textContent=other?(serverGame?formatAgc(other.balance):(other.ready?"Ready · ":"")+formatAgc(other.balance)):"";});
     if(serverGame){
       gameStarted=serverGame.phase!=="finished"; isWaitingNextRound=false;
-      if(discards){discards.innerHTML="";serverGame.discards.slice(-27).forEach(d=>{const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);discards.appendChild(span);});}
+      renderPonds();
       const turnPlayer=serverGame.players[serverGame.turn];
       updateTurnStatus();
       claimControls.hidden=!(serverGame.phase==="claim"&&serverGame.lastDiscard&&serverGame.lastDiscard.by!==playerId)&&!(pageMode==="japan"&&serverGame.phase==="discard"&&turnPlayer&&turnPlayer.id===playerId);
       if(serverGame.phase==="finished"&&serverGame.results){winnerPopup.innerHTML="<strong>Result</strong>"+serverGame.results.map(r=>"<span>"+r.name+": "+(r.delta>0?"+":"")+formatAgc(r.delta)+"</span>").join("");winnerPopup.hidden=false;}
       renderHand(); const meGame=serverGame.players.find(p=>p.id===playerId); if(pageMode==="china"&&meGame&&meGame.missingSuit!=null){const suitNames={zh:["万","筒","条"],en:["characters","dots","bamboo"],ja:["萬子","筒子","索子"]};text("handDetail",(language==="en"?"Missing suit: ":language==="ja"?"欠色：":"定缺：")+suitNames[language][meGame.missingSuit]);}
-    } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
+    } else { gameStarted=false; claimControls.hidden=true; if(discards)discards.innerHTML=""; renderHand(); renderPonds(); if(data.startAt)showStatus("Starting in "+Math.max(0,Math.ceil((data.startAt-Date.now())/1000))+"s"); }
     renderStake(); if(serverGame&&serverGame.phase!=="finished"){text("infoStatus","Playing");text("panelSeatStatus","Playing"); if(document.body.classList.contains("in-round"))text("seatSouthStatus","Playing");}
   }
   async function roomRequest(action,extra={}){
