@@ -1061,3 +1061,8 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .seat-right{transform:translateY(-50%) rotate(90deg)}
 .seat-top{top:8px}
 .seat-bottom{left:50%;bottom:148px;transform:translateX(-50%)}
+
+.seat-top{top:40px}.wall-top{top:92px}.meld-top{top:136px}.pond-top{top:189px}
+.pond{min-height:92px}.pond-south{bottom:170px}
+.wall-left{left:104px}.wall-right{right:104px}.meld-left{left:150px;top:238px}.meld-right{right:150px;top:238px}.pond-left{left:250px}.pond-right{right:250px}
+.seat-bottom{bottom:126px}
