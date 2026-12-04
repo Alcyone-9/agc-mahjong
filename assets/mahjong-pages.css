@@ -931,3 +931,28 @@ body:not(.has-game) .dead-panel,body:not(.has-game) .history-panel{display:none}
 .seat{background:rgba(8,24,18,.72)!important;backdrop-filter:blur(4px)}
 .wall .tile{opacity:.92}
 @media (max-width:720px){.table-status.turn-top{left:calc(50% + 86px);top:72px}.pond-left{left:138px}.pond-right{right:138px}.pond{grid-template-columns:repeat(7,21px)}}
+
+/* Opponent racks and ponds share one fixed grid */
+.wall{gap:2px;padding:5px;background:rgba(4,25,19,.58);border:1px solid rgba(255,248,232,.14);border-radius:9px;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.wall i{width:18px;height:28px;border-radius:3px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.24)}
+.wall-top{top:136px}
+.wall-left,.wall-right{flex-direction:column;top:50%;transform:translateY(-50%)}
+.wall-left{left:168px}.wall-right{right:168px}
+.wall-left i,.wall-right i{width:30px;height:18px}
+.pond{grid-template-columns:repeat(6,28px);grid-auto-rows:39px;gap:2px;padding:6px;background:rgba(4,25,19,.34);border:1px solid rgba(255,248,232,.13);border-radius:10px;min-height:135px;align-content:start}
+.pond .tile{width:28px;height:39px;font-size:.78rem;border-radius:4px}
+.pond-left{left:222px;top:calc(50% - 68px);transform:none}
+.pond-right{right:222px;top:calc(50% - 68px);transform:none}
+.pond-top{top:190px}
+.pond-south{bottom:168px}
+@media (max-width:720px){
+  .wall{gap:1px;padding:3px}
+  .wall i{width:13px;height:21px}
+  .wall-left{left:104px}.wall-right{right:104px}
+  .wall-left i,.wall-right i{width:22px;height:13px}
+  .pond{grid-template-columns:repeat(6,21px);grid-auto-rows:30px;min-height:104px;padding:4px}
+  .pond .tile{width:21px;height:30px;font-size:.62rem}
+  .pond-left{left:142px;top:calc(50% - 52px)}
+  .pond-right{right:142px;top:calc(50% - 52px)}
+  .pond-top{top:162px}.pond-south{bottom:150px}
+}

@@ -141,7 +141,7 @@ def lobby_page(mode, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{data["name"]}大厅，选择一张真人牌桌。">
   <title>{data["title"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room27">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room28">
 </head>
 <body data-page="lobby" data-mode="{mode}">
 {header("index.html", "backHome", "返回首页")}
@@ -198,7 +198,7 @@ def table_page(mode, data, index, table):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{zh}，{data["native"]}真人牌桌。">
   <title>{zh} · {data["native"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room27">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room28">
 </head>
 <body class="table-page" data-page="table" data-mode="{mode}">
 {header(f"{mode}.html", "backLobby", "返回大厅")}
@@ -210,9 +210,9 @@ def table_page(mode, data, index, table):
         <div class="seat seat-left"><span class="avatar">西</span><span><span data-i18n="seatWest">西方玩家</span><small>12,000</small></span></div>
         <div class="seat seat-right"><span class="avatar">东</span><span><span data-i18n="seatEast">东方玩家</span><small>12,000</small></span></div>
         <div class="seat seat-bottom active"><span class="avatar">南</span><span><span data-i18n="seatSouth">你</span><small id="seatSouthStatus">站立观看</small></span></div>
-        <div class="wall wall-top" aria-hidden="true">{'<i></i>' * 12}</div>
-        <div class="wall wall-left" aria-hidden="true">{'<i></i>' * 10}</div>
-        <div class="wall wall-right" aria-hidden="true">{'<i></i>' * 10}</div>
+        <div class="wall wall-top" aria-hidden="true">{'<i></i>' * 13}</div>
+        <div class="wall wall-left" aria-hidden="true">{'<i></i>' * 13}</div>
+        <div class="wall wall-right" aria-hidden="true">{'<i></i>' * 13}</div>
         <div class="center-mark" id="centerMark" aria-hidden="true">{data["center"]}</div>
         <div class="discards" id="discards" aria-label="Discards"></div>
         <div class="actions" aria-label="Mahjong actions">
