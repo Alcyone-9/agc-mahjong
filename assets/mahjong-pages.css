@@ -956,3 +956,19 @@ body:not(.has-game) .dead-panel,body:not(.has-game) .history-panel{display:none}
   .pond-right{right:142px;top:calc(50% - 52px)}
   .pond-top{top:162px}.pond-south{bottom:150px}
 }
+
+/* Benchmark placement: racks at each edge, ponds form one cross around centre */
+.seat-left,.seat-right{top:50%}
+.wall-left{left:13.5%}.wall-right{right:13.5%}
+.wall-top{top:16.5%}
+.pond-left{left:23%;top:calc(50% - 68px)}
+.pond-right{right:23%;top:calc(50% - 68px)}
+.pond-top{top:24%}
+.pond-south{bottom:21%}
+.center-mark{width:120px;height:120px;font-size:4rem;opacity:.04!important}
+@media (max-width:720px){
+  .wall-left{left:15%}.wall-right{right:15%}
+  .pond-left{left:24%;top:calc(50% - 52px)}
+  .pond-right{right:24%;top:calc(50% - 52px)}
+  .pond-top{top:23%}.pond-south{bottom:20%}
+}
