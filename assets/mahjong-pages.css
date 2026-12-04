@@ -1039,3 +1039,7 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .meld-top{left:50%;top:104px;transform:translateX(150px)}
 .meld-left{left:18px;top:190px;flex-direction:column}
 @media (max-width:720px){.meld-group .tile{width:23px;height:32px;font-size:.78rem}.meld-south{bottom:202px}.meld-top{transform:translateX(105px)}}
+
+.winner-popup{min-width:min(300px,72%);padding:.9rem 1.1rem}
+.winner-popup strong{font-size:1.55rem}
+.winner-popup span{font-size:.98rem;margin:.32rem 0}
