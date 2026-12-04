@@ -986,3 +986,13 @@ body:not(.has-game) .dead-panel,body:not(.has-game) .history-panel{display:none}
 body:not(.has-game) .panel-stack{display:none}
 
 body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20;color:#ffe9a8;background:rgba(8,24,18,.94)}
+
+.claim-controls{bottom:148px;z-index:30;align-items:center;gap:10px;padding:10px 14px;background:rgba(6,28,21,.96);border:1px solid rgba(255,215,106,.75);border-radius:18px;box-shadow:0 18px 42px rgba(0,0,0,.5);pointer-events:auto}
+.claim-tile{width:42px;height:58px;font-size:1.35rem;flex:0 0 auto}
+.claim-text{color:#fff3cf;font-weight:900;white-space:nowrap}
+.claim-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.claim-controls button{padding:11px 18px;font-size:1rem}
+.claim-controls button:disabled{opacity:.38;cursor:not-allowed}
+.claim-controls button[data-claim-action="pass"]{background:#7a1f2b}
+.pond .tile.last-discard{outline:3px solid #ffd76a;outline-offset:2px;box-shadow:0 0 18px rgba(255,215,106,.9)}
+@media (max-width:720px){.claim-controls{bottom:132px;max-width:calc(100% - 16px);flex-wrap:wrap;justify-content:center}.claim-text{white-space:normal;text-align:center}}
