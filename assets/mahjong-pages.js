@@ -551,7 +551,7 @@ if (pageType === "table") {
     text("infoPlayers",roomPlayers.length+"/4 "+labels[language].players);
     const me=roomPlayers.find(p=>p.id===playerId); if(me){isSeated=true;isReady=!!me.ready;playerBalance=me.balance;}
     const others=roomPlayers.filter(p=>p.id!==playerId);
-    [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0]){if(other)spans[0].textContent=other.name;else if(!isSeated)spans[0].innerHTML='<button class="seat-sit" type="button">Sit</button>';else spans[0].textContent="Empty seat";}if(spans[1])spans[1].textContent=other?(other.ready?"Ready":"Seated")+" · "+formatAgc(other.balance):"";});
+    [".seat-right",".seat-top",".seat-left"].forEach((sel,i)=>{const seat=document.querySelector(sel);if(!seat)return;const spans=seat.querySelectorAll("span span, small");const other=others[i];if(spans[0]){if(other)spans[0].textContent=other.name;else if(!isSeated)spans[0].innerHTML='<button class="seat-sit" type="button">Sit</button>';else spans[0].textContent="Empty seat";}if(spans[1])spans[1].textContent=other?(serverGame?formatAgc(other.balance):(other.ready?"Ready · ":"")+formatAgc(other.balance)):"";});
     if(serverGame){
       gameStarted=serverGame.phase!=="finished"; isWaitingNextRound=false;
       if(discards){discards.innerHTML="";serverGame.discards.slice(-27).forEach(d=>{const tile=tileLabel(d.tile);const span=document.createElement("span");span.className="tile "+tile[2];span.innerHTML=tileMarkup(tile);discards.appendChild(span);});}
