@@ -121,6 +121,7 @@ let playerCounts = {
 function modePlayerTotal(mode) { return playerCounts[mode].reduce((sum, count) => sum + count, 0); }
 fetch("/api/room?stats=1").then(r=>r.json()).then(d=>{["china","japan","global"].forEach(mode=>{playerCounts[mode]=stakeTiers.map(stake=>Object.entries(d.rooms||{}).filter(([k])=>k.startsWith(mode+"-table-")&&k.endsWith("-"+stake)).reduce((sum,[,v])=>sum+v,0));});applyLanguage(language);}).catch(()=>{});
 const initialParams = new URLSearchParams(window.location.search);
+let serverGame=null;
 let selectedStake = stakeTiers.includes(Number(initialParams.get("stake"))) ? Number(initialParams.get("stake")) : null;
 let playerBalance = (() => {
   try { return Number(localStorage.getItem("mahjongPlayerBalance")) || 100000; } catch (error) { return 100000; }
@@ -467,7 +468,7 @@ if (pageType === "table") {
     ["八", "万", "red"], ["二", "条", "green"], ["九", "万", "red"],
     ["一", "万", "red"], ["九", "条", "green"], ["五", "条", "green"]
   ];
-  let drawIndex = 0; let serverGame=null; let serverHand=[]; let serverPlayers=[];
+  let drawIndex = 0; let serverHand=[]; let serverPlayers=[];
   let statusTimer;
   const hand = document.getElementById("hand");
   const discards = document.getElementById("discards");
