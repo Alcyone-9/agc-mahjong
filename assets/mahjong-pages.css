@@ -920,3 +920,14 @@ body:not(.has-game) .dead-panel,body:not(.has-game) .history-panel{display:none}
 @media (max-width:900px){.table-layout{grid-template-columns:1fr!important}}
 
 .table-panel{min-width:0;overflow:hidden}.info-row{flex-wrap:wrap;gap:4px}
+
+/* Clean layout pass 2 */
+.table-stage::before{opacity:.16!important}
+.center-mark{opacity:.07!important}
+.table-status.turn-top{left:calc(50% + 118px);top:84px;transform:none}
+.pond-left{left:216px}.pond-right{right:216px}
+.pond{grid-template-columns:repeat(7,30px);gap:3px}
+.pond .tile{font-size:.82rem}
+.seat{background:rgba(8,24,18,.72)!important;backdrop-filter:blur(4px)}
+.wall .tile{opacity:.92}
+@media (max-width:720px){.table-status.turn-top{left:calc(50% + 86px);top:72px}.pond-left{left:138px}.pond-right{right:138px}.pond{grid-template-columns:repeat(7,21px)}}
