@@ -598,7 +598,7 @@ if (pageType === "table") {
     const turnPlayer=serverGame.players[serverGame.turn];
     const secs=(until)=>Math.max(0,Math.ceil((until-Date.now())/1000));
     let label="Round finished";
-    if(serverGame.phase==="claim")label="Claim window · "+secs(serverGame.claimUntil)+"s · Pass "+(serverGame.passes||[]).length+"/"+Math.max(0,serverGame.players.filter(p=>!p.won).length-1);
+    if(serverGame.phase==="claim")label=(language==="zh"?"响应窗口":language==="ja"?"鳴き受付":"Claim window")+" · "+secs(serverGame.claimUntil)+"s · "+(language==="zh"?"过":language==="ja"?"パス":"Pass")+" "+(serverGame.passes||[]).length+"/"+Math.max(0,serverGame.players.filter(p=>!p.won).length-1);
     else if(serverGame.phase==="discard")label=turnPlayer&&turnPlayer.id===playerId?"Your turn · "+secs(serverGame.turnUntil||Date.now())+"s":(turnPlayer?turnPlayer.name:"Player")+" turn";
     status.textContent=label;clearTimeout(statusTimer);
     const others0=serverPlayers.filter(p=>p.id!==playerId);
@@ -660,6 +660,8 @@ if (pageType === "table") {
   const historyPanel=document.createElement("div");historyPanel.className="history-panel";historyPanel.innerHTML="<button type=\"button\">History</button><div class=\"history-log\"></div>";panelStack.appendChild(historyPanel);
   historyPanel.querySelector("button").addEventListener("click",()=>{deadPanel.classList.remove("open");historyPanel.classList.toggle("open");});
   function renderPanels(){
+    deadPanel.querySelector("button").textContent=language==="zh"?"已见牌":language==="ja"?"見えた牌":"Dead tiles";
+    historyPanel.querySelector("button").textContent=language==="zh"?"历史":language==="ja"?"履歴":"History";
     const deadList=deadPanel.querySelector(".dead-list");const log=historyPanel.querySelector(".history-log");
     if(!serverGame){deadList.innerHTML="";log.innerHTML="";return;}
     const counts={};const add=t=>{const k=t[0]+":"+t[1];counts[k]=(counts[k]||0)+1;};
@@ -674,7 +676,7 @@ if (pageType === "table") {
     if(g.phase==="discard"&&turn&&turn.id===bot.id){const hu=await botRequest(bot,"hu");if(!hu||hu.error){const me=g.players.find(x=>x.id===bot.id);let idx=(data.myHand||[]).findIndex(t=>me&&t[0]===me.missingSuit);if(idx<0)idx=Math.floor(Math.random()*Math.max(1,(data.myHand||[]).length));await botRequest(bot,"discard",{index:idx});}break;}
     if(g.phase==="claim"&&g.lastDiscard&&g.lastDiscard.by!==bot.id){if(g.claimUntil-Date.now()>3500)continue;const hu=await botRequest(bot,"hu");if(!hu||hu.error)await botRequest(bot,"pass");break;}
   }}finally{botBusy=false;}}
-  botButton.addEventListener("click",async()=>{if(bots.length)return;botButton.disabled=true;botButton.textContent="Bots joining...";roomId=roomId+"-bot-"+Math.random().toString(36).slice(2,10);playerId="";playerToken="";isSeated=false;isReady=false;const data=await roomRequest("botGame");if(!data||data.error||!data.bots){botButton.disabled=false;botButton.textContent="Play vs Bot";showStatus(data&&data.error?data.error:"Bot game failed");return;}bots=data.bots;isSeated=true;isReady=true;botButton.textContent="Playing vs Bot";botTimer=window.setInterval(botTick,1600);pollRoom();});
+  botButton.addEventListener("click",async()=>{if(bots.length)return;botButton.disabled=true;botButton.textContent="Bots joining...";roomId=roomId+"-bot-"+Math.random().toString(36).slice(2,10);playerId="";playerToken="";isSeated=false;isReady=false;const data=await roomRequest("botGame");if(!data||data.error||!data.bots){botButton.disabled=false;botButton.textContent="Play vs Bot";showStatus(data&&data.error?data.error:"Bot game failed");return;}bots=data.bots;isSeated=true;isReady=true;botButton.dataset.playing="1";botButton.textContent=language==="zh"?"与机器人对战中":language==="ja"?"ボット対戦中":"Playing vs Bot";botTimer=window.setInterval(botTick,1600);pollRoom();});
   pollRoom();
   renderHand();
   renderTableControls();
