@@ -87,7 +87,7 @@ def header(back_href, back_key, back_text):
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="AGC麻将">
         <img class="brand-logo" src="assets/mahjong-logo.webp" alt="AGC Mahjong logo" width="48" height="48">
-        <span><span data-i18n="brand">AGC麻将</span><small>PLAY REAL. WIN AGC.</small></span>
+        <span><span data-i18n="brand">AGC麻将</span><small>AGENTIC COIN ECOSYSTEM</small></span>
       </a>
       <div class="nav-actions">
         <a class="back-link" href="{back_href}" data-preserve-stake data-i18n="{back_key}">{back_text}</a>
