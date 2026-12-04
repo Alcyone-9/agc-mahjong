@@ -1052,3 +1052,5 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .result-close{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#fff;font-size:1.6rem;cursor:pointer}
 .result-player{margin:.55rem 0}.result-player span{display:block;font-weight:800}.result-player small{display:block;opacity:.85}
 .result-hand{display:flex;gap:2px;flex-wrap:wrap;margin-top:4px}.result-hand .tile{width:26px;height:36px;font-size:.78rem}
+.pond-top{top:29%}
+.meld-top{top:168px}

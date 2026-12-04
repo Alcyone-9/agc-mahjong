@@ -141,7 +141,7 @@ def lobby_page(mode, data):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{data["name"]}大厅，选择一张真人牌桌。">
   <title>{data["title"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room47">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room48">
 </head>
 <body data-page="lobby" data-mode="{mode}">
 {header("index.html", "backHome", "返回首页")}
@@ -198,7 +198,7 @@ def table_page(mode, data, index, table):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="胡了麻将{zh}，{data["native"]}真人牌桌。">
   <title>{zh} · {data["native"]}</title>
-  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room47">
+  <link rel="stylesheet" href="assets/mahjong-pages.css?v=room48">
 </head>
 <body class="table-page" data-page="table" data-mode="{mode}">
 {header(f"{mode}.html", "backLobby", "返回大厅")}
