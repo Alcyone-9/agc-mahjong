@@ -1066,3 +1066,9 @@ body[data-prestige] .table-stage::before{opacity:1!important;top:10px;z-index:20
 .pond{min-height:92px}.pond-south{bottom:170px}
 .wall-left{left:104px}.wall-right{right:104px}.meld-left{left:150px;top:238px}.meld-right{right:150px;top:238px}.pond-left{left:250px}.pond-right{right:250px}
 .seat-bottom{bottom:126px}
+.seat-left{transform:translateY(-50%) rotate(90deg)}
+.seat-right{transform:translateY(-50%) rotate(-90deg)}
+.pond{background:transparent;border:0;box-shadow:none;padding:0}
+body[data-prestige] .table-stage::before{left:18px;transform:none}
+.seat-top{top:10px}
+.wall-top{top:62px}.meld-top{top:106px}.pond-top{top:159px}
